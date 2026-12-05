@@ -1,0 +1,38 @@
+{
+  "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+  "aliases": [
+    "Pampas del Aeropuerto 2",
+    "Pampas del Aeropuerto II",
+    "Pampas del Aeropuerto Alcantarí 2"
+  ],
+  "fuente": "Reporte_total_PAMPAS_DEL_AEROPUERTO_2.pdf",
+  "fechaReporte": "2026-12-04",
+  "registros": [
+    {
+      "codigo": "H-9",
+      "estado": "vendido",
+      "titular": "VICTOR YAMPA GARCIA",
+      "origen": "H-9"
+    },
+    {
+      "codigo": "H-12",
+      "estado": "vendido",
+      "titular": "SERGIO YUPANQUI CHAMBI",
+      "origen": "H-12"
+    }
+  ],
+  "registros_originales": [
+    {
+      "manzano": "H",
+      "lotes": "9",
+      "estado": "vendido",
+      "titular": "VICTOR YAMPA GARCIA"
+    },
+    {
+      "manzano": "H",
+      "lotes": "12",
+      "estado": "vendido",
+      "titular": "SERGIO YUPANQUI CHAMBI"
+    }
+  ]
+}

@@ -16,6 +16,7 @@ import './styles/modules.css'
 import './styles/reservations.css'
 import './styles/lot-inspector.css'
 import './styles/lot-price-editor.css'
+import './styles/lot-holder-editor.css'
 import './styles/print-letterhead.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

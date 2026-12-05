@@ -19,7 +19,7 @@ function setVisibility(map, visibility) {
     ['urbanizaciones', ['urbanizaciones-fill', 'urbanizaciones-line']],
     ['lotes', ['lotes-fill', 'lotes-line', 'lotes-selected', 'lotes-labels']],
     ['puntos', ['clusters', 'cluster-count', 'puntos-unclustered']],
-    ['areas', ['areas-protected-fill', 'areas-protected-line']]
+    ['areas', ['areas-protected-fill', 'areas-protected-line', 'areas-protected-labels']]
   ]
   for (const [key, ids] of groups) {
     for (const id of ids) {
@@ -55,22 +55,6 @@ function installGeoLayers(map, data, visibility, selectedFeature) {
   const ensureLayer = (layer) => {
     if (!map.getLayer(layer.id)) map.addLayer(layer)
   }
-  // Vías, áreas verdes y equipamiento: capa consultiva; no existe ruta API de edición.
-  ensureLayer({
-    id: 'areas-protected-fill', type: 'fill', source: 'areas',
-    paint: {
-      'fill-color': ['match',['get','tipo'],
-        'via','#A3A3A3','area_verde','#308056','area_equipamiento','#FAD006',
-        'equipamiento','#FAD006','#A3A3A3'],
-      'fill-opacity': 0.34
-    }
-  })
-  ensureLayer({
-    id: 'areas-protected-line', type: 'line', source: 'areas',
-    paint: { 'line-color': ['match',['get','tipo'],
-      'area_verde','#308056','area_equipamiento','#B98D00','equipamiento','#B98D00','#777777'],
-      'line-width': 1.4 }
-  })
   ensureLayer({
     id: 'urbanizaciones-fill', type: 'fill', source: 'urbanizaciones',
     paint: { 'fill-color': '#FC8801', 'fill-opacity': 0.08 }
@@ -78,6 +62,28 @@ function installGeoLayers(map, data, visibility, selectedFeature) {
   ensureLayer({
     id: 'urbanizaciones-line', type: 'line', source: 'urbanizaciones',
     paint: { 'line-color': '#308056', 'line-width': 2.5 }
+  })
+  // Vías, áreas verdes y equipamiento: capa consultiva; no existe ruta API de edición.
+  ensureLayer({
+    id: 'areas-protected-fill', type: 'fill', source: 'areas',
+    paint: {
+      'fill-color': ['match',['get','tipo'],
+        'via','#A3A3A3','area_verde','#A3E635','area_equipamiento','#2563EB',
+        'equipamiento','#2563EB','#A3A3A3'],
+      'fill-opacity': ['match',['get','tipo'],'via',0.34,0.82]
+    }
+  })
+  ensureLayer({
+    id: 'areas-protected-line', type: 'line', source: 'areas',
+    paint: { 'line-color': ['match',['get','tipo'],
+      'area_verde','#65A30D','area_equipamiento','#1D4ED8','equipamiento','#1D4ED8','#777777'],
+      'line-width': 1.4 }
+  })
+  ensureLayer({
+    id: 'areas-protected-labels', type: 'symbol', source: 'areas', minzoom: 15,
+    filter: ['in',['get','tipo'],['literal',['area_verde','area_equipamiento','equipamiento']]],
+    layout: {'text-field':['get','nombre'], 'text-size':11, 'text-max-width':10},
+    paint: {'text-color':'#FFFFFF','text-halo-color':'#26332B','text-halo-width':1.5}
   })
   ensureLayer({
     id: 'lotes-fill', type: 'fill', source: 'lotes',

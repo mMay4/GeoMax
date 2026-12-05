@@ -11,6 +11,8 @@ export function WorkspaceProvider({children}){
   const open=useCallback(name=>{setModule(name);setRequestedLotId(null);setDrawing(null);setDrawPoints([])},[])
   // Abre el formulario de edición del lote seleccionado en el mapa.
   const openLotEditor=useCallback(lotId=>{setModule('lotes');setRequestedLotId(String(lotId));setDrawing(null);setDrawPoints([])},[])
+  // Abre una cotización con el lote seleccionado, sin abrir el editor comercial.
+  const openLotQuote=useCallback(lotId=>{setModule('cotizaciones');setRequestedLotId(String(lotId));setDrawing(null);setDrawPoints([])},[])
   const clearRequestedLotId=useCallback(()=>setRequestedLotId(null),[])
   const close=useCallback(()=>{setModule(null);setRequestedLotId(null);setDrawing(null);setDrawPoints([])},[])
   const beginDrawing=useCallback(kind=>{setMeasureMode(null);setMeasureResult(null);setCaptured(null);setDrawPoints([]);setDrawing(kind)},[setMeasureMode,setMeasureResult])
@@ -28,8 +30,8 @@ export function WorkspaceProvider({children}){
     return true
   },[drawing,drawPoints])
   const cancelDrawing=useCallback(()=>{setDrawing(null);setDrawPoints([])},[])
-  const value=useMemo(()=>({module,setModule,open,openLotEditor,requestedLotId,clearRequestedLotId,close,drawing,drawPoints,captured,setCaptured,beginDrawing,addPoint,finishDrawing,cancelDrawing}),
-    [module,open,openLotEditor,requestedLotId,clearRequestedLotId,close,drawing,drawPoints,captured,setCaptured,beginDrawing,addPoint,finishDrawing,cancelDrawing])
+  const value=useMemo(()=>({module,setModule,open,openLotEditor,openLotQuote,requestedLotId,clearRequestedLotId,close,drawing,drawPoints,captured,setCaptured,beginDrawing,addPoint,finishDrawing,cancelDrawing}),
+    [module,open,openLotEditor,openLotQuote,requestedLotId,clearRequestedLotId,close,drawing,drawPoints,captured,setCaptured,beginDrawing,addPoint,finishDrawing,cancelDrawing])
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>
 }
 export function useWorkspace(){const v=useContext(WorkspaceContext);if(!v)throw new Error('WorkspaceProvider requerido');return v}

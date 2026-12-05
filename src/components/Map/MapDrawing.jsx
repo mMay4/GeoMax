@@ -16,8 +16,8 @@ export default function MapDrawing(){
   },[map,drawing,addPoint])
   useEffect(()=>{
     if(!map)return
-    const draw=()=>{
-      if(!map.isStyleLoaded())return
+    const draw=(styleReady=false)=>{
+      if(!styleReady&&!map.isStyleLoaded())return
       if(!map.getSource(SOURCE))map.addSource(SOURCE,{type:'geojson',data:EMPTY})
       if(!map.getLayer('gm-edicion-fill'))map.addLayer({id:'gm-edicion-fill',type:'fill',source:SOURCE,filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#FAD006','fill-opacity':.22}})
       if(!map.getLayer('gm-edicion-line'))map.addLayer({id:'gm-edicion-line',type:'line',source:SOURCE,filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#FC8801','line-width':3,'line-dasharray':[2,1]}})
@@ -28,8 +28,9 @@ export default function MapDrawing(){
       map.getSource(SOURCE).setData({type:'FeatureCollection',features})
     }
     if(map.isStyleLoaded())draw()
-    map.on('style.load',draw)
-    return()=>map.off('style.load',draw)
+    const restore=()=>draw(true)
+    map.on('style.load',restore)
+    return()=>map.off('style.load',restore)
   },[map,drawing,drawPoints])
   if(!drawing)return null
   return <div className="gm-map-drawing" role="status">

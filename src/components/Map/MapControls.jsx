@@ -1,16 +1,17 @@
 import { useMapContext } from '../../context/MapContext'
 import { SUCRE_CENTER, INITIAL_ZOOM } from '../../hooks/useMapbox'
+import {viewPitch} from '../../utils/mapViews'
 
 export default function MapControls() {
-  const { map, setSelectedFeature } = useMapContext()
+  const { map, baseMap, setSelectedFeature } = useMapContext()
 
   const goHome = () => {
     setSelectedFeature(null)
     map?.flyTo({
       center: SUCRE_CENTER,
       zoom: INITIAL_ZOOM,
-      pitch: 0,
-      bearing: 0,
+      pitch: viewPitch(baseMap),
+      bearing: baseMap === 'threeD' ? -25 : 0,
       essential: true
     })
   }

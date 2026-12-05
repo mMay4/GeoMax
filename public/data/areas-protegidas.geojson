@@ -268,6 +268,112 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "KAR-III-AREA-VERDE",
+        "nombre": "Área verde",
+        "urbanizacion": "Karapanza de Corazón III",
+        "tipo": "area_verde",
+        "solo_lectura": true,
+        "comercializable": false,
+        "superficie_referencial_m2": 3046.14,
+        "fuente": "URB.KARAPANZA DE CORAZON III(1).pdf, plano de ubicación, página 1; cuatro vértices UTM del proyecto",
+        "precision_geometria": "Digitalización referencial del plano PDF ajustada a los vértices UTM existentes; verificar con topografía. No constituye superficie oficial."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.23368365833329,
+              -19.12310551298736
+            ],
+            [
+              -65.23379977342756,
+              -19.123220960821353
+            ],
+            [
+              -65.23381952548677,
+              -19.123260754048033
+            ],
+            [
+              -65.23380483788654,
+              -19.123288695815116
+            ],
+            [
+              -65.2330865478304,
+              -19.124098409420007
+            ],
+            [
+              -65.23293388486891,
+              -19.12387548610635
+            ],
+            [
+              -65.23368365833329,
+              -19.12310551298736
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "KAR-III-EQUIPAMIENTO",
+        "nombre": "Área de equipamiento",
+        "urbanizacion": "Karapanza de Corazón III",
+        "tipo": "area_equipamiento",
+        "solo_lectura": true,
+        "comercializable": false,
+        "superficie_referencial_m2": 1441.8,
+        "fuente": "URB.KARAPANZA DE CORAZON III(1).pdf, plano de ubicación, página 1; cuatro vértices UTM del proyecto",
+        "precision_geometria": "Digitalización referencial del plano PDF ajustada a los vértices UTM existentes; verificar con topografía. No constituye superficie oficial."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.23393478983142,
+              -19.123323956466677
+            ],
+            [
+              -65.2341779666837,
+              -19.123502774313216
+            ],
+            [
+              -65.23419743925551,
+              -19.123524141052783
+            ],
+            [
+              -65.2341903827671,
+              -19.123548986650352
+            ],
+            [
+              -65.23398580957172,
+              -19.123781487950644
+            ],
+            [
+              -65.23369160089648,
+              -19.123556135362538
+            ],
+            [
+              -65.23387439129253,
+              -19.12334637131145
+            ],
+            [
+              -65.2339043860817,
+              -19.123324367298792
+            ],
+            [
+              -65.23393478983142,
+              -19.123323956466677
+            ]
+          ]
+        ]
+      }
     }
   ]
 }

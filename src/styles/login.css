@@ -240,3 +240,10 @@
     transition: none;
   }
 }
+
+/* Recuperación de acceso: conserva la identidad y el layout adaptable. */
+.login-recovery-title {margin:0;color:#fff;text-align:center;font-size:1.2rem;font-weight:700}
+.login-recovery-text {margin:0;color:#fff;font-size:13px;line-height:1.5;text-align:center;text-shadow:0 1px 4px #59320c}
+.login-text-button {border:0;background:transparent;color:#fff;font:600 13px 'Poppins',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:5px;text-align:center}
+.login-text-button:focus-visible {outline:2px solid #fff;outline-offset:3px;border-radius:5px}
+.login-text-button:disabled,.login-button:disabled {opacity:.65;cursor:not-allowed}

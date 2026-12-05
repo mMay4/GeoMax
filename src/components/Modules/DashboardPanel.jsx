@@ -22,7 +22,7 @@ export default function DashboardPanel(){
     </div>
     <h3>Accesos rápidos</h3>
     <div className="gm-quick-links">
-      {[['lotes','layers','Gestionar lotes'],['urbanizaciones','urbanizations','Urbanizaciones'],['reportes','reports','Ver reportes'],['bitacora','audit','Bitácora']].map(([key,ico,title])=><button key={key} onClick={()=>open(key)}><Icon name={ico} size={17}/>{title}</button>)}
+      {[['urbanizaciones','urbanizations','Urbanizaciones y lotes'],['reportes','reports','Ver reportes'],['bitacora','audit','Bitácora']].map(([key,ico,title])=><button key={key} onClick={()=>open(key)}><Icon name={ico} size={17}/>{title}</button>)}
     </div>
   </div>
 }

@@ -47,7 +47,7 @@
 }
 .app-shell .gm-sidebar-layer .switch.on span {transform:translateX(16px);}
 
-.app-shell .gm-views {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px;}
+.app-shell .gm-views {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px;}
 .app-shell .gm-views button {
   padding:9px 2px; font-size:10px; font-weight:700;
   color:#875512; background:#fff8ed;
@@ -76,5 +76,10 @@
   .app-shell .sidebar.gm-sidebar {transition:none;}
 }
 
-/* Tres vistas cartográficas: Calles, Satélite y Relieve. */
-@media (max-width: 1280px) { .app-shell .gm-views {grid-template-columns:repeat(1,minmax(0,1fr));} }
+/* Cuatro vistas cartográficas, dos columnas en escritorio y móvil. */
+.app-shell .gm-views button:disabled {opacity:.55; cursor:not-allowed;}
+
+/* Áreas protegidas: colores independientes de los estados comerciales. */
+.app-shell .gm-dot.green-area {background:#A3E635;}
+.app-shell .gm-dot.equipment-area {background:#2563EB;}
+.app-shell .gm-dot.road-area {background:#A3A3A3;}

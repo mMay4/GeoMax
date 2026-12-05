@@ -6,6 +6,7 @@ import useMapbox from '../../hooks/useMapbox'
 import useLayers from '../../hooks/useLayers'
 import PopupInfo from './PopupInfo'
 import LotPriceEditor from './LotPriceEditor'
+import LotHolderEditor from './LotHolderEditor'
 import FloatingActions from '../Layout/FloatingActions'
 import MapDrawing from './MapDrawing'
 import {useWorkspace} from '../../context/WorkspaceContext'
@@ -18,13 +19,14 @@ export default function MapContainer() {
   const containerRef = useRef(null)
   const [activeLot, setActiveLot] = useState(null)
   const [priceEditor, setPriceEditor] = useState(null)
+  const [holderEditor, setHolderEditor] = useState(null)
 
   useMapbox(containerRef)
   useLayers()
 
   const { map, setSelectedFeature, measureMode, actualizarLotes } = useMapContext()
   const {user}=useAuth()
-  const {drawing,open,openLotEditor}=useWorkspace()
+  const {drawing,open,openLotEditor,openLotQuote}=useWorkspace()
 
   useEffect(() => {
     if (!map) return
@@ -41,10 +43,24 @@ export default function MapContainer() {
       const node = document.createElement('div')
       popupRoot = ReactDOM.createRoot(node)
       const isLot=!!feature.properties?.estado
-      popupRoot.render(<PopupInfo properties={feature.properties}
+      const isProtected=feature.layer?.id==='areas-protected-fill'
+      const p=feature.properties
+      popupRoot.render(isProtected ? <div className="popup-card geomax-popup-card">
+        <h3>{p.nombre||'Área protegida'}</h3>
+        <table className="popup-table"><tbody>
+          <tr><td>Urbanización</td><td>{p.urbanizacion}</td></tr>
+          <tr><td>Tipo</td><td>{p.tipo==='area_verde'?'Área verde':['area_equipamiento','equipamiento'].includes(p.tipo)?'Área de equipamiento':'Vía'}</td></tr>
+          <tr><td>Uso</td><td>No comercializable · Solo lectura</td></tr>
+          {p.superficie_referencial_m2!=null&&<tr><td>Superficie referencial</td><td>{Number(p.superficie_referencial_m2).toLocaleString('es-BO')} m²</td></tr>}
+          {p.superficie_plano_m2!=null&&<tr><td>Superficie según plano</td><td>{Number(p.superficie_plano_m2).toLocaleString('es-BO')} m²</td></tr>}
+        </tbody></table>
+        {p.precision_geometria&&<p>{p.precision_geometria}</p>}
+      </div> : <PopupInfo properties={feature.properties}
         canEdit={isLot && (user.rol==='admin'||user.rol==='editor')}
         canRevertSale={user.rol==='admin'}
         onOpenManager={openLotEditor}
+        onQuote={id=>{popup?.remove();openLotQuote(id)}}
+        onEditHolder={id=>{setHolderEditor({id,properties:feature.properties});setActiveLot(null)}}
         onChangeStatus={async(id,estado,operacion)=>{
           const result=await api(`/lots/${id}`,{method:'PATCH',body:{estado,operacion}})
           actualizarLotes()
@@ -62,7 +78,7 @@ export default function MapContainer() {
     }
 
     const interactiveLayers = () =>
-      ['lotes-fill', 'puntos-unclustered']
+      ['lotes-fill', 'puntos-unclustered', 'areas-protected-fill']
         .filter(layerId => map.getLayer(layerId))
 
     const handleClick = event => {
@@ -91,6 +107,8 @@ export default function MapContainer() {
               padding: canvasWidth > 900
                 ? {top: 65, bottom: 65, left: Math.min(620, canvasWidth * 0.52), right: 65}
                 : 55,
+              pitch: map.getPitch(),
+              bearing: map.getBearing(),
               maxZoom: 20,
               duration: 850,
               essential: true
@@ -100,6 +118,12 @@ export default function MapContainer() {
           if (import.meta.env.DEV) console.warn('GeoMax: no se pudo acercar al lote', error)
         }
         logAction('consulta_lote', feature.properties?.codigo || '', feature.properties?.id || '')
+      }
+
+      if (feature.layer.id === 'areas-protected-fill') {
+        setActiveLot(null)
+        setSelectedFeature(null)
+        showPopup(feature, event.lngLat)
       }
 
       if (feature.layer.id === 'puntos-unclustered') {
@@ -159,7 +183,7 @@ export default function MapContainer() {
         map.getCanvas().style.cursor = ''
       }
     }
-  }, [map, setSelectedFeature, measureMode, drawing, user, actualizarLotes, open, openLotEditor])
+  }, [map, setSelectedFeature, measureMode, drawing, user, actualizarLotes, open, openLotEditor, openLotQuote])
 
   const token = import.meta.env.VITE_MAPBOX_TOKEN?.trim()
   const missingToken = !token || token === 'pega_aqui_tu_token_publico_de_mapbox'
@@ -181,7 +205,9 @@ export default function MapContainer() {
             properties={activeLot.properties}
             canEdit={user.rol === 'admin' || user.rol === 'editor'}
             canRevertSale={user.rol === 'admin'}
+            onQuote={id => {setActiveLot(null);setSelectedFeature(null);openLotQuote(id)}}
             onOpenManager={id => {setPriceEditor({id,properties:activeLot.properties});setActiveLot(null)}}
+            onEditHolder={id => {setHolderEditor({id,properties:activeLot.properties});setActiveLot(null)}}
             onChangeStatus={async (id, estado, operacion) => {
               const result = await api(`/lots/${id}`, {method:'PATCH',body:{estado,operacion}})
               actualizarLotes()
@@ -194,6 +220,23 @@ export default function MapContainer() {
             }}
           />
         </section>
+      )}
+
+      {holderEditor && (
+        <LotHolderEditor
+          lotId={holderEditor.id}
+          initialProperties={holderEditor.properties}
+          onClose={() => {
+            setActiveLot({properties:holderEditor.properties,version:Date.now()})
+            setHolderEditor(null)
+          }}
+          onSaved={feature => {
+            actualizarLotes()
+            setSelectedFeature(feature)
+            setActiveLot({properties:feature.properties,version:Date.now()})
+            setHolderEditor(null)
+          }}
+        />
       )}
 
       {priceEditor && (

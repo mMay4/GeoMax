@@ -5,13 +5,14 @@ import Countdown from '../Reservations/Countdown'
 import {formatDate} from '../../utils/reservas'
 import {formatExactoBoliviano} from '../../utils/financing'
 import {money} from '../../utils/export'
+import Icon from '../Common/Icon'
 
 const hasValue=value=>value!==null&&value!==undefined&&String(value).trim()!==''
 const dollars=value=>hasValue(value)?`US$ ${formatExactoBoliviano(value)}`:'Sin registrar'
 const fullName=person=>person?[person.nombre,person.apellido].filter(Boolean).join(' ').trim():''
 const statusLabels={pendiente:'POR CONFIRMAR',disponible:'DISPONIBLE',reservado:'RESERVADO',vendido:'VENDIDO'}
 
-export default function PopupInfo({properties,onChangeStatus,onOpenManager,canEdit=false,canRevertSale=false}){
+export default function PopupInfo({properties,onChangeStatus,onOpenManager,onEditHolder,onQuote,canEdit=false,canRevertSale=false}){
   const [status,setStatus]=useState(properties?.estado)
   const [nextStatus,setNextStatus]=useState(properties?.estado)
   const [expiresAt,setExpiresAt]=useState(properties?.reservaVenceEn)
@@ -92,12 +93,14 @@ export default function PopupInfo({properties,onChangeStatus,onOpenManager,canEd
       <section className="gm-inspector-section">
       <h4 className="gm-popup-section-title">Precio y plan de pago</h4>
       <table className="popup-table" aria-label="Condiciones comerciales del lote"><tbody>
+        <tr><td>Modalidad</td><td>{properties.modo_precio==='general'?'General de urbanización':'Individual / anterior'}</td></tr>
         <tr><td>Precio del lote</td><td><strong>{pricePresent?dollars(properties.precio_usd):legacyPrice}</strong></td></tr>
         {pricePresent&&<>
           <tr><td>Cuota inicial</td><td>{dollars(properties.cuota_inicial_usd)}</td></tr>
           <tr><td>Plazo</td><td>{hasValue(properties.plazo_meses)?`${properties.plazo_meses} meses`:'Sin registrar'}</td></tr>
           <tr><td>Tipo de cambio</td><td>{hasValue(properties.tipo_cambio)?`${formatExactoBoliviano(properties.tipo_cambio)} Bs/US$`:'Sin registrar'}</td></tr>
           <tr><td>Cuota mensual</td><td><strong>{monthly}</strong></td></tr>
+          {properties.ultima_cuota_bs_exacta!=null&&<tr><td>Última cuota</td><td>Bs {formatExactoBoliviano(properties.ultima_cuota_bs_exacta)}</td></tr>}
           {hasValue(properties.promocion)&&<tr><td>Plan</td><td>{properties.promocion}</td></tr>}
         </>}
         {status==='reservado'&&hasValue(properties.vigencia_cotizacion_dias)&&<tr><td>Vigencia cotización</td><td>{properties.vigencia_cotizacion_dias} días</td></tr>}
@@ -118,6 +121,11 @@ export default function PopupInfo({properties,onChangeStatus,onOpenManager,canEd
       {Object.entries(properties).filter(([key,value])=>!['precision_geometria','fuente'].includes(key)&&value!==null&&value!==undefined&&value!==''&&typeof value!=='object').map(([key,value])=><tr key={key}><td>{key.replaceAll('_',' ')}</td><td>{String(value)}</td></tr>)}
     </tbody></table>}
 
+    {canEdit&&['vendido','reservado'].includes(status)&&onEditHolder&&
+      <button type="button" className="gm-popup-more gm-popup-edit-holder"
+        onClick={()=>onEditHolder(properties.id)}>
+        Registrar o editar titular
+      </button>}
     {status&&canEdit&&<details className="gm-inspector-status-details">
       <summary>Cambiar estado del lote</summary>
       <form onSubmit={submit} className="gm-popup-status-form">
@@ -134,6 +142,7 @@ export default function PopupInfo({properties,onChangeStatus,onOpenManager,canEd
         </>}
       </form>
     </details>}
+    {status==='disponible'&&canEdit&&onQuote&&<button type="button" className="gm-popup-more gm-popup-edit-prices" disabled={busy} onClick={()=>onQuote(properties.id)}><Icon name="quotes" size={16}/> Cotizar lote</button>}
     {status&&canEdit&&onOpenManager&&<button type="button" className="gm-popup-more gm-popup-edit-prices" onClick={()=>onOpenManager(properties.id)}>Editar precios y datos del lote</button>}
     {error&&<p className="popup-error" role="alert">{error}</p>}
     {success&&<p className="gm-success" role="status">{success}</p>}

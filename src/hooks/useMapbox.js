@@ -25,6 +25,7 @@ export default function useMapbox(containerRef) {
       center: SUCRE_CENTER,
       zoom: INITIAL_ZOOM,
       pitch: 0,
+      maxPitch: 75,
       bearing: 0,
       attributionControl: true,
       antialias: !isMobile,
@@ -40,7 +41,7 @@ export default function useMapbox(containerRef) {
     map.addControl(
       new mapboxgl.NavigationControl({
         showCompass: !isMobile,
-        visualizePitch: false
+        visualizePitch: true
       }),
       'bottom-right'
     )

@@ -1,0 +1,15 @@
+/* Historial de cotizaciones: estilos aislados, no alteran otros módulos. */
+.app-shell .gm-quote-history-head h3{font-size:13px;color:#24633f;margin:4px 0 0}
+.app-shell .gm-quote-history-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.app-shell .gm-quote-history-dates input{min-width:0;box-sizing:border-box}
+.app-shell .gm-quote-history-card{background:#fff;border:1px solid #eadfce;border-radius:11px;overflow:hidden;min-width:0}
+.app-shell .gm-quote-history-card.active{border-color:#FC8801;background:#fff7ed}
+.app-shell .gm-quote-history-card .gm-quote-history-summary{border:0;border-radius:0;background:transparent;width:100%;box-sizing:border-box;align-items:flex-start}
+.app-shell .gm-quote-history-summary small{overflow-wrap:anywhere}
+.app-shell .gm-quote-history-summary .gm-quote-promotion{color:#926624;font-weight:600}
+.app-shell .gm-quote-history-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:7px;padding:0 12px 11px}
+.app-shell .gm-quote-history-actions button{font-size:11px;white-space:nowrap}
+.app-shell .gm-quote-history-actions button:disabled{opacity:.6;cursor:wait}
+.app-shell .gm-quote-history-detail{margin:0 10px 10px;overflow-wrap:anywhere}
+.app-shell .gm-quote-history-detail h3{font-size:12px;color:#24633f;margin:0 0 10px}
+@media(max-width:380px){.app-shell .gm-quote-history-dates{grid-template-columns:1fr}.app-shell .gm-quote-history-summary{flex-wrap:wrap}.app-shell .gm-quote-history-actions{justify-content:stretch}.app-shell .gm-quote-history-actions button{flex:1;justify-content:center}}

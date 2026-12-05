@@ -35,3 +35,20 @@ export function expiredMessage(notification){
   const name=notification.contacto?.nombre||'Hola'
   return `Hola, ${name}. Te escribimos de MAX Inversiones para informarte que el plazo de reserva del lote ${notification.codigo} de ${notification.urbanizacion} ha finalizado. El lote volvió a estar disponible. Si todavía tienes interés, contáctanos para verificar su disponibilidad actual.`
 }
+
+export function quoteReminderMessage(notification){
+  const name=String(notification.contacto?.nombre||'').trim()
+  const greeting=name?`Estimado/a ${name}:`:'Estimado/a cliente:'
+  const date=new Date(notification.venceEn)
+  const deadline=Number.isFinite(date.getTime())?date.toLocaleString('es-BO',{dateStyle:'long',timeStyle:'short',timeZone:'America/La_Paz'}):'la fecha indicada en su cotización'
+  const promo=notification.promocion?` correspondiente a la promoción «${notification.promocion}»`:''
+  return `${greeting}\n\nLe saludamos de MAX Inversiones. Le recordamos cordialmente que su cotización ${notification.quoteId} para el lote ${notification.codigo} de la urbanización ${notification.urbanizacion}${promo} tiene vigencia hasta ${deadline}. Le invitamos a aprovechar las condiciones ofrecidas antes de su vencimiento, sujetas a la disponibilidad del lote.\n\nQuedamos a su disposición para resolver cualquier consulta y brindarle asesoramiento.\n\nAtentamente,\nMAX Inversiones`
+}
+
+/** El enlace wa.me selecciona destinatario, nunca la cuenta emisora. */
+export function sellerMessage(message,user){
+  return `${message}\n\nAsesor/a: ${user.nombre}\nWhatsApp: ${user.telefono}`
+}
+export function confirmSellerWhatsApp(event,user){
+  if(!user?.telefono || !window.confirm(`Comprueba que WhatsApp está abierto con tu número registrado ${user.telefono}. GeoMax no puede elegir la cuenta emisora. ¿Continuar?`))event.preventDefault()
+}

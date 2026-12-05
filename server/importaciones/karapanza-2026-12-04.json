@@ -1,0 +1,469 @@
+{
+  "urbanizacion": "Karapanza de Corazón III",
+  "aliases": [
+    "Karapanza de Corazon 3"
+  ],
+  "fuente": "Reporte_total_Karapanza_de_Corazon_3.pdf",
+  "fechaReporte": "2026-12-04",
+  "registros": [
+    {
+      "codigo": "A-1",
+      "estado": "vendido",
+      "titular": "CRISTINA VEDIA SANCHEZ",
+      "origen": "A-1"
+    },
+    {
+      "codigo": "A-2",
+      "estado": "vendido",
+      "titular": "LURDES SANTILLAN TELLEZ",
+      "origen": "A-2"
+    },
+    {
+      "codigo": "A-3",
+      "estado": "disponible",
+      "titular": "CORINA HUISA CAMPOS",
+      "origen": "A-3",
+      "revision": "Disponible con titular informado; confirmar antes de asignar titularidad."
+    },
+    {
+      "codigo": "A-4",
+      "estado": "vendido",
+      "titular": "MARÍA ELENA VILLARPANDO ARRATIA",
+      "origen": "A-4-5"
+    },
+    {
+      "codigo": "A-5",
+      "estado": "vendido",
+      "titular": "MARÍA ELENA VILLARPANDO ARRATIA",
+      "origen": "A-4-5"
+    },
+    {
+      "codigo": "A-6",
+      "estado": "vendido",
+      "titular": "ROSMERY TORRES SOICA",
+      "origen": "A-6"
+    },
+    {
+      "codigo": "A-7",
+      "estado": "vendido",
+      "titular": "ARMINDA DELGADO SANTILLAN",
+      "origen": "A-7"
+    },
+    {
+      "codigo": "A-8",
+      "estado": "vendido",
+      "titular": "ANDREA ZARATE",
+      "origen": "A-8"
+    },
+    {
+      "codigo": "A-9",
+      "estado": "vendido",
+      "titular": "VERONICA RAMIREZ RODAS",
+      "origen": "A-9"
+    },
+    {
+      "codigo": "A-10",
+      "estado": "vendido",
+      "titular": "LEIDY RAMIREZ RODAS",
+      "origen": "A-10"
+    },
+    {
+      "codigo": "A-11",
+      "estado": "vendido",
+      "titular": "MABEL RAMIREZ RODAS",
+      "origen": "A-11"
+    },
+    {
+      "codigo": "A-12",
+      "estado": "disponible",
+      "titular": "VICENTE TORIHUANO DIAZ",
+      "origen": "A-12",
+      "revision": "Disponible con titular informado; confirmar antes de asignar titularidad."
+    },
+    {
+      "codigo": "A-13",
+      "estado": "vendido",
+      "titular": "RICARDO MIRANDA LOPEZ",
+      "origen": "A-13"
+    },
+    {
+      "codigo": "A-14",
+      "estado": "vendido",
+      "titular": "RICARDO MIRANDA LOPEZ",
+      "origen": "A-14"
+    },
+    {
+      "codigo": "A-15",
+      "estado": "vendido",
+      "titular": "JULIAN OLLISCO MENDOZA",
+      "origen": "A-15-16-17"
+    },
+    {
+      "codigo": "A-16",
+      "estado": "vendido",
+      "titular": "JULIAN OLLISCO MENDOZA",
+      "origen": "A-15-16-17"
+    },
+    {
+      "codigo": "A-17",
+      "estado": "vendido",
+      "titular": "JULIAN OLLISCO MENDOZA",
+      "origen": "A-15-16-17"
+    },
+    {
+      "codigo": "A-18",
+      "estado": "vendido",
+      "titular": "MARLENE OYOLA PALMA DE PACO",
+      "origen": "A-18"
+    },
+    {
+      "codigo": "B-1",
+      "estado": "vendido",
+      "titular": "ROGELIO SANDOVAL CONDORI",
+      "origen": "B-1-",
+      "revision": "Dos códigos atípicos B--1 y B-1-; ambos vendidos, uno sin titular. Confirmar que corresponde a B-1."
+    },
+    {
+      "codigo": "B-2",
+      "estado": "vendido",
+      "titular": "WALTER MIGUEL MENESES MARTINEZ",
+      "origen": "B-2"
+    },
+    {
+      "codigo": "B-3",
+      "estado": "vendido",
+      "titular": "LIDIA KANCHI FLORES",
+      "origen": "B-3"
+    },
+    {
+      "codigo": "B-4",
+      "estado": "disponible",
+      "titular": null,
+      "origen": "B-4"
+    },
+    {
+      "codigo": "B-5",
+      "estado": "vendido",
+      "titular": "SUSANA QUISPE MAMANI",
+      "origen": "B-5"
+    },
+    {
+      "codigo": "B-6",
+      "estado": "vendido",
+      "titular": "FRANCISCO SANTILLAN TELLEZ",
+      "origen": "B-6"
+    },
+    {
+      "codigo": "B-7",
+      "estado": "disponible",
+      "titular": "JUVENAL PAYLLO DURAN",
+      "origen": "B-7-18",
+      "revision": "Disponible con titular informado; confirmar antes de asignar titularidad."
+    },
+    {
+      "codigo": "B-18",
+      "estado": "disponible",
+      "titular": "JUVENAL PAYLLO DURAN",
+      "origen": "B-7-18",
+      "revision": "Disponible con titular informado; confirmar antes de asignar titularidad."
+    },
+    {
+      "codigo": "B-8",
+      "estado": "vendido",
+      "titular": "DOMINGA QUECAÑO SACACA",
+      "origen": "B-8-9"
+    },
+    {
+      "codigo": "B-9",
+      "estado": "vendido",
+      "titular": "DOMINGA QUECAÑO SACACA",
+      "origen": "B-8-9"
+    },
+    {
+      "codigo": "B-10",
+      "estado": "vendido",
+      "titular": "SILVIO TAQUICHIRI PACHECO",
+      "origen": "B-10"
+    },
+    {
+      "codigo": "B-11",
+      "estado": "vendido",
+      "titular": "MARCOS SANCHEZ PEREZ",
+      "origen": "B-11"
+    },
+    {
+      "codigo": "B-12",
+      "estado": "disponible",
+      "titular": "GEOVANNA GISELA ORTEGA ESTRADA DE ARI",
+      "origen": "B-12",
+      "revision": "Disponible con titular informado; confirmar antes de asignar titularidad."
+    },
+    {
+      "codigo": "B-13",
+      "estado": "vendido",
+      "titular": "CRISTIAN OYOLA PALMA",
+      "origen": "B-13"
+    },
+    {
+      "codigo": "B-14",
+      "estado": "vendido",
+      "titular": "DAVID OYOLA PALMA",
+      "origen": "B-14"
+    },
+    {
+      "codigo": "B-15",
+      "estado": "vendido",
+      "titular": "SANTIAGO RENE POVEDA MARTINEZ",
+      "origen": "B-15"
+    },
+    {
+      "codigo": "B-16",
+      "estado": "disponible",
+      "titular": null,
+      "origen": "B-16"
+    },
+    {
+      "codigo": "B-17",
+      "estado": "disponible",
+      "titular": null,
+      "origen": "B-17"
+    },
+    {
+      "codigo": "B-19",
+      "estado": "vendido",
+      "titular": "YOLANDA SANTILLAN (TEODORA SANTILLAN TELLEZ)",
+      "origen": "B-19",
+      "revision": "El titular incluye dos nombres entre paréntesis; confirmar titular definitivo."
+    },
+    {
+      "codigo": "B-20",
+      "estado": "vendido",
+      "titular": "YOLANDA SANTILLAN TELLEZ",
+      "origen": "B-20-21"
+    },
+    {
+      "codigo": "B-21",
+      "estado": "vendido",
+      "titular": "YOLANDA SANTILLAN TELLEZ",
+      "origen": "B-20-21"
+    },
+    {
+      "codigo": "B-22",
+      "estado": "vendido",
+      "titular": "MARIA ISABEL TIKA UMARRA",
+      "origen": "B-22"
+    }
+  ],
+  "registros_originales": [
+    {
+      "manzano": "A",
+      "lotes": "1",
+      "estado": "vendido",
+      "titular": "CRISTINA VEDIA SANCHEZ"
+    },
+    {
+      "manzano": "A",
+      "lotes": "2",
+      "estado": "vendido",
+      "titular": "LURDES SANTILLAN TELLEZ"
+    },
+    {
+      "manzano": "A",
+      "lotes": "3",
+      "estado": "disponible",
+      "titular": "CORINA HUISA CAMPOS"
+    },
+    {
+      "manzano": "A",
+      "lotes": "4-5",
+      "estado": "vendido",
+      "titular": "MARÍA ELENA VILLARPANDO ARRATIA"
+    },
+    {
+      "manzano": "A",
+      "lotes": "6",
+      "estado": "vendido",
+      "titular": "ROSMERY TORRES SOICA"
+    },
+    {
+      "manzano": "A",
+      "lotes": "7",
+      "estado": "vendido",
+      "titular": "ARMINDA DELGADO SANTILLAN"
+    },
+    {
+      "manzano": "A",
+      "lotes": "8",
+      "estado": "vendido",
+      "titular": "ANDREA ZARATE"
+    },
+    {
+      "manzano": "A",
+      "lotes": "9",
+      "estado": "vendido",
+      "titular": "VERONICA RAMIREZ RODAS"
+    },
+    {
+      "manzano": "A",
+      "lotes": "10",
+      "estado": "vendido",
+      "titular": "LEIDY RAMIREZ RODAS"
+    },
+    {
+      "manzano": "A",
+      "lotes": "11",
+      "estado": "vendido",
+      "titular": "MABEL RAMIREZ RODAS"
+    },
+    {
+      "manzano": "A",
+      "lotes": "12",
+      "estado": "disponible",
+      "titular": "VICENTE TORIHUANO DIAZ"
+    },
+    {
+      "manzano": "A",
+      "lotes": "13",
+      "estado": "vendido",
+      "titular": "RICARDO MIRANDA LOPEZ"
+    },
+    {
+      "manzano": "A",
+      "lotes": "14",
+      "estado": "vendido",
+      "titular": "RICARDO MIRANDA LOPEZ"
+    },
+    {
+      "manzano": "A",
+      "lotes": "15-16-17",
+      "estado": "vendido",
+      "titular": "JULIAN OLLISCO MENDOZA"
+    },
+    {
+      "manzano": "A",
+      "lotes": "18",
+      "estado": "vendido",
+      "titular": "MARLENE OYOLA PALMA DE PACO"
+    },
+    {
+      "manzano": "B",
+      "lotes": "-1",
+      "estado": "vendido",
+      "titular": null
+    },
+    {
+      "manzano": "B",
+      "lotes": "1-",
+      "estado": "vendido",
+      "titular": "ROGELIO SANDOVAL CONDORI"
+    },
+    {
+      "manzano": "B",
+      "lotes": "2",
+      "estado": "vendido",
+      "titular": "WALTER MIGUEL MENESES MARTINEZ"
+    },
+    {
+      "manzano": "B",
+      "lotes": "3",
+      "estado": "vendido",
+      "titular": "LIDIA KANCHI FLORES"
+    },
+    {
+      "manzano": "B",
+      "lotes": "4",
+      "estado": "disponible",
+      "titular": null
+    },
+    {
+      "manzano": "B",
+      "lotes": "5",
+      "estado": "vendido",
+      "titular": "SUSANA QUISPE MAMANI"
+    },
+    {
+      "manzano": "B",
+      "lotes": "6",
+      "estado": "vendido",
+      "titular": "FRANCISCO SANTILLAN TELLEZ"
+    },
+    {
+      "manzano": "B",
+      "lotes": "7-18",
+      "estado": "disponible",
+      "titular": "JUVENAL PAYLLO DURAN"
+    },
+    {
+      "manzano": "B",
+      "lotes": "8-9",
+      "estado": "vendido",
+      "titular": "DOMINGA QUECAÑO SACACA"
+    },
+    {
+      "manzano": "B",
+      "lotes": "10",
+      "estado": "vendido",
+      "titular": "SILVIO TAQUICHIRI PACHECO"
+    },
+    {
+      "manzano": "B",
+      "lotes": "11",
+      "estado": "vendido",
+      "titular": "MARCOS SANCHEZ PEREZ"
+    },
+    {
+      "manzano": "B",
+      "lotes": "12",
+      "estado": "disponible",
+      "titular": "GEOVANNA GISELA ORTEGA ESTRADA DE ARI"
+    },
+    {
+      "manzano": "B",
+      "lotes": "13",
+      "estado": "vendido",
+      "titular": "CRISTIAN OYOLA PALMA"
+    },
+    {
+      "manzano": "B",
+      "lotes": "14",
+      "estado": "vendido",
+      "titular": "DAVID OYOLA PALMA"
+    },
+    {
+      "manzano": "B",
+      "lotes": "15",
+      "estado": "vendido",
+      "titular": "SANTIAGO RENE POVEDA MARTINEZ"
+    },
+    {
+      "manzano": "B",
+      "lotes": "16",
+      "estado": "disponible",
+      "titular": null
+    },
+    {
+      "manzano": "B",
+      "lotes": "17",
+      "estado": "disponible",
+      "titular": null
+    },
+    {
+      "manzano": "B",
+      "lotes": "19",
+      "estado": "vendido",
+      "titular": "YOLANDA SANTILLAN (TEODORA SANTILLAN TELLEZ)"
+    },
+    {
+      "manzano": "B",
+      "lotes": "20-21",
+      "estado": "vendido",
+      "titular": "YOLANDA SANTILLAN TELLEZ"
+    },
+    {
+      "manzano": "B",
+      "lotes": "22",
+      "estado": "vendido",
+      "titular": "MARIA ISABEL TIKA UMARRA"
+    }
+  ]
+}

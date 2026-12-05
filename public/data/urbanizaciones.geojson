@@ -193,6 +193,186 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "URB-PAMPAS-DEL-AEROPUERTO-ALCANTARI-II",
+        "nombre": "Pampas del Aeropuerto Alcantarí II",
+        "ciudad": "Sucre",
+        "descripcion": "Urbanización real digitalizada a partir del plano PAMPAS DEL AEROPUERTO ALCANTARI II. Incluye lotes, área verde y área de equipamiento como capas consultivas.",
+        "superficie_plano_m2": 15240.13,
+        "area_lotes_plano_m2": 10354.84,
+        "area_verde_plano_m2": 447.73,
+        "area_equipamiento_plano_m2": 965.31,
+        "sistema_original": "Plano de lotificación digitalizado sobre referencia cartográfica compartida por el usuario",
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "url_ubicacion": "https://www.google.com/maps/@/data=!4m3!11m2!2s0iTU6DuHsnTWkyuOA77rzJ5zZwQCqQ!3e3!18m1!1e1?utm_source=mstt_0&g_ep=CAESBzI2LjQ4LjAYACC33wEqhwEsMTAwODQwMDQ2LDk0MjA3Mzk0LDk0MjA3NTA2LDk0MjA4NTA2LDk0MjE4NjUzLDk0MjI5ODM5LDEwMDg0ODA5NiwxMDA4MjUwMjUsMTAwODI3OTc1LDEwMDgzODM1OSwxMjE4MTY0NjEsMTAwODQ1OTM4LDEwMDg0NzQ0NSwxMDA4NDk3NTFCAkJP&skid=5860f995-62f1-4099-9e82-e6d4ae02767c&g_st=ac",
+        "coordenada_referencia": [
+          -65.1617222222,
+          -19.1921388889
+        ],
+        "precision_perimetro": "Digitalización referencial a partir del plano entregado y coordenada de referencia compartida; confirmar con levantamiento oficial antes de uso catastral."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.1629448,
+              -19.19207796
+            ],
+            [
+              -65.16292589,
+              -19.19210361
+            ],
+            [
+              -65.16229653,
+              -19.19223869
+            ],
+            [
+              -65.16223058,
+              -19.19222724
+            ],
+            [
+              -65.16217531,
+              -19.19226663
+            ],
+            [
+              -65.16184123,
+              -19.19233989
+            ],
+            [
+              -65.16133163,
+              -19.19288345
+            ],
+            [
+              -65.16119345,
+              -19.19278362
+            ],
+            [
+              -65.16120702,
+              -19.19273142
+            ],
+            [
+              -65.16125212,
+              -19.19268059
+            ],
+            [
+              -65.16124969,
+              -19.1926467
+            ],
+            [
+              -65.1612303,
+              -19.19262197
+            ],
+            [
+              -65.16120023,
+              -19.19261007
+            ],
+            [
+              -65.16116532,
+              -19.19261556
+            ],
+            [
+              -65.1611212,
+              -19.19267692
+            ],
+            [
+              -65.16106883,
+              -19.19269799
+            ],
+            [
+              -65.16073039,
+              -19.19244705
+            ],
+            [
+              -65.16073718,
+              -19.19242324
+            ],
+            [
+              -65.16107465,
+              -19.19198958
+            ],
+            [
+              -65.1612143,
+              -19.19185862
+            ],
+            [
+              -65.16130351,
+              -19.19181099
+            ],
+            [
+              -65.16165165,
+              -19.19167041
+            ],
+            [
+              -65.16177869,
+              -19.19174368
+            ],
+            [
+              -65.16191009,
+              -19.191762
+            ],
+            [
+              -65.16196439,
+              -19.19180504
+            ],
+            [
+              -65.16201433,
+              -19.19180687
+            ],
+            [
+              -65.16204779,
+              -19.19177619
+            ],
+            [
+              -65.16205118,
+              -19.1917075
+            ],
+            [
+              -65.16211955,
+              -19.19161546
+            ],
+            [
+              -65.16214573,
+              -19.191528
+            ],
+            [
+              -65.16221846,
+              -19.19150098
+            ],
+            [
+              -65.16225725,
+              -19.1915193
+            ],
+            [
+              -65.1625666,
+              -19.19176841
+            ],
+            [
+              -65.16255787,
+              -19.19183389
+            ],
+            [
+              -65.16257824,
+              -19.1918719
+            ],
+            [
+              -65.16261897,
+              -19.19188655
+            ],
+            [
+              -65.16269558,
+              -19.19187098
+            ],
+            [
+              -65.1629448,
+              -19.19207796
+            ]
+          ]
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "urbanizacion": "Mi Futuro",
+  "fuente": "Reporte_total_MI_FUTURO (1).pdf",
+  "fechaReporte": "2026-12-04",
+  "registros": [
+    {"codigo":"A-1","estado":"vendido","titular":"JESSICA PAMELA ANDRADE"},
+    {"codigo":"A-2","estado":"vendido","titular":"JESSICA PAMELA ANDRADE"},
+    {"codigo":"A-3","estado":"disponible","titular":"LEONELA BENITO MAMANI DE EYZAGUIRRE","revision":"Disponible con titular; confirmar significado del registro."},
+    {"codigo":"A-4","estado":"vendido","titular":"LEONELA BENITO MAMANI DE EYZAGUIRRE","origen":"A-4-5"},
+    {"codigo":"A-5","estado":"vendido","titular":"LEONELA BENITO MAMANI DE EYZAGUIRRE","origen":"A-4-5"},
+    {"codigo":"A-6","estado":"vendido","titular":"ALICIA MANRIQUE AYARACHI"},
+    {"codigo":"A-14","estado":"disponible","titular":null},
+    {"codigo":"A-15","estado":"disponible","titular":null},
+    {"codigo":"A-19","estado":"vendido","titular":"ROSMERY ARANCIBIA ESTRADA"},
+    {"codigo":"A-20","estado":"vendido","titular":"MARIO CHOQUE RODRIGUEZ"},
+    {"codigo":"A-21","estado":"vendido","titular":"RAUL ESPINOZA CANO","origen":"A-21-22"},
+    {"codigo":"A-22","estado":null,"titular":null,"revision":"El PDF lo lista vendido junto a A-21 (RAUL ESPINOZA CANO) y disponible (BEATRIZ CACERES MENDOZA)."},
+    {"codigo":"A-23","estado":"vendido","titular":"JESSICA PAMELA ANDRADE"}
+  ]
+}

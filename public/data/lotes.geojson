@@ -2903,6 +2903,3791 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-E-01",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "E-1",
+        "lote_numero": 1,
+        "manzano": "E",
+        "superficie_m2": 234.67,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16232562,
+              -19.19201385
+            ],
+            [
+              -65.16239786,
+              -19.19216634
+            ],
+            [
+              -65.16226453,
+              -19.19219611
+            ],
+            [
+              -65.16221458,
+              -19.19208987
+            ],
+            [
+              -65.16221361,
+              -19.19207018
+            ],
+            [
+              -65.16222186,
+              -19.19207293
+            ],
+            [
+              -65.16221701,
+              -19.19206835
+            ],
+            [
+              -65.1622238,
+              -19.19206835
+            ],
+            [
+              -65.16221555,
+              -19.19206606
+            ],
+            [
+              -65.16222913,
+              -19.19205415
+            ],
+            [
+              -65.16232562,
+              -19.19201385
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-E-02",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "E-2",
+        "lote_numero": 2,
+        "manzano": "E",
+        "superficie_m2": 192.05,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16241629,
+              -19.1919763
+            ],
+            [
+              -65.16249484,
+              -19.1921439
+            ],
+            [
+              -65.16240029,
+              -19.19216588
+            ],
+            [
+              -65.16233629,
+              -19.19202988
+            ],
+            [
+              -65.16234065,
+              -19.1920308
+            ],
+            [
+              -65.16233677,
+              -19.19202851
+            ],
+            [
+              -65.16234356,
+              -19.19202255
+            ],
+            [
+              -65.16233532,
+              -19.19202759
+            ],
+            [
+              -65.16232853,
+              -19.19201248
+            ],
+            [
+              -65.16234307,
+              -19.19200653
+            ],
+            [
+              -65.16234356,
+              -19.19200973
+            ],
+            [
+              -65.1623455,
+              -19.19200561
+            ],
+            [
+              -65.16234356,
+              -19.19202255
+            ],
+            [
+              -65.16234647,
+              -19.19200515
+            ],
+            [
+              -65.16241629,
+              -19.1919763
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-E-03",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "E-3",
+        "lote_numero": 3,
+        "manzano": "E",
+        "superficie_m2": 200.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16250648,
+              -19.19193875
+            ],
+            [
+              -65.16254139,
+              -19.19201294
+            ],
+            [
+              -65.16253702,
+              -19.19201706
+            ],
+            [
+              -65.16254333,
+              -19.19201706
+            ],
+            [
+              -65.16253848,
+              -19.19202255
+            ],
+            [
+              -65.16254478,
+              -19.19202072
+            ],
+            [
+              -65.16254139,
+              -19.19202667
+            ],
+            [
+              -65.16254721,
+              -19.19202576
+            ],
+            [
+              -65.16254284,
+              -19.19202942
+            ],
+            [
+              -65.16254963,
+              -19.19203034
+            ],
+            [
+              -65.16258454,
+              -19.19210635
+            ],
+            [
+              -65.16249726,
+              -19.19214299
+            ],
+            [
+              -65.16241871,
+              -19.19197493
+            ],
+            [
+              -65.16250648,
+              -19.19193875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-E-04",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "E-4",
+        "lote_numero": 4,
+        "manzano": "E",
+        "superficie_m2": 200.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16259618,
+              -19.19190166
+            ],
+            [
+              -65.16267473,
+              -19.1920688
+            ],
+            [
+              -65.16258648,
+              -19.19210544
+            ],
+            [
+              -65.1625089,
+              -19.19193784
+            ],
+            [
+              -65.16259618,
+              -19.19190166
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-E-05",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "E-5",
+        "lote_numero": 5,
+        "manzano": "E",
+        "superficie_m2": 296.87,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16268588,
+              -19.19186411
+            ],
+            [
+              -65.16276055,
+              -19.19192273
+            ],
+            [
+              -65.16275861,
+              -19.19192868
+            ],
+            [
+              -65.16276443,
+              -19.19193326
+            ],
+            [
+              -65.16276734,
+              -19.19192822
+            ],
+            [
+              -65.16276782,
+              -19.19193601
+            ],
+            [
+              -65.16277267,
+              -19.19193234
+            ],
+            [
+              -65.16277219,
+              -19.19193784
+            ],
+            [
+              -65.16276928,
+              -19.19193692
+            ],
+            [
+              -65.16277219,
+              -19.19193967
+            ],
+            [
+              -65.16277364,
+              -19.19193463
+            ],
+            [
+              -65.16285025,
+              -19.19199599
+            ],
+            [
+              -65.16267667,
+              -19.19206789
+            ],
+            [
+              -65.1625986,
+              -19.19190029
+            ],
+            [
+              -65.16268588,
+              -19.19186411
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-F-01",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "F-1",
+        "lote_numero": 1,
+        "manzano": "F",
+        "superficie_m2": 220.81,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16123224,
+              -19.1927131
+            ],
+            [
+              -65.16125163,
+              -19.19271676
+            ],
+            [
+              -65.16127006,
+              -19.19270669
+            ],
+            [
+              -65.16139661,
+              -19.19279095
+            ],
+            [
+              -65.16131709,
+              -19.19287704
+            ],
+            [
+              -65.16120314,
+              -19.19279598
+            ],
+            [
+              -65.16119393,
+              -19.19278499
+            ],
+            [
+              -65.16120217,
+              -19.19278179
+            ],
+            [
+              -65.16119539,
+              -19.19278133
+            ],
+            [
+              -65.16120023,
+              -19.19277675
+            ],
+            [
+              -65.16119248,
+              -19.19278087
+            ],
+            [
+              -65.16119539,
+              -19.19276118
+            ],
+            [
+              -65.16123224,
+              -19.1927131
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-F-02",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "F-2",
+        "lote_numero": 2,
+        "manzano": "F",
+        "superficie_m2": 194.16,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.161304,
+              -19.19261602
+            ],
+            [
+              -65.16137527,
+              -19.19266319
+            ],
+            [
+              -65.16137382,
+              -19.19266914
+            ],
+            [
+              -65.16138012,
+              -19.19266639
+            ],
+            [
+              -65.1613777,
+              -19.19267189
+            ],
+            [
+              -65.16138206,
+              -19.19266777
+            ],
+            [
+              -65.16138206,
+              -19.19267463
+            ],
+            [
+              -65.16138691,
+              -19.19267097
+            ],
+            [
+              -65.16146206,
+              -19.19272134
+            ],
+            [
+              -65.16139806,
+              -19.19278957
+            ],
+            [
+              -65.1614,
+              -19.19278683
+            ],
+            [
+              -65.16138933,
+              -19.19278408
+            ],
+            [
+              -65.161272,
+              -19.19270577
+            ],
+            [
+              -65.16127539,
+              -19.19270348
+            ],
+            [
+              -65.16127006,
+              -19.1927044
+            ],
+            [
+              -65.16124872,
+              -19.1926902
+            ],
+            [
+              -65.161304,
+              -19.19261602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-F-03",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "F-3",
+        "lote_numero": 3,
+        "manzano": "F",
+        "superficie_m2": 204.96,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16136024,
+              -19.19254046
+            ],
+            [
+              -65.16152752,
+              -19.19265128
+            ],
+            [
+              -65.16146352,
+              -19.19271951
+            ],
+            [
+              -65.16130545,
+              -19.19261419
+            ],
+            [
+              -65.16136024,
+              -19.19254046
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-F-04",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "F-4",
+        "lote_numero": 4,
+        "manzano": "F",
+        "superficie_m2": 215.76,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16141649,
+              -19.19246445
+            ],
+            [
+              -65.16149698,
+              -19.19251757
+            ],
+            [
+              -65.16149746,
+              -19.19252398
+            ],
+            [
+              -65.16149795,
+              -19.19251894
+            ],
+            [
+              -65.16150134,
+              -19.19252032
+            ],
+            [
+              -65.1614994,
+              -19.19252535
+            ],
+            [
+              -65.16150279,
+              -19.19252123
+            ],
+            [
+              -65.1615057,
+              -19.19252764
+            ],
+            [
+              -65.16150279,
+              -19.19252718
+            ],
+            [
+              -65.1615057,
+              -19.19252947
+            ],
+            [
+              -65.16150861,
+              -19.19252535
+            ],
+            [
+              -65.1615091,
+              -19.19253176
+            ],
+            [
+              -65.16151007,
+              -19.19252673
+            ],
+            [
+              -65.16159249,
+              -19.19258122
+            ],
+            [
+              -65.16152898,
+              -19.19264945
+            ],
+            [
+              -65.16152558,
+              -19.1926467
+            ],
+            [
+              -65.16152946,
+              -19.19264579
+            ],
+            [
+              -65.16152073,
+              -19.19264441
+            ],
+            [
+              -65.16136897,
+              -19.19254321
+            ],
+            [
+              -65.16137285,
+              -19.19254184
+            ],
+            [
+              -65.1613617,
+              -19.19253817
+            ],
+            [
+              -65.16141649,
+              -19.19246445
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-F-05",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "F-5",
+        "lote_numero": 5,
+        "manzano": "F",
+        "superficie_m2": 218.59,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16148534,
+              -19.19237241
+            ],
+            [
+              -65.16163953,
+              -19.19253039
+            ],
+            [
+              -65.16159395,
+              -19.19257939
+            ],
+            [
+              -65.16143006,
+              -19.1924704
+            ],
+            [
+              -65.16143394,
+              -19.19246857
+            ],
+            [
+              -65.16142958,
+              -19.19246857
+            ],
+            [
+              -65.161432,
+              -19.19245758
+            ],
+            [
+              -65.16142861,
+              -19.19245437
+            ],
+            [
+              -65.16142958,
+              -19.19246582
+            ],
+            [
+              -65.16141843,
+              -19.19246262
+            ],
+            [
+              -65.16142861,
+              -19.19245437
+            ],
+            [
+              -65.16142618,
+              -19.19245163
+            ],
+            [
+              -65.16148534,
+              -19.19237241
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-F-06",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "F-6",
+        "lote_numero": 6,
+        "manzano": "F",
+        "superficie_m2": 232.29,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16160995,
+              -19.19231242
+            ],
+            [
+              -65.16168801,
+              -19.19247773
+            ],
+            [
+              -65.16164147,
+              -19.19252902
+            ],
+            [
+              -65.16148679,
+              -19.19237057
+            ],
+            [
+              -65.16149552,
+              -19.19236187
+            ],
+            [
+              -65.1614994,
+              -19.1923692
+            ],
+            [
+              -65.16149891,
+              -19.19236279
+            ],
+            [
+              -65.16150376,
+              -19.19236645
+            ],
+            [
+              -65.16149795,
+              -19.1923605
+            ],
+            [
+              -65.16155613,
+              -19.19233486
+            ],
+            [
+              -65.16155952,
+              -19.19233989
+            ],
+            [
+              -65.16155855,
+              -19.19233394
+            ],
+            [
+              -65.16156195,
+              -19.19233257
+            ],
+            [
+              -65.16156437,
+              -19.1923376
+            ],
+            [
+              -65.16156292,
+              -19.19233211
+            ],
+            [
+              -65.16160995,
+              -19.19231242
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-G-01",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "G-1",
+        "lote_numero": 1,
+        "manzano": "G",
+        "superficie_m2": 268.07,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16215494,
+              -19.19173544
+            ],
+            [
+              -65.1621661,
+              -19.19174459
+            ],
+            [
+              -65.16217967,
+              -19.19174459
+            ],
+            [
+              -65.16226016,
+              -19.19191677
+            ],
+            [
+              -65.16217095,
+              -19.19195295
+            ],
+            [
+              -65.16216367,
+              -19.19195249
+            ],
+            [
+              -65.16216755,
+              -19.19194425
+            ],
+            [
+              -65.16216319,
+              -19.19194974
+            ],
+            [
+              -65.16216173,
+              -19.19194333
+            ],
+            [
+              -65.16216173,
+              -19.19195203
+            ],
+            [
+              -65.16214476,
+              -19.19194013
+            ],
+            [
+              -65.16206621,
+              -19.19177207
+            ],
+            [
+              -65.16215494,
+              -19.19173544
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-G-02",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "G-2",
+        "lote_numero": 2,
+        "manzano": "G",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16226162,
+              -19.19169056
+            ],
+            [
+              -65.16234986,
+              -19.19187922
+            ],
+            [
+              -65.16226307,
+              -19.19191632
+            ],
+            [
+              -65.1621821,
+              -19.19174459
+            ],
+            [
+              -65.16218646,
+              -19.19174505
+            ],
+            [
+              -65.16218064,
+              -19.19174185
+            ],
+            [
+              -65.16217385,
+              -19.19172719
+            ],
+            [
+              -65.16226162,
+              -19.19169056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-G-03",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "G-3",
+        "lote_numero": 3,
+        "manzano": "G",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16235083,
+              -19.19165301
+            ],
+            [
+              -65.16239253,
+              -19.19174002
+            ],
+            [
+              -65.1623872,
+              -19.19174231
+            ],
+            [
+              -65.16238914,
+              -19.19174643
+            ],
+            [
+              -65.16239641,
+              -19.19174826
+            ],
+            [
+              -65.16239108,
+              -19.19175055
+            ],
+            [
+              -65.16239835,
+              -19.19175238
+            ],
+            [
+              -65.16239302,
+              -19.19175467
+            ],
+            [
+              -65.16239932,
+              -19.19175421
+            ],
+            [
+              -65.16244005,
+              -19.19184167
+            ],
+            [
+              -65.16235229,
+              -19.19187877
+            ],
+            [
+              -65.16226404,
+              -19.1916901
+            ],
+            [
+              -65.16235083,
+              -19.19165301
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-G-04",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "G-4",
+        "lote_numero": 4,
+        "manzano": "G",
+        "superficie_m2": 240.37,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16235374,
+              -19.19165164
+            ],
+            [
+              -65.1623935,
+              -19.19163515
+            ],
+            [
+              -65.16239496,
+              -19.19164202
+            ],
+            [
+              -65.16239496,
+              -19.19163469
+            ],
+            [
+              -65.16240077,
+              -19.19163424
+            ],
+            [
+              -65.16248369,
+              -19.19170063
+            ],
+            [
+              -65.1624866,
+              -19.19171025
+            ],
+            [
+              -65.16249435,
+              -19.19171025
+            ],
+            [
+              -65.16249096,
+              -19.19171483
+            ],
+            [
+              -65.16249532,
+              -19.19171117
+            ],
+            [
+              -65.16249435,
+              -19.1917162
+            ],
+            [
+              -65.16249678,
+              -19.19171208
+            ],
+            [
+              -65.16258357,
+              -19.19178214
+            ],
+            [
+              -65.16244247,
+              -19.19184122
+            ],
+            [
+              -65.16235374,
+              -19.19165164
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-G-05",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "G-5",
+        "lote_numero": 5,
+        "manzano": "G",
+        "superficie_m2": 307.58,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16239738,
+              -19.19163149
+            ],
+            [
+              -65.16215688,
+              -19.19173223
+            ],
+            [
+              -65.16215591,
+              -19.19172857
+            ],
+            [
+              -65.16215349,
+              -19.1917336
+            ],
+            [
+              -65.16206621,
+              -19.19176978
+            ],
+            [
+              -65.16204973,
+              -19.19173589
+            ],
+            [
+              -65.16204827,
+              -19.19171895
+            ],
+            [
+              -65.16205652,
+              -19.19172124
+            ],
+            [
+              -65.16205167,
+              -19.19171804
+            ],
+            [
+              -65.16205749,
+              -19.1917162
+            ],
+            [
+              -65.16204876,
+              -19.1917162
+            ],
+            [
+              -65.16205215,
+              -19.19170521
+            ],
+            [
+              -65.16207737,
+              -19.19167591
+            ],
+            [
+              -65.16231883,
+              -19.19157471
+            ],
+            [
+              -65.1623198,
+              -19.19157974
+            ],
+            [
+              -65.16232319,
+              -19.19157287
+            ],
+            [
+              -65.16235374,
+              -19.1915976
+            ],
+            [
+              -65.16235229,
+              -19.19160264
+            ],
+            [
+              -65.16236101,
+              -19.19160218
+            ],
+            [
+              -65.16236005,
+              -19.19160859
+            ],
+            [
+              -65.16236489,
+              -19.19160539
+            ],
+            [
+              -65.16236295,
+              -19.19161088
+            ],
+            [
+              -65.16237023,
+              -19.19160997
+            ],
+            [
+              -65.16239738,
+              -19.19163149
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-G-06",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "G-6",
+        "lote_numero": 6,
+        "manzano": "G",
+        "superficie_m2": 202.21,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16232126,
+              -19.1915715
+            ],
+            [
+              -65.16208173,
+              -19.19167179
+            ],
+            [
+              -65.16210937,
+              -19.19163469
+            ],
+            [
+              -65.16212585,
+              -19.19160401
+            ],
+            [
+              -65.16214719,
+              -19.19152159
+            ],
+            [
+              -65.16217967,
+              -19.19151289
+            ],
+            [
+              -65.16218404,
+              -19.19151518
+            ],
+            [
+              -65.16218452,
+              -19.19151151
+            ],
+            [
+              -65.16218598,
+              -19.19151472
+            ],
+            [
+              -65.16218937,
+              -19.19151334
+            ],
+            [
+              -65.16218695,
+              -19.1915106
+            ],
+            [
+              -65.16219373,
+              -19.19151243
+            ],
+            [
+              -65.16219955,
+              -19.19150602
+            ],
+            [
+              -65.16222913,
+              -19.19149823
+            ],
+            [
+              -65.16226889,
+              -19.19152891
+            ],
+            [
+              -65.16226647,
+              -19.19153349
+            ],
+            [
+              -65.16226937,
+              -19.19153487
+            ],
+            [
+              -65.16226986,
+              -19.19153075
+            ],
+            [
+              -65.16227374,
+              -19.19153395
+            ],
+            [
+              -65.16227034,
+              -19.19153761
+            ],
+            [
+              -65.16227665,
+              -19.19153578
+            ],
+            [
+              -65.16227519,
+              -19.19154082
+            ],
+            [
+              -65.1622781,
+              -19.19153716
+            ],
+            [
+              -65.16227859,
+              -19.19154311
+            ],
+            [
+              -65.16228247,
+              -19.19154036
+            ],
+            [
+              -65.16232126,
+              -19.1915715
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-01",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-1",
+        "lote_numero": 1,
+        "manzano": "H",
+        "superficie_m2": 248.07,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16194548,
+              -19.1917968
+            ],
+            [
+              -65.16203567,
+              -19.19199096
+            ],
+            [
+              -65.16203373,
+              -19.19200332
+            ],
+            [
+              -65.16202694,
+              -19.19199874
+            ],
+            [
+              -65.16203082,
+              -19.19200424
+            ],
+            [
+              -65.16202403,
+              -19.19200332
+            ],
+            [
+              -65.16203227,
+              -19.19200561
+            ],
+            [
+              -65.16202451,
+              -19.19201477
+            ],
+            [
+              -65.16195712,
+              -19.19204362
+            ],
+            [
+              -65.1618582,
+              -19.19183389
+            ],
+            [
+              -65.16194548,
+              -19.1917968
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-02",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-2",
+        "lote_numero": 2,
+        "manzano": "H",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16185578,
+              -19.19183435
+            ],
+            [
+              -65.16195421,
+              -19.19204316
+            ],
+            [
+              -65.16187566,
+              -19.1920775
+            ],
+            [
+              -65.16177723,
+              -19.19186732
+            ],
+            [
+              -65.16185578,
+              -19.19183435
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-03",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-3",
+        "lote_numero": 3,
+        "manzano": "H",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16177481,
+              -19.19186823
+            ],
+            [
+              -65.16182135,
+              -19.19196577
+            ],
+            [
+              -65.16181602,
+              -19.19196852
+            ],
+            [
+              -65.16181893,
+              -19.1919731
+            ],
+            [
+              -65.16182426,
+              -19.19197264
+            ],
+            [
+              -65.16182038,
+              -19.19197768
+            ],
+            [
+              -65.1618262,
+              -19.19197722
+            ],
+            [
+              -65.16182232,
+              -19.1919818
+            ],
+            [
+              -65.16182814,
+              -19.19198088
+            ],
+            [
+              -65.16187323,
+              -19.1920775
+            ],
+            [
+              -65.16179517,
+              -19.19211139
+            ],
+            [
+              -65.16169626,
+              -19.19190166
+            ],
+            [
+              -65.16177481,
+              -19.19186823
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-04",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-4",
+        "lote_numero": 4,
+        "manzano": "H",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16169383,
+              -19.19190212
+            ],
+            [
+              -65.16179275,
+              -19.19211139
+            ],
+            [
+              -65.16171468,
+              -19.19214482
+            ],
+            [
+              -65.16161528,
+              -19.19193555
+            ],
+            [
+              -65.16169383,
+              -19.19190212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-05",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-5",
+        "lote_numero": 5,
+        "manzano": "H",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16161237,
+              -19.19193601
+            ],
+            [
+              -65.16165844,
+              -19.19203217
+            ],
+            [
+              -65.16165456,
+              -19.19203629
+            ],
+            [
+              -65.16166038,
+              -19.19203629
+            ],
+            [
+              -65.16165601,
+              -19.1920395
+            ],
+            [
+              -65.1616628,
+              -19.19204087
+            ],
+            [
+              -65.16165844,
+              -19.19204453
+            ],
+            [
+              -65.16166474,
+              -19.19204499
+            ],
+            [
+              -65.16166038,
+              -19.19204866
+            ],
+            [
+              -65.1616662,
+              -19.1920482
+            ],
+            [
+              -65.16171177,
+              -19.19214573
+            ],
+            [
+              -65.16163371,
+              -19.19217825
+            ],
+            [
+              -65.16153431,
+              -19.19196852
+            ],
+            [
+              -65.16161237,
+              -19.19193601
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-06",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-6",
+        "lote_numero": 6,
+        "manzano": "H",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16153189,
+              -19.19196943
+            ],
+            [
+              -65.16157843,
+              -19.19206697
+            ],
+            [
+              -65.1615731,
+              -19.19206972
+            ],
+            [
+              -65.16158037,
+              -19.19207109
+            ],
+            [
+              -65.16157504,
+              -19.19207384
+            ],
+            [
+              -65.16158134,
+              -19.19207384
+            ],
+            [
+              -65.16157746,
+              -19.19207888
+            ],
+            [
+              -65.16158328,
+              -19.19207842
+            ],
+            [
+              -65.1615794,
+              -19.192083
+            ],
+            [
+              -65.16158522,
+              -19.19208254
+            ],
+            [
+              -65.16163031,
+              -19.19217871
+            ],
+            [
+              -65.16155225,
+              -19.19221213
+            ],
+            [
+              -65.16145382,
+              -19.19200286
+            ],
+            [
+              -65.16153189,
+              -19.19196943
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-07",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-7",
+        "lote_numero": 7,
+        "manzano": "H",
+        "superficie_m2": 293.29,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16145091,
+              -19.19200332
+            ],
+            [
+              -65.16149649,
+              -19.19209857
+            ],
+            [
+              -65.16149261,
+              -19.19210269
+            ],
+            [
+              -65.16149891,
+              -19.19210406
+            ],
+            [
+              -65.16149358,
+              -19.19210727
+            ],
+            [
+              -65.16150037,
+              -19.19210727
+            ],
+            [
+              -65.16150182,
+              -19.19211093
+            ],
+            [
+              -65.16149698,
+              -19.19211231
+            ],
+            [
+              -65.16150279,
+              -19.19211231
+            ],
+            [
+              -65.16149843,
+              -19.19211505
+            ],
+            [
+              -65.16150085,
+              -19.19211734
+            ],
+            [
+              -65.16150328,
+              -19.19211368
+            ],
+            [
+              -65.16154983,
+              -19.19221259
+            ],
+            [
+              -65.16147079,
+              -19.19224648
+            ],
+            [
+              -65.16132485,
+              -19.19206926
+            ],
+            [
+              -65.16145091,
+              -19.19200332
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-08",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-8",
+        "lote_numero": 8,
+        "manzano": "H",
+        "superficie_m2": 266.97,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16132291,
+              -19.19207064
+            ],
+            [
+              -65.16146837,
+              -19.19224694
+            ],
+            [
+              -65.16143103,
+              -19.19226571
+            ],
+            [
+              -65.1614034,
+              -19.19228815
+            ],
+            [
+              -65.16123515,
+              -19.19217596
+            ],
+            [
+              -65.16123854,
+              -19.19217413
+            ],
+            [
+              -65.16121963,
+              -19.19216588
+            ],
+            [
+              -65.16132291,
+              -19.19207064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-09",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-9",
+        "lote_numero": 9,
+        "manzano": "H",
+        "superficie_m2": 206.64,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16121817,
+              -19.19216726
+            ],
+            [
+              -65.16122448,
+              -19.19217138
+            ],
+            [
+              -65.16122351,
+              -19.19217733
+            ],
+            [
+              -65.16122545,
+              -19.19217184
+            ],
+            [
+              -65.16123175,
+              -19.19217642
+            ],
+            [
+              -65.16122933,
+              -19.19217962
+            ],
+            [
+              -65.16123369,
+              -19.19217733
+            ],
+            [
+              -65.16131175,
+              -19.19222908
+            ],
+            [
+              -65.16130982,
+              -19.19223503
+            ],
+            [
+              -65.16131369,
+              -19.19223045
+            ],
+            [
+              -65.16131272,
+              -19.19223686
+            ],
+            [
+              -65.16131757,
+              -19.1922332
+            ],
+            [
+              -65.16140194,
+              -19.19228998
+            ],
+            [
+              -65.16135103,
+              -19.19235546
+            ],
+            [
+              -65.16116823,
+              -19.19223411
+            ],
+            [
+              -65.16120702,
+              -19.19218191
+            ],
+            [
+              -65.16120848,
+              -19.19218512
+            ],
+            [
+              -65.16120848,
+              -19.19218099
+            ],
+            [
+              -65.16122836,
+              -19.19218099
+            ],
+            [
+              -65.16120896,
+              -19.19218008
+            ],
+            [
+              -65.16121817,
+              -19.19216726
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-10",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-10",
+        "lote_numero": 10,
+        "manzano": "H",
+        "superficie_m2": 206.52,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16116678,
+              -19.19223549
+            ],
+            [
+              -65.16134957,
+              -19.19235729
+            ],
+            [
+              -65.16130012,
+              -19.19242369
+            ],
+            [
+              -65.16111732,
+              -19.19230234
+            ],
+            [
+              -65.16116678,
+              -19.19223549
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-11",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-11",
+        "lote_numero": 11,
+        "manzano": "H",
+        "superficie_m2": 206.52,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16111587,
+              -19.19230418
+            ],
+            [
+              -65.16119975,
+              -19.19235958
+            ],
+            [
+              -65.16119878,
+              -19.192366
+            ],
+            [
+              -65.16120266,
+              -19.19236187
+            ],
+            [
+              -65.16120799,
+              -19.19236508
+            ],
+            [
+              -65.1612046,
+              -19.19237149
+            ],
+            [
+              -65.16121914,
+              -19.19237607
+            ],
+            [
+              -65.16121139,
+              -19.19237012
+            ],
+            [
+              -65.16121721,
+              -19.19237103
+            ],
+            [
+              -65.16129866,
+              -19.19242507
+            ],
+            [
+              -65.16124921,
+              -19.19249192
+            ],
+            [
+              -65.1612463,
+              -19.19249055
+            ],
+            [
+              -65.16125018,
+              -19.19248918
+            ],
+            [
+              -65.16124484,
+              -19.19248963
+            ],
+            [
+              -65.16106641,
+              -19.19237057
+            ],
+            [
+              -65.16111587,
+              -19.19230418
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-12",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-12",
+        "lote_numero": 12,
+        "manzano": "H",
+        "superficie_m2": 206.52,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16106496,
+              -19.19237241
+            ],
+            [
+              -65.16124775,
+              -19.19249376
+            ],
+            [
+              -65.1611983,
+              -19.19256061
+            ],
+            [
+              -65.1610155,
+              -19.1924388
+            ],
+            [
+              -65.16106496,
+              -19.19237241
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-13",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-13",
+        "lote_numero": 13,
+        "manzano": "H",
+        "superficie_m2": 206.52,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16101404,
+              -19.19244064
+            ],
+            [
+              -65.16110181,
+              -19.19249925
+            ],
+            [
+              -65.16109793,
+              -19.19249696
+            ],
+            [
+              -65.1610955,
+              -19.19250291
+            ],
+            [
+              -65.16109793,
+              -19.19250017
+            ],
+            [
+              -65.16110084,
+              -19.19250475
+            ],
+            [
+              -65.16110423,
+              -19.19250062
+            ],
+            [
+              -65.16110375,
+              -19.19250704
+            ],
+            [
+              -65.16110956,
+              -19.19250429
+            ],
+            [
+              -65.16110714,
+              -19.19250933
+            ],
+            [
+              -65.16111247,
+              -19.19250612
+            ],
+            [
+              -65.16119684,
+              -19.19256244
+            ],
+            [
+              -65.1611469,
+              -19.19262838
+            ],
+            [
+              -65.16096459,
+              -19.19250749
+            ],
+            [
+              -65.16101404,
+              -19.19244064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-14",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-14",
+        "lote_numero": 14,
+        "manzano": "H",
+        "superficie_m2": 237.85,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16096313,
+              -19.19250887
+            ],
+            [
+              -65.1610475,
+              -19.19256519
+            ],
+            [
+              -65.16104411,
+              -19.19256977
+            ],
+            [
+              -65.16104895,
+              -19.19257343
+            ],
+            [
+              -65.16105235,
+              -19.1925684
+            ],
+            [
+              -65.16105623,
+              -19.19257114
+            ],
+            [
+              -65.1610538,
+              -19.19257664
+            ],
+            [
+              -65.16105574,
+              -19.19257206
+            ],
+            [
+              -65.16105962,
+              -19.19257343
+            ],
+            [
+              -65.1610572,
+              -19.19257893
+            ],
+            [
+              -65.16106059,
+              -19.19257389
+            ],
+            [
+              -65.16114496,
+              -19.19263022
+            ],
+            [
+              -65.16113575,
+              -19.1926435
+            ],
+            [
+              -65.1611309,
+              -19.19264121
+            ],
+            [
+              -65.16113478,
+              -19.19264487
+            ],
+            [
+              -65.16109599,
+              -19.19269478
+            ],
+            [
+              -65.16108338,
+              -19.19269936
+            ],
+            [
+              -65.16108435,
+              -19.19269158
+            ],
+            [
+              -65.16108241,
+              -19.19269707
+            ],
+            [
+              -65.16107902,
+              -19.19269158
+            ],
+            [
+              -65.16108144,
+              -19.19269982
+            ],
+            [
+              -65.16106253,
+              -19.19269478
+            ],
+            [
+              -65.16090786,
+              -19.19258351
+            ],
+            [
+              -65.1609515,
+              -19.19252444
+            ],
+            [
+              -65.16095489,
+              -19.19252581
+            ],
+            [
+              -65.16096313,
+              -19.19250887
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-15",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-15",
+        "lote_numero": 15,
+        "manzano": "H",
+        "superficie_m2": 228.31,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16077015,
+              -19.19238065
+            ],
+            [
+              -65.16085355,
+              -19.1924356
+            ],
+            [
+              -65.16086034,
+              -19.19244796
+            ],
+            [
+              -65.16086373,
+              -19.19244293
+            ],
+            [
+              -65.16086713,
+              -19.19244522
+            ],
+            [
+              -65.16086519,
+              -19.19245117
+            ],
+            [
+              -65.16086858,
+              -19.19244613
+            ],
+            [
+              -65.1608681,
+              -19.192453
+            ],
+            [
+              -65.16087198,
+              -19.19244842
+            ],
+            [
+              -65.16094762,
+              -19.19249879
+            ],
+            [
+              -65.16094519,
+              -19.19250933
+            ],
+            [
+              -65.16095198,
+              -19.19252032
+            ],
+            [
+              -65.16090543,
+              -19.19258168
+            ],
+            [
+              -65.1607333,
+              -19.19245529
+            ],
+            [
+              -65.16073039,
+              -19.19244705
+            ],
+            [
+              -65.16073961,
+              -19.19244705
+            ],
+            [
+              -65.16073282,
+              -19.19244522
+            ],
+            [
+              -65.16073864,
+              -19.19244201
+            ],
+            [
+              -65.16072991,
+              -19.19244476
+            ],
+            [
+              -65.16073185,
+              -19.19243148
+            ],
+            [
+              -65.16077015,
+              -19.19238065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-16",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-16",
+        "lote_numero": 16,
+        "manzano": "H",
+        "superficie_m2": 214.83,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16082252,
+              -19.19231379
+            ],
+            [
+              -65.16091319,
+              -19.19237332
+            ],
+            [
+              -65.16091271,
+              -19.19237973
+            ],
+            [
+              -65.16091416,
+              -19.19237515
+            ],
+            [
+              -65.16091804,
+              -19.19237653
+            ],
+            [
+              -65.16091659,
+              -19.19238248
+            ],
+            [
+              -65.16092143,
+              -19.19237882
+            ],
+            [
+              -65.16091949,
+              -19.19238431
+            ],
+            [
+              -65.16092434,
+              -19.19238065
+            ],
+            [
+              -65.1610121,
+              -19.19243926
+            ],
+            [
+              -65.16096265,
+              -19.19250612
+            ],
+            [
+              -65.16095053,
+              -19.19249788
+            ],
+            [
+              -65.16095441,
+              -19.19249605
+            ],
+            [
+              -65.1609481,
+              -19.1924965
+            ],
+            [
+              -65.16087052,
+              -19.19244522
+            ],
+            [
+              -65.16088119,
+              -19.19244613
+            ],
+            [
+              -65.16086858,
+              -19.19244384
+            ],
+            [
+              -65.16085113,
+              -19.1924301
+            ],
+            [
+              -65.16092725,
+              -19.19242781
+            ],
+            [
+              -65.16092677,
+              -19.19243194
+            ],
+            [
+              -65.16092628,
+              -19.19242095
+            ],
+            [
+              -65.16092725,
+              -19.1924269
+            ],
+            [
+              -65.16088943,
+              -19.1924269
+            ],
+            [
+              -65.16088943,
+              -19.19240721
+            ],
+            [
+              -65.16090252,
+              -19.19240767
+            ],
+            [
+              -65.16087877,
+              -19.19240721
+            ],
+            [
+              -65.16088846,
+              -19.19240721
+            ],
+            [
+              -65.16088846,
+              -19.1924269
+            ],
+            [
+              -65.16085016,
+              -19.19242598
+            ],
+            [
+              -65.16085064,
+              -19.19243148
+            ],
+            [
+              -65.16077209,
+              -19.19237928
+            ],
+            [
+              -65.16082252,
+              -19.19231379
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-17",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-17",
+        "lote_numero": 17,
+        "manzano": "H",
+        "superficie_m2": 213.28,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16087489,
+              -19.19224602
+            ],
+            [
+              -65.1610635,
+              -19.19237103
+            ],
+            [
+              -65.16101356,
+              -19.19243743
+            ],
+            [
+              -65.16082446,
+              -19.19231196
+            ],
+            [
+              -65.16087489,
+              -19.19224602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-18",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-18",
+        "lote_numero": 18,
+        "manzano": "H",
+        "superficie_m2": 211.73,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16092725,
+              -19.19217825
+            ],
+            [
+              -65.16101404,
+              -19.19223595
+            ],
+            [
+              -65.16101162,
+              -19.19224098
+            ],
+            [
+              -65.16101647,
+              -19.19223732
+            ],
+            [
+              -65.16101501,
+              -19.19224327
+            ],
+            [
+              -65.16101841,
+              -19.19223869
+            ],
+            [
+              -65.16111393,
+              -19.1923028
+            ],
+            [
+              -65.16106447,
+              -19.19236966
+            ],
+            [
+              -65.16087634,
+              -19.19224419
+            ],
+            [
+              -65.16092725,
+              -19.19217825
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-19",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-19",
+        "lote_numero": 19,
+        "manzano": "H",
+        "superficie_m2": 210.18,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16097962,
+              -19.19211139
+            ],
+            [
+              -65.16116484,
+              -19.19223411
+            ],
+            [
+              -65.16111538,
+              -19.19230143
+            ],
+            [
+              -65.16092871,
+              -19.19217687
+            ],
+            [
+              -65.16097962,
+              -19.19211139
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-20",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-20",
+        "lote_numero": 20,
+        "manzano": "H",
+        "superficie_m2": 208.63,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16103247,
+              -19.19204408
+            ],
+            [
+              -65.16111684,
+              -19.19209994
+            ],
+            [
+              -65.16111538,
+              -19.19210681
+            ],
+            [
+              -65.16112023,
+              -19.19210223
+            ],
+            [
+              -65.16111829,
+              -19.19210727
+            ],
+            [
+              -65.16112508,
+              -19.19210544
+            ],
+            [
+              -65.16112411,
+              -19.19211139
+            ],
+            [
+              -65.16112847,
+              -19.19210773
+            ],
+            [
+              -65.16112702,
+              -19.19211322
+            ],
+            [
+              -65.16113187,
+              -19.19211002
+            ],
+            [
+              -65.16121624,
+              -19.19216588
+            ],
+            [
+              -65.16120799,
+              -19.19217733
+            ],
+            [
+              -65.16120605,
+              -19.19217458
+            ],
+            [
+              -65.16120654,
+              -19.19217916
+            ],
+            [
+              -65.16116629,
+              -19.19223274
+            ],
+            [
+              -65.16098156,
+              -19.19210956
+            ],
+            [
+              -65.16103247,
+              -19.19204408
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-21",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-21",
+        "lote_numero": 21,
+        "manzano": "H",
+        "superficie_m2": 218.71,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.1610989,
+              -19.19196348
+            ],
+            [
+              -65.16126909,
+              -19.19211734
+            ],
+            [
+              -65.16121769,
+              -19.19216451
+            ],
+            [
+              -65.16103392,
+              -19.19204224
+            ],
+            [
+              -65.1610989,
+              -19.19196348
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-22",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-22",
+        "lote_numero": 22,
+        "manzano": "H",
+        "superficie_m2": 225.92,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16117211,
+              -19.19188976
+            ],
+            [
+              -65.16132194,
+              -19.1920688
+            ],
+            [
+              -65.16127103,
+              -19.19211597
+            ],
+            [
+              -65.16126715,
+              -19.19211276
+            ],
+            [
+              -65.16127103,
+              -19.19211185
+            ],
+            [
+              -65.16125745,
+              -19.19210452
+            ],
+            [
+              -65.16110084,
+              -19.19196257
+            ],
+            [
+              -65.1611309,
+              -19.19193143
+            ],
+            [
+              -65.16113526,
+              -19.19193555
+            ],
+            [
+              -65.16113769,
+              -19.19193326
+            ],
+            [
+              -65.16113381,
+              -19.19192822
+            ],
+            [
+              -65.16113963,
+              -19.19193005
+            ],
+            [
+              -65.16113866,
+              -19.19192318
+            ],
+            [
+              -65.16114253,
+              -19.19192639
+            ],
+            [
+              -65.16114205,
+              -19.19192089
+            ],
+            [
+              -65.16114641,
+              -19.19192318
+            ],
+            [
+              -65.16114399,
+              -19.19191906
+            ],
+            [
+              -65.16117211,
+              -19.19188976
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-23",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-23",
+        "lote_numero": 23,
+        "manzano": "H",
+        "superficie_m2": 235.67,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16126278,
+              -19.19183068
+            ],
+            [
+              -65.16138594,
+              -19.19203446
+            ],
+            [
+              -65.16132436,
+              -19.19206743
+            ],
+            [
+              -65.16117502,
+              -19.19188838
+            ],
+            [
+              -65.1612143,
+              -19.19185862
+            ],
+            [
+              -65.16126278,
+              -19.19183068
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-24",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-24",
+        "lote_numero": 24,
+        "manzano": "H",
+        "superficie_m2": 222.58,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16135151,
+              -19.19179085
+            ],
+            [
+              -65.16139758,
+              -19.19188747
+            ],
+            [
+              -65.16139321,
+              -19.19189067
+            ],
+            [
+              -65.16139515,
+              -19.19189479
+            ],
+            [
+              -65.16140146,
+              -19.19189571
+            ],
+            [
+              -65.16139709,
+              -19.19190075
+            ],
+            [
+              -65.16140049,
+              -19.19190487
+            ],
+            [
+              -65.16140388,
+              -19.1919012
+            ],
+            [
+              -65.16145043,
+              -19.19200012
+            ],
+            [
+              -65.16138836,
+              -19.192034
+            ],
+            [
+              -65.16126521,
+              -19.19183023
+            ],
+            [
+              -65.16135151,
+              -19.19179085
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-25",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-25",
+        "lote_numero": 25,
+        "manzano": "H",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16143249,
+              -19.19175696
+            ],
+            [
+              -65.16147855,
+              -19.19185358
+            ],
+            [
+              -65.1614737,
+              -19.19185679
+            ],
+            [
+              -65.16148049,
+              -19.1918577
+            ],
+            [
+              -65.16147564,
+              -19.19186137
+            ],
+            [
+              -65.16148146,
+              -19.19185999
+            ],
+            [
+              -65.16148291,
+              -19.19186503
+            ],
+            [
+              -65.16147807,
+              -19.1918664
+            ],
+            [
+              -65.16148437,
+              -19.19186594
+            ],
+            [
+              -65.16147952,
+              -19.19186915
+            ],
+            [
+              -65.16148582,
+              -19.19186915
+            ],
+            [
+              -65.1615314,
+              -19.19196669
+            ],
+            [
+              -65.16145334,
+              -19.19200012
+            ],
+            [
+              -65.16135442,
+              -19.19179039
+            ],
+            [
+              -65.16143249,
+              -19.19175696
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-26",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-26",
+        "lote_numero": 26,
+        "manzano": "H",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16151346,
+              -19.19172353
+            ],
+            [
+              -65.16155952,
+              -19.19182015
+            ],
+            [
+              -65.16155516,
+              -19.19182382
+            ],
+            [
+              -65.16156146,
+              -19.19182427
+            ],
+            [
+              -65.16155661,
+              -19.19182656
+            ],
+            [
+              -65.1615634,
+              -19.19182839
+            ],
+            [
+              -65.16155904,
+              -19.1918316
+            ],
+            [
+              -65.16156534,
+              -19.19183252
+            ],
+            [
+              -65.16156049,
+              -19.19183481
+            ],
+            [
+              -65.16156777,
+              -19.19183755
+            ],
+            [
+              -65.16161237,
+              -19.19193372
+            ],
+            [
+              -65.16153383,
+              -19.19196669
+            ],
+            [
+              -65.1614354,
+              -19.19175696
+            ],
+            [
+              -65.16151346,
+              -19.19172353
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-27",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-27",
+        "lote_numero": 27,
+        "manzano": "H",
+        "superficie_m2": 225.0,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16159443,
+              -19.19168964
+            ],
+            [
+              -65.16164244,
+              -19.19179085
+            ],
+            [
+              -65.16163759,
+              -19.19178764
+            ],
+            [
+              -65.16163468,
+              -19.1917913
+            ],
+            [
+              -65.16163807,
+              -19.19179497
+            ],
+            [
+              -65.16164292,
+              -19.19179222
+            ],
+            [
+              -65.16164632,
+              -19.19179955
+            ],
+            [
+              -65.16164292,
+              -19.19180275
+            ],
+            [
+              -65.1616405,
+              -19.19179863
+            ],
+            [
+              -65.16164486,
+              -19.19179634
+            ],
+            [
+              -65.16163904,
+              -19.19179863
+            ],
+            [
+              -65.16164244,
+              -19.19180458
+            ],
+            [
+              -65.1616468,
+              -19.19180046
+            ],
+            [
+              -65.16169335,
+              -19.19189983
+            ],
+            [
+              -65.16161431,
+              -19.19193326
+            ],
+            [
+              -65.16151637,
+              -19.19172307
+            ],
+            [
+              -65.16159443,
+              -19.19168964
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PAA2-H-28",
+        "urbanizacion": "Pampas del Aeropuerto Alcantarí II",
+        "codigo": "H-28",
+        "lote_numero": 28,
+        "manzano": "H",
+        "superficie_m2": 407.71,
+        "estado": "pendiente",
+        "precio": null,
+        "precio_usd": "",
+        "cuota_inicial_usd": "",
+        "plazo_meses": null,
+        "tipo_cambio": "7",
+        "promocion": "",
+        "servicios": [],
+        "fuente": "PAMPAS DEL AEROPUERTO ALCANTARI II.pdf",
+        "precision_geometria": "Contorno digitalizado desde el plano. Se usa como referencia visual; no reemplaza levantamiento catastral individual.",
+        "observaciones": "Estado comercial sin confirmar. Verificar medidas, colindancias y documentación antes de emitir cotización."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -65.16159734,
+              -19.19168919
+            ],
+            [
+              -65.16164826,
+              -19.19167041
+            ],
+            [
+              -65.16164777,
+              -19.1916782
+            ],
+            [
+              -65.16165068,
+              -19.19167224
+            ],
+            [
+              -65.16165359,
+              -19.19167774
+            ],
+            [
+              -65.16165165,
+              -19.19167041
+            ],
+            [
+              -65.16166474,
+              -19.19167224
+            ],
+            [
+              -65.16167977,
+              -19.19167957
+            ],
+            [
+              -65.1617302,
+              -19.19171987
+            ],
+            [
+              -65.16176171,
+              -19.19173681
+            ],
+            [
+              -65.16183202,
+              -19.19175787
+            ],
+            [
+              -65.16191009,
+              -19.191762
+            ],
+            [
+              -65.16192609,
+              -19.19176932
+            ],
+            [
+              -65.16191978,
+              -19.19177436
+            ],
+            [
+              -65.16192657,
+              -19.19177115
+            ],
+            [
+              -65.16192463,
+              -19.19177757
+            ],
+            [
+              -65.161929,
+              -19.19177115
+            ],
+            [
+              -65.161945,
+              -19.19179451
+            ],
+            [
+              -65.16171177,
+              -19.1918925
+            ],
+            [
+              -65.16171226,
+              -19.19188838
+            ],
+            [
+              -65.16170983,
+              -19.19189159
+            ],
+            [
+              -65.16170159,
+              -19.19188472
+            ],
+            [
+              -65.1616885,
+              -19.19188426
+            ],
+            [
+              -65.16159734,
+              -19.19168919
+            ]
+          ]
+        ]
+      }
     }
   ]
 }

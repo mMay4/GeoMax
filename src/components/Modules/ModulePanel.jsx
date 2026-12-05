@@ -2,6 +2,7 @@ import {useWorkspace} from '../../context/WorkspaceContext'
 import Icon from '../Common/Icon'
 import DashboardPanel from './DashboardPanel'
 import CatalogManager from './CatalogManager'
+import UrbanizationManager from './UrbanizationManager'
 import ReportsPanel from './ReportsPanel'
 import QuotesPanel from './QuotesPanel'
 import AuditPanel from './AuditPanel'
@@ -9,8 +10,8 @@ import UsersPanel from './UsersPanel'
 import {useAuth} from '../../context/AuthContext'
 const modules={
   resumen:['dashboard','Resumen general'],
-  urbanizaciones:['urbanizations','Urbanizaciones'],
-  lotes:['layers','Gestión de lotes'],
+  urbanizaciones:['urbanizations','Gestión de urbanizaciones y lotes'],
+  lotes:['urbanizations','Gestión de urbanizaciones y lotes'],
   puntos:['location','Puntos de interés'],
   cotizaciones:['quotes','Cotizaciones'],
   reportes:['reports','Reportes'],
@@ -32,10 +33,9 @@ export default function ModulePanel(){
     </div>
     <div className="gm-module-content" key={module}>
       {module==='resumen' && <DashboardPanel/>}
-      {module==='urbanizaciones' && <CatalogManager type="urbanizaciones"/>}
-      {module==='lotes' && <CatalogManager type="lotes" requestedLotId={requestedLotId} clearRequestedLotId={clearRequestedLotId}/>}
+      {(module==='urbanizaciones'||module==='lotes') && <UrbanizationManager requestedLotId={requestedLotId} clearRequestedLotId={clearRequestedLotId} initialLots={module==='lotes'}/>}
       {module==='puntos' && <CatalogManager type="puntos"/>}
-      {module==='cotizaciones' && <QuotesPanel/>}
+      {module==='cotizaciones' && <QuotesPanel requestedLotId={requestedLotId} clearRequestedLotId={clearRequestedLotId}/>}
       {module==='reportes' && <ReportsPanel/>}
       {module==='bitacora' && <AuditPanel/>}
       {module==='usuarios' && <UsersPanel/>}

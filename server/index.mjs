@@ -5,13 +5,19 @@
  * multiusuario de producción. Para uso institucional, migrar a PostgreSQL/PostGIS.
  */
 import './config.mjs'
+import {formatQuoteContact} from '../src/utils/quote-contact.js'
+import {createQuoteReminders,quoteReminderDetails,QUOTE_REMINDER_TYPE} from './quote-reminders.mjs'
 import { USE_POSTGRES } from './config.mjs'
 import { connectPostgres } from './postgres-store.mjs'
+import {commercialTerms,normalizeGeneral,termsForLot,priceMode,editableState,snapshotTerms} from '../src/utils/commercial.js'
+import {parseUrbanPlan,polygon,validLocation,validatePlanBounds} from '../src/utils/urbanPlan.js'
 import { calcularFinanciamiento, calcularPrecioContado } from '../src/utils/financing.js'
+import {quoteTerms,generalReference,QUOTE_TERMS_VERSION,matchesQuoteTerms} from '../src/utils/quoteTerms.js'
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import {normalizeEmail,takeLimit,invalidateResets,newChallengeId,issueReset,consumeReset,prepareMailer,sendResetCode} from './password-reset.mjs'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -20,6 +26,16 @@ const PORT = Number(process.env.GEOMAX_API_PORT || 3001)
 const now = () => new Date().toISOString()
 const id = () => crypto.randomUUID()
 const sessions = new Map()
+const PRESENCE_WINDOW_MS = 60_000
+function connectedUserIds() {
+  const time=Date.now(), ids=new Set()
+  const activeIds=new Set(db.users.filter(u=>u.activo!==false).map(u=>u.id))
+  for(const [key,session] of sessions){
+    if(session.expires<=time||!activeIds.has(session.userId)){sessions.delete(key);continue}
+    if(time-session.lastSeen<PRESENCE_WINDOW_MS)ids.add(session.userId)
+  }
+  return [...ids]
+}
 const attempts = new Map()
 const validRoles = new Set(['admin', 'editor', 'lector'])
 const validStates = new Set(['pendiente', 'disponible', 'reservado', 'vendido'])
@@ -145,6 +161,54 @@ async function migrateMiFuturo() {
   console.log(`GeoMax: Mi Futuro disponible (${added} lotes nuevos); datos anteriores conservados.`)
 }
 
+
+// Actualiza las dos áreas de Karapanza desde el plano PDF, incluso si v1 ya se ejecutó.
+// No altera las colecciones de lotes, sus operaciones ni otras urbanizaciones.
+async function migrateKarapanzaProtectedAreas() {
+  db.migrations ||= []
+  db.collections.areas ||= {type:'FeatureCollection',features:[]}
+  const migrationKey='geo-karapanza-areas-pdf-v2-2026'
+  const urban=collection('urbanizaciones').find(f=>f.properties.id==='URB-KARAPANZA-CORAZON-III'||f.properties.nombre==='Karapanza de Corazón III')
+  if(!urban) return
+  const ids=['KAR-III-AREA-VERDE','KAR-III-EQUIPAMIENTO']
+  const proposed=seedCollection('areas').features.filter(f=>ids.includes(f.properties.id))
+  if(proposed.length!==2 || new Set(proposed.map(f=>f.properties.id)).size!==2)
+    throw new Error('Áreas de Karapanza incompletas; migración cancelada.')
+  const areas=collection('areas')
+  const sameArea=(f,area)=>f.properties.id===area.properties.id ||
+    (f.properties.urbanizacion===urban.properties.nombre &&
+      (f.properties.tipo===area.properties.tipo ||
+        (area.properties.tipo==='area_equipamiento' && f.properties.tipo==='equipamiento')))
+  const current=proposed.every(area=>{
+    const matches=areas.filter(f=>sameArea(f,area))
+    return matches.length===1 && matches[0].properties.id===area.properties.id &&
+      matches[0].properties.solo_lectura===true && matches[0].properties.comercializable===false &&
+      matches[0].properties.fuente===area.properties.fuente &&
+      matches[0].geometry?.type===area.geometry.type &&
+      JSON.stringify(matches[0].geometry.coordinates)===JSON.stringify(area.geometry.coordinates)
+  })
+  if(db.migrations.includes(migrationKey) && current)return
+  const backup=STORE+'.antes-areas-pdf-v2-'+now().replace(/[:.]/g,'-')+'.bak'
+  fs.mkdirSync(path.dirname(STORE),{recursive:true})
+  fs.writeFileSync(backup,JSON.stringify(db,null,2),{encoding:'utf8',mode:0o600,flag:'wx'})
+  let added=0,updated=0
+  for(const area of proposed){
+    const index=areas.findIndex(f=>sameArea(f,area))
+    area.properties.urbanizacion=urban.properties.nombre
+    if(index===-1){areas.push(area);added++}
+    else{
+      // Sustituir el polígono antiguo, conservando otros atributos no gestionados.
+      areas[index]={...areas[index],...area,properties:{...areas[index].properties,...area.properties}}
+      updated++
+      for(let i=areas.length-1;i>index;i--)if(sameArea(areas[i],area))areas.splice(i,1)
+    }
+  }
+  if(!db.migrations.includes(migrationKey))db.migrations.push(migrationKey)
+  db.audit.push({id:id(),fecha:now(),usuarioId:'sistema',usuario:'sistema',nombre:'Actualización cartográfica',accion:'importacion_areas_protegidas',detalle:`Karapanza III: ${added} áreas añadidas y ${updated} actualizadas según plano PDF; inventario comercial conservado.`,referencia:urban.properties.id})
+  await save()
+  console.log(`GeoMax: áreas de Karapanza III (PDF v2): ${added} nuevas, ${updated} actualizadas.`)
+}
+
 async function save() {
   if (pgStore) return await pgStore.save(structuredClone(db))
   fs.mkdirSync(path.dirname(STORE), {recursive:true})
@@ -162,7 +226,7 @@ async function audit(user, action, detail = '', reference = '') {
   if (db.audit.length > 15000) db.audit = db.audit.slice(-15000)
   await save()
 }
-function publicUser(u) { return {id:u.id, usuario:u.usuario, nombre:u.nombre, rol:u.rol, activo:u.activo!==false, creado:u.creado} }
+function publicUser(u) { return {id:u.id, usuario:u.usuario, nombre:u.nombre, email:u.email||'', telefono:u.telefono||'', rol:u.rol, activo:u.activo!==false, creado:u.creado} }
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
   return salt + ':' + crypto.scryptSync(password, salt, 64).toString('hex')
 }
@@ -210,6 +274,7 @@ function authUser(req) {
   if (!session || session.expires < Date.now()) { sessions.delete(key); return null }
   const user = db.users.find(u => u.id === session.userId && u.activo !== false)
   if (!user) {sessions.delete(key);return null}
+  session.lastSeen=Date.now()
   return user
 }
 function requireUser(req, res, roles = null) {
@@ -220,8 +285,25 @@ function requireUser(req, res, roles = null) {
 }
 function newToken(user) {
   const token = crypto.randomBytes(32).toString('hex')
-  sessions.set(keyFor(token), {userId:user.id,expires:Date.now()+8*60*60*1000})
+  sessions.set(keyFor(token), {userId:user.id,expires:Date.now()+8*60*60*1000,lastSeen:Date.now()})
   return token
+}
+function emailInput(value,currentId='',required=true) {
+  if(!String(value??'').trim()&&!required)return ''
+  const email=normalizeEmail(value)
+  if(!email)throw error(400,'Ingresa un correo electrónico válido.')
+  if(db.users.some(u=>u.email===email&&u.id!==currentId))throw error(409,'Ese correo ya está registrado.')
+  return email
+}
+function revokeUserAccess(userId) {
+  invalidateResets(userId)
+  for(const [key,session] of sessions)if(session.userId===userId)sessions.delete(key)
+}
+function userPhone(value){
+  let phone
+  try{phone=formatQuoteContact('BO',value)}catch(e){throw error(400,e.message)}
+  if(!phone)throw error(400,'El número de WhatsApp del usuario es obligatorio.')
+  return phone
 }
 function userInput(b, currentId = '') {
   const usuario = String(b.usuario || '').trim().toLowerCase()
@@ -231,7 +313,7 @@ function userInput(b, currentId = '') {
   if (nombre.length < 3 || nombre.length > 90) throw error(400, 'El nombre debe tener entre 3 y 90 caracteres.')
   if (password.length < 10 || password.length > 128) throw error(400, 'La contraseña debe tener entre 10 y 128 caracteres.')
   if (db.users.some(u => u.usuario === usuario && u.id !== currentId)) throw error(409, 'Ese usuario ya existe.')
-  return {usuario, nombre, password}
+  return {usuario, nombre, password, email:emailInput(b.email,currentId), telefono:userPhone(b.telefono)}
 }
 function checkRate(req, username) {
   const k = String(req.socket.remoteAddress) + ':' + username
@@ -290,8 +372,12 @@ function inputFeature(key,b, old=null) {
     if (nombre.length < 3) throw error(400,'El nombre de urbanización es obligatorio.')
     if (collection('urbanizaciones').some(f => f.properties.nombre.toLowerCase() === nombre.toLowerCase() && f.properties.id !== old?.properties.id))
       throw error(409,'Ya existe una urbanización con ese nombre.')
-    properties = {...properties, nombre, ciudad:'Sucre', descripcion:limited(p.descripcion,400)}
+    properties = {...properties, nombre, ciudad:'Sucre', descripcion:limited(p.descripcion,400),direccion:limited(p.direccion,200)}
+    if(p.latitud!==undefined||p.longitud!==undefined){
+      try{properties.coordenada_referencia=(String(p.latitud??'').trim()===''&&String(p.longitud??'').trim()==='')?null:validLocation(p.latitud,p.longitud)}catch(e){throw error(400,e.message)}
+    }
   } else if (key === 'lotes') {
+    if(protectedArea({properties:p}))throw error(400,'Los espacios protegidos no son lotes comerciales.')
     const codigo = limited(p.codigo,80), urb = limited(p.urbanizacion,100)
     if (!codigo) throw error(400,'Introduce el código del lote.')
     if (collection('lotes').some(f=>f.properties.codigo.toLowerCase()===codigo.toLowerCase() &&
@@ -325,16 +411,36 @@ function inputFeature(key,b, old=null) {
           throw error(400,'Selecciona los servicios ofrecidos mediante las opciones disponibles.')
         return [...new Set(supplied)]
       })()}
-    const terms=['precio_usd','cuota_inicial_usd','plazo_meses','tipo_cambio']
+    const urban=collection('urbanizaciones').find(f=>f.properties.nombre===urb||f.properties.id===urb)
+    properties.urbanizacion=urban.properties.nombre
+    properties.modo_precio=p.modo_precio==='general'?'general':p.modo_precio==='individual'?'individual':old?priceMode(old.properties):priceMode(properties)
+    // Conserva una referencia anterior a la primera modificación individual de precio.
+    if(old&&properties.modo_precio==='individual'&&properties.precio_usd!==String(old.properties.precio_usd??'')&&!old.properties.precio_antes_promocion_usd&&old.properties.precio_usd){
+      properties.precio_antes_promocion_usd=old.properties.precio_usd
+    }
+    if(properties.modo_precio==='general')delete properties.precio_antes_promocion_usd
+    properties.motivo_precio=limited(p.motivo_precio,200)
+    properties.descuento_contado_pct=p.descuento_contado_pct??null
+    properties.modalidad_financiamiento=p.modalidad_financiamiento==='mensualidad_fija'?'mensualidad_fija':'plazo_fijo'
+    properties.mensualidad_fija_bs=p.mensualidad_fija_bs??null
+    if(old&&!editableState(old.properties)&&properties.modo_precio==='general'){
+      Object.assign(properties,snapshotTerms(old.properties))
+      return {type:'Feature',properties,geometry}
+    }
+    if(properties.modo_precio==='general'&&urban.properties.condiciones_generales){
+      try{Object.assign(properties,termsForLot(urban.properties.condiciones_generales,properties.superficie_m2));properties.precio=Number(properties.precio_usd)}catch(e){throw error(400,e.message)}
+    }else if(properties.modo_precio==='general'&&p.modo_precio==='general'&&old&&priceMode(old.properties)==='individual')throw error(400,'Configura primero los precios generales de la urbanización.')
+    const terms=['precio_usd','cuota_inicial_usd','tipo_cambio',properties.modalidad_financiamiento==='mensualidad_fija'?'mensualidad_fija_bs':'plazo_meses']
     const filled=terms.filter(name=>properties[name]!==''&&properties[name]!==null&&properties[name]!==undefined)
     if(filled.length===terms.length){
-      try{Object.assign(properties,calcularFinanciamiento(properties))}
+      try{Object.assign(properties,commercialTerms(properties));properties.precio=Number(properties.precio_usd)}
       catch(e){throw error(400,e.message)}
     }else{
       // Incompletos: permitidos para guardado progresivo, pero no para emitir cotización.
       properties.cuota_mensual_bs_exacta=null
       properties.cuota_mensual_bs_fraccion=null
       properties.saldo_usd_exacto=null
+      properties.ultima_cuota_bs_exacta=null
     }
   } else if (key === 'puntos') {
     const nombre = limited(p.nombre,100)
@@ -346,9 +452,21 @@ function inputFeature(key,b, old=null) {
   properties.id = old?.properties.id || ({lotes:'L-',urbanizaciones:'URB-',puntos:'POI-'})[key]+id().slice(0,8).toUpperCase()
   return {type:'Feature', properties, geometry}
 }
+
+function inputImportedLot(f,urbanizacion){
+  return {type:'Feature',geometry:geometryOf(f.geometry,'lotes'),properties:{...f.properties,id:'L-'+id(),urbanizacion,estado:'disponible',modo_precio:'general',precio:null,precio_usd:'',cuota_inicial_usd:'',plazo_meses:null,tipo_cambio:'7',servicios:[],fuente:'Plano GeoJSON importado'}}
+}
+function refreshReleased(lot){
+  if(priceMode(lot.properties)!=='general')return
+  const plan=collection('urbanizaciones').find(u=>u.properties.nombre===lot.properties.urbanizacion)?.properties.condiciones_generales
+  if(!plan)return
+  try{Object.assign(lot.properties,termsForLot(plan,lot.properties.superficie_m2));lot.properties.precio=Number(lot.properties.precio_usd);delete lot.properties.alerta_precio}
+  catch(e){lot.properties.modo_precio='individual';lot.properties.alerta_precio='Revisar condiciones al liberar: '+e.message}
+}
+
 const collectionRoute = {
   '/api/urbanizaciones':'urbanizaciones', '/api/urbanizations':'urbanizaciones',
-  '/api/lots':'lotes', '/api/puntos':'puntos', '/api/pois':'puntos'
+  '/api/lotes':'lotes', '/api/lots':'lotes', '/api/puntos':'puntos', '/api/pois':'puntos'
 }
 const changeLabels = {urbanizaciones:'urbanización',lotes:'lote',puntos:'punto de interés'}
 // Los datos personales se guardan en operaciones internas, NUNCA en propiedades GeoJSON.
@@ -367,6 +485,24 @@ function personInput(input) {
     const digits=contact[key].replace(/\D/g,'')
     if (digits.length < 7 || digits.length > 15 || !/^\+?[\d() .-]+$/.test(contact[key]))
       throw error(400,`${label}: escribe entre 7 y 15 dígitos, con código de país opcional.`)
+  }
+  return contact
+}
+// Corrección de titular de una reserva o venta YA existente. Los datos de la
+// persona se almacenan únicamente en operaciones internas, nunca en GeoJSON.
+function holderInput(input) {
+  const b=input&&typeof input==='object'&&!Array.isArray(input)?input:{}
+  const contact={nombre:limited(b.nombre,70),apellido:limited(b.apellido,80),
+    ci:limited(b.ci,30),numero:limited(b.numero,22),numeroRef:limited(b.numeroRef,22)}
+  if(contact.nombre.length<2 || contact.apellido.length<2)
+    throw error(400,'El nombre y el apellido requieren al menos 2 caracteres cada uno.')
+  if(contact.ci && !/^[A-Za-z0-9\- .]{4,30}$/.test(contact.ci))
+    throw error(400,'El CI debe contener de 4 a 30 caracteres válidos.')
+  for(const [key,label] of [['numero','Celular'],['numeroRef','Número de referencia']]) {
+    if(!contact[key])continue // Permite completar fichas históricas por etapas.
+    const digits=contact[key].replace(/\D/g,'')
+    if(digits.length<7 || digits.length>15 || !/^\+?[\d() .-]+$/.test(contact[key]))
+      throw error(400,`${label}: introduce de 7 a 15 dígitos.`)
   }
   return contact
 }
@@ -409,12 +545,14 @@ function commitTransition(actor, lot, transaction) {
       usuario:actor.usuario,estado:transaction.target==='reservado'?'activa':'registrada',
       reservaVenceEn:transaction.reservaVenceEn || null,
       modalidad:transaction.modalidad || null,
-      detalleModalidad:transaction.detalleModalidad || ''
+      detalleModalidad:transaction.detalleModalidad || '',
+      condiciones_pactadas:snapshotTerms(lot.properties)
     }
     db.operations.push(op)
     lot.properties.ultimaOperacionId=op.id
     if(transaction.target==='reservado')lot.properties.reservaVenceEn=op.reservaVenceEn
   }
+  if(editableState(lot.properties))refreshReleased(lot)
   return true
 }
 // Proceso del servidor: se ejecuta aunque no haya ninguna pestaña abierta.
@@ -433,6 +571,7 @@ async function expireReservations() {
     lot.properties.estado='disponible'
     lot.properties.reservaVenceEn=null
     lot.properties.ultimaOperacionId=null
+    refreshReleased(lot)
     db.notifications.push({id:id(),fecha:now(),tipo:'reserva_vencida',lotId:op.lotId,
       codigo:op.codigo,urbanizacion:op.urbanizacion,operationId:op.id,
       mensaje:`La reserva del lote ${op.codigo} venció y el lote volvió a disponible.`,leidoPor:[]})
@@ -446,6 +585,15 @@ async function expireReservations() {
     if(db.audit.length>15000)db.audit=db.audit.slice(-15000)
     await save()
     console.log(`GeoMax: ${changes} reserva(s) vencidas o canceladas.`)
+  }
+  return changes
+}
+// Aviso persistente de seguimiento comercial, sin envío automático de mensajes.
+async function remindExpiringQuotes(){
+  const changes=createQuoteReminders(db)
+  if(changes){
+    if(db.notifications.length>3000)db.notifications=db.notifications.slice(-3000)
+    await save()
   }
   return changes
 }
@@ -470,13 +618,13 @@ async function route(req,res) {
   await expireReservations()
   if (method==='GET' && p==='/api/health') {
     const status=pgStore ? await pgStore.health() : {connected:false}
-    return send(res,200,{ok:true,storage:pgStore?'postgresql-postgis':'json-local',service:'GeoMax',database:status.connected})
+    return send(res,200,{ok:true,storage:pgStore?'postgresql-postgis':'json-local',service:'GeoMax',database:status.connected,quoteTermsVersion:QUOTE_TERMS_VERSION,negotiatedQuotes:true,...(process.env.GEOMAX_DEV_INSTANCE?{devInstance:process.env.GEOMAX_DEV_INSTANCE}:{})})
   }
   if (method==='GET' && p==='/api/auth/setup') return send(res,200,{needsSetup:db.users.length===0})
   if (method==='POST' && p==='/api/auth/setup') {
     if (db.users.length) throw error(409,'La cuenta administradora inicial ya fue creada.')
     const b=await body(req),v=userInput(b)
-    const user={id:id(),nombre:v.nombre,usuario:v.usuario,rol:'admin',activo:true,hash:hashPassword(v.password),creado:now()}
+    const user={id:id(),nombre:v.nombre,usuario:v.usuario,email:v.email,telefono:v.telefono,rol:'admin',activo:true,hash:hashPassword(v.password),creado:now()}
     db.users.push(user)
     await audit(user,'creacion_cuenta_inicial','Administrador inicial')
     await audit(user,'inicio_sesion','Primer acceso')
@@ -492,8 +640,48 @@ async function route(req,res) {
     await audit(u,'inicio_sesion','Acceso al geovisor')
     return send(res,200,{token:newToken(u),user:publicUser(u)})
   }
+  if(method==='POST' && p==='/api/auth/password/request') {
+    const b=await body(req), email=normalizeEmail(b.email)
+    if(!email)throw error(400,'Ingresa un correo electrónico válido.')
+    const ip=String(req.socket.remoteAddress)
+    if(!takeLimit('request-ip:'+ip,60,15*60_000))throw error(429,'Demasiadas solicitudes. Intenta en 15 minutos.')
+    try{await prepareMailer()}catch{throw error(503,'El servicio de correo no está configurado. Contacta al administrador.')}
+    const challenge=newChallengeId()
+    // Respuesta idéntica para cuentas inexistentes, inactivas o limitadas.
+    const allowed=takeLimit('request-email:'+email,3,15*60_000)
+    const u=allowed&&db.users.find(x=>x.email===email&&x.activo!==false)
+    if(u){
+      const code=issueReset(challenge,u)
+      // El envío no bloquea la cola de operaciones inmobiliarias.
+      void sendResetCode(email,code).catch(()=>console.error('[GeoMax correo] No fue posible entregar un código de recuperación.'))
+    }
+    return send(res,200,{challenge,message:'Si el correo está registrado y activo, recibirás un código. Revisa también correo no deseado.'})
+  }
+  if(method==='POST' && p==='/api/auth/password/reset') {
+    const b=await body(req), challenge=String(b.challenge||''), code=String(b.code||''), password=String(b.contrasena||'')
+    if(!takeLimit('reset-ip:'+String(req.socket.remoteAddress),100,15*60_000))throw error(429,'Demasiados intentos. Intenta en 15 minutos.')
+    if(password.length<10||password.length>128)throw error(400,'La contraseña debe tener entre 10 y 128 caracteres.')
+    const u=consumeReset(challenge,code,db.users)
+    if(!u)throw error(400,'Código incorrecto, vencido o utilizado. Solicita uno nuevo si es necesario.')
+    u.hash=hashPassword(password)
+    await audit(u,'recuperacion_contrasena','Contraseña restablecida mediante código de correo',u.id)
+    revokeUserAccess(u.id)
+    return send(res,200,{ok:true})
+  }
   if(method==='GET' && p==='/api/auth/me') {
     const u=requireUser(req,res);if(!u)return
+    return send(res,200,{user:publicUser(u)})
+  }
+  if(method==='GET' && p==='/api/auth/presence') {
+    const u=requireUser(req,res);if(!u)return
+    const ids=connectedUserIds()
+    return send(res,200,{count:ids.length,...(u.rol==='admin'?{userIds:ids}:{}),windowSeconds:PRESENCE_WINDOW_MS/1000})
+  }
+  if(method==='PATCH' && p==='/api/auth/me/phone') {
+    const u=requireUser(req,res);if(!u)return
+    const b=await body(req),telefono=userPhone(b.telefono)
+    u.telefono=telefono
+    await audit(u,'modificacion_contacto_usuario','Número de WhatsApp actualizado',u.id)
     return send(res,200,{user:publicUser(u)})
   }
   if(method==='POST' && p==='/api/auth/logout') {
@@ -511,7 +699,7 @@ async function route(req,res) {
     const actor=requireUser(req,res,['admin']);if(!actor)return
     const b=await body(req),v=userInput(b)
     const rol=validRoles.has(b.rol)?b.rol:'lector'
-    const u={id:id(),usuario:v.usuario,nombre:v.nombre,hash:hashPassword(v.password),rol,activo:true,creado:now()}
+    const u={id:id(),usuario:v.usuario,nombre:v.nombre,email:v.email,telefono:v.telefono,hash:hashPassword(v.password),rol,activo:true,creado:now()}
     db.users.push(u)
     await audit(actor,'creacion_usuario',`${u.usuario} (${rol})`,u.id)
     return send(res,201,{user:publicUser(u)})
@@ -525,20 +713,37 @@ async function route(req,res) {
     if(!validRoles.has(rol))throw error(400,'Rol no válido.')
     const activo=b.activo===undefined?target.activo!==false:b.activo===true
     const nombre=b.nombre===undefined?target.nombre:limited(b.nombre,90)
+    const email=b.email===undefined?(target.email||''):emailInput(b.email,target.id,false)
+    const telefono=userPhone(b.telefono===undefined?target.telefono:b.telefono)
     if(nombre.length<3)throw error(400,'El nombre debe tener al menos 3 caracteres.')
     if(target.id===actor.id && (!activo || rol!=='admin')) throw error(400,'No puedes desactivar o degradar tu propia cuenta de administrador.')
     const admins=db.users.filter(u=>u.rol==='admin'&&u.activo!==false)
     if(target.rol==='admin' && target.activo!==false && (rol!=='admin'||!activo) && admins.length<=1)
       throw error(400,'Debe permanecer al menos un administrador activo.')
-    target.nombre=nombre;target.rol=rol;target.activo=activo
-    const credentialsChanged=(!activo || b.contrasena!==undefined && b.contrasena!=='')
-    if(b.contrasena!==undefined && b.contrasena!=='') {
+    const passwordChanged=b.contrasena!==undefined && b.contrasena!==''
+    let newHash=target.hash
+    if(passwordChanged){
       if(String(b.contrasena).length<10 || String(b.contrasena).length>128)throw error(400,'La nueva contraseña debe tener de 10 a 128 caracteres.')
-      target.hash=hashPassword(String(b.contrasena))
+      newHash=hashPassword(String(b.contrasena))
     }
-    if(credentialsChanged)for(const [key,session] of sessions)if(session.userId===target.id)sessions.delete(key)
-    await audit(actor,'modificacion_usuario',`${target.usuario}: rol ${rol}, ${activo?'activo':'inactivo'}`,target.id)
+    const emailChanged=email!==(target.email||'')
+    Object.assign(target,{nombre,rol,activo,email,telefono,hash:newHash})
+    await audit(actor,'modificacion_usuario',`${target.usuario}: rol ${rol}, ${activo?'activo':'inactivo'}${emailChanged?' · correo actualizado':''}`,target.id)
+    if(!activo||passwordChanged)revokeUserAccess(target.id)
+    else if(emailChanged)invalidateResets(target.id)
     return send(res,200,{user:publicUser(target)})
+  }
+  if(method==='DELETE' && userMatch) {
+    const actor=requireUser(req,res,['admin']);if(!actor)return
+    const target=db.users.find(u=>u.id===userMatch[1]);if(!target)throw error(404,'Usuario no encontrado.')
+    if(target.id===actor.id)throw error(400,'No puedes eliminar tu propia cuenta.')
+    if(target.rol==='admin'&&target.activo!==false&&db.users.filter(u=>u.rol==='admin'&&u.activo!==false).length<=1)
+      throw error(400,'Debe permanecer al menos un administrador activo.')
+    db.users=db.users.filter(u=>u.id!==target.id)
+    // Las operaciones, cotizaciones y bitácora conservan sus identificadores históricos.
+    await audit(actor,'eliminacion_usuario',`Cuenta eliminada: ${target.usuario} (${target.rol})`,target.id)
+    revokeUserAccess(target.id)
+    return send(res,200,{ok:true})
   }
   if(method==='GET'&&p==='/api/audit') {
     const u=requireUser(req,res);if(!u)return
@@ -573,19 +778,82 @@ async function route(req,res) {
   }
   if(method==='GET'&&p==='/api/notifications') {
     const u=requireUser(req,res,['admin','editor']);if(!u)return
-    const items=db.notifications.slice(-100).reverse().map(note=>{
+    await remindExpiringQuotes()
+    const items=db.notifications.slice().reverse().map(note=>{
+      const leida=(note.leidoPor||[]).includes(u.id)
+      if(note.tipo===QUOTE_REMINDER_TYPE){
+        const quote=db.quotes.find(q=>q.id===note.quoteId)
+        return {...quoteReminderDetails(note,quote,lookup('lotes',note.lotId)),leida}
+      }
       const op=db.operations.find(item=>item.id===note.operationId)
-      return {...note,leida:note.leidoPor.includes(u.id),
+      return {...note,leida,
         contacto:op?{nombre:op.persona.nombre,apellido:op.persona.apellido,numero:op.persona.numero}:null}
-    })
+    }).sort((a,b)=>Number(b.tipo===QUOTE_REMINDER_TYPE&&b.vigente&&!b.leida)-Number(a.tipo===QUOTE_REMINDER_TYPE&&a.vigente&&!a.leida)).slice(0,100)
     return send(res,200,{notifications:items,unread:items.filter(n=>!n.leida).length})
   }
   const readNotification=p.match(/^\/api\/notifications\/([0-9a-f-]+)\/read$/i)
   if(method==='POST'&&readNotification){
     const u=requireUser(req,res,['admin','editor']);if(!u)return
     const note=db.notifications.find(n=>n.id===readNotification[1]);if(!note)throw error(404,'Notificación no encontrada.')
+    note.leidoPor ||= []
     if(!note.leidoPor.includes(u.id)){note.leidoPor.push(u.id);await save()}
     return send(res,200,{ok:true})
+  }
+  // Alta o edición de titular de un lote ya vendido o reservado.
+  // No repite la transición de estado, ni altera precios, fechas de venta,
+  // geometrías, reservas anteriores o cotizaciones emitidas.
+  const holderMatch=p.match(/^\/api\/lots\/([\w-]+)\/holder$/)
+  if(method==='PATCH' && holderMatch){
+    const actor=requireUser(req,res,['admin','editor']);if(!actor)return
+    const lot=lookup('lotes',holderMatch[1]);if(!lot)throw error(404,'Lote no encontrado.')
+    if(protectedArea(lot))throw error(403,'No se pueden modificar áreas protegidas.')
+    const estado=lot.properties.estado
+    if(!['reservado','vendido'].includes(estado))
+      throw error(409,'Solo puedes registrar un titular en un lote reservado o vendido.')
+    const b=await body(req)
+    const persona=holderInput(b.persona)
+    const existing=db.operations.find(op=>op.id===lot.properties.ultimaOperacionId &&
+      op.lotId===lot.properties.id && op.tipo===estado)
+    let expires=null
+    if(estado==='reservado' && !existing){
+      const raw=String(lot.properties.reservaVenceEn || b.reservaVenceEn || '')
+      const timestamp=Date.parse(raw)
+      if(!Number.isFinite(timestamp) || timestamp<=Date.now() || timestamp>Date.now()+365*24*3600*1000)
+        throw error(400,'Para registrar el titular de una reserva sin operación anterior, indica una fecha y hora de vencimiento futura.')
+      expires=new Date(timestamp).toISOString()
+    }
+    const requestedMode=limited(b.modalidad,40).toLowerCase()
+    if(requestedMode && (estado!=='vendido' || !purchaseModes.has(requestedMode)))
+      throw error(400,'Modalidad de compra no válida.')
+    const detalle=limited(b.detalleModalidad,100)
+    if(requestedMode==='otro' && detalle.length<3)
+      throw error(400,'Describe la modalidad de compra.')
+    let op=existing
+    if(op){
+      op.persona=persona
+      op.actualizado=now()
+      op.actualizadoPor=actor.id
+    } else {
+      op={id:id(),lotId:lot.properties.id,codigo:lot.properties.codigo,
+        urbanizacion:lot.properties.urbanizacion,tipo:estado,persona,
+        creado:now(),usuarioId:actor.id,usuario:actor.usuario,
+        estado:estado==='reservado'?'activa':'registrada',
+        reservaVenceEn:expires,modalidad:null,detalleModalidad:'',
+        titularRegularizado:true,condiciones_pactadas:snapshotTerms(lot.properties)}
+      db.operations.push(op)
+      lot.properties.ultimaOperacionId=op.id
+      if(estado==='reservado')lot.properties.reservaVenceEn=expires
+    }
+    if(estado==='vendido' && requestedMode){
+      op.modalidad=requestedMode
+      op.detalleModalidad=requestedMode==='otro'?detalle:''
+    }
+    await audit(actor,existing?'edicion_titular_lote':'registro_titular_lote',
+      `Titular de lote ${lot.properties.codigo} (${estado})`,lot.properties.id)
+    return send(res,200,{ok:true,feature:lot,
+      operation:{id:op.id,tipo:op.tipo,persona:op.persona,
+        modalidad:op.modalidad,detalleModalidad:op.detalleModalidad,
+        reservaVenceEn:op.reservaVenceEn}})
   }
   if(method==='GET'&&p==='/api/lot-operations'){
     const u=requireUser(req,res,['admin','editor']);if(!u)return
@@ -598,7 +866,36 @@ async function route(req,res) {
     if(method!=='GET')throw error(405,'Las áreas protegidas son de solo lectura.')
     return send(res,200,{type:'FeatureCollection',features:db.collections.areas?.features||[]})
   }
-  const routeGroup=p.match(/^\/api\/(urbanizaciones|urbanizations|lots|puntos|pois)(?:\/([\w-]+))?(?:\/(history))?$/)
+  // Importación íntegra: se valida todo antes de modificar el estado y se persiste con un solo guardado.
+  if(method==='POST'&&p==='/api/urbanizaciones/import'){
+    const u=requireUser(req,res,['admin','editor']);if(!u)return
+    const b=await body(req)
+    let parsed,geometry
+    try{parsed=parseUrbanPlan(b.plano);geometry=polygon(parsed.perimetro||b.geometry);validatePlanBounds(parsed,geometry)}catch(e){throw error(400,e.message)}
+    const urban=inputFeature('urbanizaciones',{...b,geometry})
+    const lots=parsed.lotes.map(f=>inputImportedLot(f,urban.properties.nombre))
+    const areas=parsed.areas.map(f=>({type:'Feature',geometry:f.geometry,properties:{...f.properties,id:'AREA-'+id(),urbanizacion:urban.properties.nombre,fuente:'Plano GeoJSON importado'}}))
+    collection('urbanizaciones').push(urban);collection('lotes').push(...lots);collection('areas').push(...areas)
+    await audit(u,'importacion_plano_geojson',`${urban.properties.nombre}: ${lots.length} lotes, ${areas.length} áreas`,urban.properties.id)
+    return send(res,201,{feature:urban,lotes:lots.length,areas:areas.length})
+  }
+  const generalMatch=p.match(/^\/api\/urbanizaciones\/([\w-]+)\/precios-generales$/)
+  if(method==='PATCH'&&generalMatch){
+    const u=requireUser(req,res,['admin','editor']);if(!u)return
+    const urban=lookup('urbanizaciones',generalMatch[1]);if(!urban)throw error(404,'Urbanización no encontrada.')
+    const b=await body(req)
+    let plan,updates
+    try{
+      plan=normalizeGeneral(b)
+      updates=collection('lotes').filter(f=>f.properties.urbanizacion===urban.properties.nombre&&editableState(f.properties)&&!protectedArea(f)&&(priceMode(f.properties)==='general'||(b.adoptar_anteriores===true&&!f.properties.modo_precio)))
+      .map(f=>{try{return [f,termsForLot(plan,f.properties.superficie_m2)]}catch(e){throw Error(`${f.properties.codigo}: ${e.message}`)}})
+    }catch(e){throw error(400,e.message)}
+    urban.properties.condiciones_generales={...plan,actualizado:now()}
+    for(const [f,t] of updates){Object.assign(f.properties,t);f.properties.precio=Number(t.precio_usd);delete f.properties.alerta_precio;delete f.properties.precio_antes_promocion_usd}
+    await audit(u,'precios_generales',`${urban.properties.nombre}: ${updates.length} lotes actualizados`,urban.properties.id)
+    return send(res,200,{feature:urban,actualizados:updates.length})
+  }
+  const routeGroup=p.match(/^\/api\/(urbanizaciones|urbanizations|lots|lotes|puntos|pois)(?:\/([\w-]+))?(?:\/(history))?$/)
   if(routeGroup) {
     const key=collectionRoute['/api/'+routeGroup[1]], fid=routeGroup[2], history=routeGroup[3]
     if(method==='GET' && !fid) {
@@ -643,6 +940,7 @@ async function route(req,res) {
       collection(key)[idx]=fresh
       if(key==='urbanizaciones' && old.properties.nombre!==fresh.properties.nombre) {
         for(const lot of collection('lotes'))if(lot.properties.urbanizacion===old.properties.nombre) lot.properties.urbanizacion=fresh.properties.nombre
+        for(const area of collection('areas'))if(area.properties.urbanizacion===old.properties.nombre) area.properties.urbanizacion=fresh.properties.nombre
       }
       if(transaction)
         await audit(u,'cambio_estado_lote',`${old.properties.codigo}: ${transaction.previous} → ${transaction.target}`,fid)
@@ -653,6 +951,8 @@ async function route(req,res) {
       const u=requireUser(req,res,['admin']);if(!u)return
       const f=lookup(key,fid);if(!f)throw error(404,'No se encontró el registro.')
       if(protectedArea(f))throw error(403,'Las áreas verdes y de equipamiento no se pueden eliminar.')
+      if(key==='urbanizaciones' && collection('areas').some(a=>a.properties.urbanizacion===f.properties.nombre))
+        throw error(409,'Esta urbanización tiene áreas protegidas asociadas y no puede eliminarse.')
       if(key==='urbanizaciones' && collection('lotes').some(l=>l.properties.urbanizacion===f.properties.nombre))
         throw error(409,'Esta urbanización tiene lotes asociados. Debes moverlos o eliminarlos primero.')
       if(key==='lotes' && (db.quotes.some(q=>q.lotId===fid) || db.operations.some(op=>op.lotId===fid)))
@@ -666,43 +966,40 @@ async function route(req,res) {
     const u=requireUser(req,res);if(!u)return
     return send(res,200,{quotes:db.quotes.slice().reverse()})
   }
-  if(method==='POST'&&p==='/api/quotes') {
+  if(method==='POST'&&(p==='/api/quotes'||p==='/api/quotes/negotiated')) {
+    const strictQuote=url.pathname==='/api/quotes/negotiated'
     const u=requireUser(req,res,['admin','editor']);if(!u)return
     const b=await body(req)
+    if(strictQuote && (b.quoteTermsVersion!==QUOTE_TERMS_VERSION||!b.expectedTerms))throw error(409,'Actualiza y recarga GeoMax antes de guardar las condiciones negociadas.')
     const lot=lookup('lotes',limited(b.lotId,70))
     if(!lot)throw error(400,'Selecciona un lote registrado.')
+    if(protectedArea(lot)||lot.properties.comercializable===false||lot.properties.estado!=='disponible')throw error(409,'Solo se pueden emitir cotizaciones para lotes disponibles.')
     const client=limited(b.cliente,110)
     if(client.length<3)throw error(400,'Introduce el nombre del destinatario de la cotización.')
     const p=lot.properties
-    // La cotización usa exclusivamente el plan guardado del lote; no acepta cuotas
-    // enviadas por el navegador. BigInt evita errores de coma flotante y redondeos.
-    const required=['precio_usd','cuota_inicial_usd','plazo_meses','tipo_cambio']
-    const missing=required.filter(k=>p[k]===null||p[k]===undefined||p[k]==='')
-    if(missing.length)throw error(400,'Completa el plan comercial del lote: '+missing.join(', ')+'.')
+    const contacto=String(b.contacto??'').trim()
+    if(contacto && (!/^\+?[0-9 ()-]{7,30}$/.test(contacto)||contacto.replace(/\D/g,'').length<7||contacto.replace(/\D/g,'').length>15))throw error(400,'Introduce un número de contacto válido (7 a 15 dígitos).')
     let financing
-    try{financing=calcularFinanciamiento(p)}
-    catch(e){throw error(400,e.message)}
+    try{financing=quoteTerms(p,b)}catch(e){throw error(400,e.message)}
+    if(b.quoteTermsVersion!==undefined && (b.quoteTermsVersion!==QUOTE_TERMS_VERSION || !matchesQuoteTerms(financing,b.expectedTerms)))throw error(409,'Las condiciones calculadas no coinciden. Recarga GeoMax y verifica los importes antes de guardar.')
+    const base=generalReference(collection('urbanizaciones').find(f=>f.properties.nombre===p.urbanizacion)?.properties.condiciones_generales,p.superficie_m2)
     const days=number(b.vigencia_dias,'la vigencia de esta cotización',{required:true,min:1,max:365})
     if(!Number.isInteger(days))throw error(400,'La vigencia debe indicarse en días enteros.')
     const manzano=limited(p.manzano,60)
     if(!manzano)throw error(400,'Completa el manzano en el lote antes de cotizar.')
     const surface=number(p.superficie_m2,'la superficie del lote',{required:true,min:0.01})
     const services=Array.isArray(p.servicios)?p.servicios.filter(x=>knownQuoteServices.has(x)):[]
-    let cashTerms
-    try{cashTerms=calcularPrecioContado(financing.precio_usd,b.descuento_contado_pct)}
-    catch(e){throw error(400,e.message)}
     const issued=now()
     const expires=new Date(Date.parse(issued)+days*86400000).toISOString()
     const quote={
       id:'COT-'+id().slice(0,8).toUpperCase(),lotId:p.id,
       codigo:p.codigo,urbanizacion:p.urbanizacion,manzano,
       superficie_m2:surface,estado:p.estado,
-      precioReferencia:p.precio,promocion:limited(p.promocion,70),
-      ...financing,
-      descuento_contado_pct:cashTerms?.descuento_contado_pct??null,
-      precio_contado_usd:cashTerms?.precio_contado_usd??null,
+      precioReferencia:p.precio,precio_base_lote_usd:p.precio_usd||null,
+      precio_base_urbanizacion_usd:base?.precio_usd??null,
+      ...financing,quoteTermsVersion:QUOTE_TERMS_VERSION,modo_precio:priceMode(p),
       servicios:services,vigencia_cotizacion_dias:days,validaHasta:expires,
-      cliente:client,observaciones:limited(b.observaciones,500),
+      cliente:client,contacto,observaciones:limited(b.observaciones,500),
       geometry:structuredClone(lot.geometry),
       fecha:issued,usuario:u.usuario,usuarioId:u.id
     }
@@ -748,7 +1045,9 @@ async function boot() {
   }
   await migrateDemoToKarapanza()
   await migrateMiFuturo()
+  await migrateKarapanzaProtectedAreas()
   await expireReservations()
+  await remindExpiringQuotes()
   const server=http.createServer((req,res)=>{
     enqueue(()=>route(req,res)).catch(e=>{
       console.error('[GeoMax API]',e.message)
@@ -760,5 +1059,9 @@ async function boot() {
     enqueue(expireReservations).catch(e=>console.error('GeoMax vencimientos:',e.message))
   },5000)
   worker.unref()
+  const quoteWorker=setInterval(()=>{
+    enqueue(remindExpiringQuotes).catch(e=>console.error('GeoMax avisos de cotizaciones:',e.message))
+  },30000)
+  quoteWorker.unref()
 }
 boot().catch(error=>{console.error('GeoMax no puede iniciar:',error.message);process.exitCode=1})

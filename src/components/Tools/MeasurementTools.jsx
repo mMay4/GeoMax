@@ -11,7 +11,6 @@ const pointsLayer='geomax-medicion-puntos'
 const labelLayer='geomax-medicion-etiquetas'
 const empty=()=>({type:'FeatureCollection',features:[]})
 function addLayers(map){
-  if(!map.isStyleLoaded())return
   if(!map.getSource(SOURCE))map.addSource(SOURCE,{type:'geojson',data:empty()})
   if(!map.getLayer(fillLayer))map.addLayer({id:fillLayer,type:'fill',source:SOURCE,filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#FAD006','fill-opacity':0.22}})
   if(!map.getLayer(outlineLayer))map.addLayer({id:outlineLayer,type:'line',source:SOURCE,filter:['==',['geometry-type'],'Polygon'],paint:{'line-color':'#FC8801','line-width':2.5}})
@@ -32,15 +31,15 @@ const formatArea=meters=>meters<10000?`${meters.toFixed(1)} m²`:`${(meters/1000
 export default function MeasurementTools({showToolbar = true}){
   const {map,measureMode,setMeasureMode,measureResult,setMeasureResult}=useMapContext()
   const draft=useRef({coordinates:[],mode:'distance'})
-  const draw=()=>{
-    if(!map||!map.isStyleLoaded())return
+  const draw=(styleReady=false)=>{
+    if(!map||(!styleReady&&!map.isStyleLoaded()))return
     addLayers(map)
     map.getSource(SOURCE)?.setData(featureData(draft.current.coordinates,draft.current.mode))
   }
   // Restaurar puntos y líneas incluso después de cambiar a Satélite o Relieve.
   useEffect(()=>{
     if(!map)return
-    const onStyle=()=>draw()
+    const onStyle=()=>draw(true)
     if(map.isStyleLoaded())onStyle()
     map.on('style.load',onStyle)
     return()=>map.off('style.load',onStyle)

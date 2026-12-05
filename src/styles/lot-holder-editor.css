@@ -1,0 +1,6 @@
+/* GeoMax | Alta y edición de titular: colores de MAX Inversiones, sin afectar el mapa. */
+.app-shell .gm-holder-editor{width:min(610px,100%)}
+.app-shell .gm-holder-editor .gm-price-editor__summary{font-size:12px;line-height:1.6}
+.app-shell .gm-holder-editor .gm-price-editor__grid{align-items:end}
+.app-shell .gm-holder-editor__expiry{margin:0;border-left:3px solid #FC8801;background:#f4f9f4;border-radius:7px;padding:10px 13px;color:#2d6947;font-weight:600}
+@media(max-width:650px){.app-shell .gm-holder-editor .gm-price-editor__grid{grid-template-columns:1fr}}

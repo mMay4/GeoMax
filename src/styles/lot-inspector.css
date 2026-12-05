@@ -205,3 +205,13 @@
 @media print {
   .app-shell .gm-map-inspector {display:none!important;}
 }
+
+/* Titular: acción separada de cambiar estado y precios. */
+.app-shell .gm-map-inspector .gm-popup-edit-holder,
+.app-shell .gm-lot-popup .gm-popup-edit-holder {
+  width:100%;min-height:36px;margin:8px 0 4px;padding:9px 12px;
+  background:#fff3df;color:#23643e;border:1px solid #f0bb79;
+  border-radius:8px;font:700 11px 'Poppins',sans-serif;cursor:pointer;
+}
+.app-shell .gm-map-inspector .gm-popup-edit-holder:hover,
+.app-shell .gm-lot-popup .gm-popup-edit-holder:hover {background:#ffe5bd;}

@@ -46,25 +46,35 @@ export function formatExactoBoliviano(value){
   const grouped=integer.replace(/\B(?=(\d{3})+(?!\d))/g,'.')
   return decimal===undefined?grouped:grouped+','+decimal
 }
-export function calcularFinanciamiento({precio_usd,cuota_inicial_usd,plazo_meses,tipo_cambio}){
+export function calcularFinanciamiento({precio_usd,cuota_inicial_usd,plazo_meses,tipo_cambio,modalidad_financiamiento,mensualidad_fija_bs}){
   const price=readDecimal(precio_usd,'El precio en US$')
   const initial=readDecimal(cuota_inicial_usd,'La cuota inicial en US$',{allowZero:true})
   if(initial.n*price.d>=price.n*initial.d)throw Error('La cuota inicial debe ser inferior al precio total.')
   const termString=String(plazo_meses??'').trim()
-  if(!/^\d+$/.test(termString))throw Error('El plazo debe ser un número entero de meses.')
-  const months=Number(termString)
-  if(!Number.isSafeInteger(months)||months<1||months>600)throw Error('El plazo debe estar entre 1 y 600 meses.')
+  let months=Number(termString)
+  const fixed=modalidad_financiamiento==='mensualidad_fija'
+  if(!fixed&&(!/^\d+$/.test(termString)||!Number.isSafeInteger(months)||months<1||months>600))throw Error('El plazo debe estar entre 1 y 600 meses.')
   const rate=String(tipo_cambio??'').trim().replace(',','.')
-  if(!['6.97','7'].includes(rate))throw Error('Selecciona un tipo de cambio de 6,97 o 7 Bs/US$.')
+  if(!/^\d{1,4}(?:\.\d{1,4})?$/.test(rate)||Number(rate)<=0)throw Error('Introduce un tipo de cambio positivo (hasta cuatro decimales).')
   const exchange=readDecimal(rate,'Tipo de cambio')
   const balance=rational(price.n*initial.d-initial.n*price.d,price.d*initial.d)
-  const monthly=rational(balance.n*exchange.n,balance.d*exchange.d*BigInt(months))
+  const total=rational(balance.n*exchange.n,balance.d*exchange.d)
+  let monthly,last
+  if(fixed){
+    const payment=readDecimal(mensualidad_fija_bs,'La mensualidad fija en Bs')
+    const numerator=total.n*payment.d, denominator=total.d*payment.n
+    months=Number((numerator+denominator-1n)/denominator)
+    if(!Number.isSafeInteger(months)||months<1||months>600)throw Error('La mensualidad fija produce un plazo fuera de 1 a 600 meses.')
+    monthly=rational(payment.n,payment.d)
+    last=rational(total.n*monthly.d-monthly.n*total.d*BigInt(months-1),total.d*monthly.d)
+  }else{monthly=rational(total.n,total.d*BigInt(months));last=monthly}
   return {
     precio_usd:price.str,cuota_inicial_usd:initial.str,
     plazo_meses:months,tipo_cambio:rate,
     saldo_usd_exacto:decimalCycle(balance),
     cuota_mensual_bs_exacta:decimalCycle(monthly),
-    cuota_mensual_bs_fraccion:`${monthly.n}/${monthly.d}`
+    cuota_mensual_bs_fraccion:`${monthly.n}/${monthly.d}`,
+    ultima_cuota_bs_exacta:fixed?decimalCycle(last):null
   }
 }
 /** Suma exacta de precios en US$; solo incluye valores informados. */
