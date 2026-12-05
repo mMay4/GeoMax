@@ -65,3 +65,11 @@
 .mapboxgl-popup-content .gm-lot-popup .gm-popup-edit-prices:hover{background:#22633f;color:white}
 
 .app-shell .gm-quote-reminder-label{align-self:flex-start;padding:3px 7px;border-radius:6px;background:#fff0d5;color:#805315;font-weight:700;font-size:10px}
+
+/* Aviso breve de colaboración; mantiene los colores de GeoMax. */
+.app-shell .gm-shared-change-toast{position:fixed;right:14px;top:76px;z-index:180;width:min(360px,calc(100vw - 28px));display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #c5dbc9;border-left:4px solid #308056;border-radius:10px;background:#fffdf9;box-shadow:0 8px 24px #26382b30;color:#284b37;font:12px 'Poppins',sans-serif;overflow-wrap:anywhere}
+.app-shell .gm-shared-change-toast strong{font-size:12px;color:#308056}
+.app-shell .gm-shared-change-toast p{margin:4px 0;line-height:1.45}
+.app-shell .gm-shared-change-toast small{font-size:10px;color:#647365}
+.app-shell .gm-shared-change-toast button{margin-left:auto;border:0;background:transparent;color:#308056;cursor:pointer;padding:2px;flex-shrink:0}
+@media print{.app-shell .gm-shared-change-toast{display:none!important}}

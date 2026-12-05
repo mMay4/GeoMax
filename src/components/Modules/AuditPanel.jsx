@@ -2,6 +2,7 @@ import {useEffect,useMemo,useState} from 'react'
 import {api} from '../../services/api'
 import {dateBO,downloadCsv} from '../../utils/export'
 import {useAuth} from '../../context/AuthContext'
+import {useMapContext} from '../../context/MapContext'
 import Icon from '../Common/Icon'
 export const AUDIT_LABELS={
   creacion_cuenta_inicial:'Creación de administrador',inicio_sesion:'Inicio de sesión',cierre_sesion:'Cierre de sesión',
@@ -16,11 +17,12 @@ export const AUDIT_LABELS={
   creacion_cotizacion:'Cotización creada',consulta_cotizacion:'Cotización consultada'
 }
 export default function AuditPanel({compact=false}){
+  const {lotesRevision}=useMapContext()
   const {user}=useAuth(),[scope,setScope]=useState('me'),[entries,setEntries]=useState([])
   const [search,setSearch]=useState(''),[action,setAction]=useState('all'),[error,setError]=useState('')
   const [loading,setLoading]=useState(false)
   const load=()=>{setLoading(true);api(`/audit?scope=${scope}&limit=500`).then(d=>{setEntries(d.entries);setError('')}).catch(e=>setError(e.message)).finally(()=>setLoading(false))}
-  useEffect(()=>{load()},[scope])
+  useEffect(()=>{load()},[scope,lotesRevision])
   const actions=useMemo(()=>Array.from(new Set(entries.map(a=>a.accion))).sort(),[entries])
   const filtered=useMemo(()=>entries.filter(a=>{
     const hay=[a.usuario,a.nombre,a.detalle,a.accion,a.referencia,AUDIT_LABELS[a.accion]].join(' ').toLocaleLowerCase('es-BO')

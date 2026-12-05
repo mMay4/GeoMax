@@ -220,12 +220,55 @@ async function save() {
   fs.renameSync(temp, STORE)
 }
 function snapshot() { return structuredClone(db) }
-async function audit(user, action, detail = '', reference = '') {
-  db.audit.push({
+// Los avisos de colaboración se conservan junto a los avisos comerciales.
+// No contienen datos de compradores, credenciales ni detalles privados de cotizaciones.
+const sharedChangeLabels = {
+  creacion_lotes:'registró un lote', modificacion_lotes:'actualizó los datos o precios de un lote',
+  eliminacion_lotes:'eliminó un lote', cambio_estado_lote:'cambió el estado de un lote',
+  creacion_urbanizaciones:'registró una urbanización', modificacion_urbanizaciones:'actualizó una urbanización',
+  eliminacion_urbanizaciones:'eliminó una urbanización', precios_generales:'actualizó los precios generales',
+  importacion_plano_geojson:'importó un plano de urbanización', importacion_masiva_lotes:'actualizó lotes mediante carga masiva',
+  creacion_puntos:'registró un punto de interés', modificacion_puntos:'actualizó un punto de interés',
+  eliminacion_puntos:'eliminó un punto de interés', registro_titular_lote:'registró los datos de un titular',
+  edicion_titular_lote:'actualizó los datos de un titular', creacion_cotizacion:'registró una cotización'
+}
+const personnelChanges = new Set(['creacion_usuario','modificacion_usuario','eliminacion_usuario','modificacion_contacto_usuario','recuperacion_contrasena'])
+const syncActions = new Set([...Object.keys(sharedChangeLabels),...personnelChanges,'vencimiento_reserva'])
+function sharedChangeVisible(note,user){
+  if(note.tipo==='reserva_vencida')return true
+  if(note.tipo!=='cambio_compartido')return ['admin','editor'].includes(user.rol)
+  if(note.actorId===user.id)return false
+  return !note.soloAdmin || user.rol==='admin'
+}
+function addSharedChange(entry,user,description){
+  const action=entry.accion
+  const personnel=personnelChanges.has(action)
+  if(!sharedChangeLabels[action]&&!personnel)return
+  // Los cambios de cuenta se sincronizan, pero no se difunden datos de seguridad/contacto.
+  if(personnel&&!['creacion_usuario','modificacion_usuario','eliminacion_usuario'].includes(action))return
+  const isLot=action.endsWith('_lotes')||action==='cambio_estado_lote'||action.endsWith('_titular_lote')
+  const lot=isLot&&entry.referencia?lookup('lotes',entry.referencia):null
+  const isUrban=action.endsWith('_urbanizaciones')||['precios_generales','importacion_plano_geojson'].includes(action)
+  const urban=isUrban&&entry.referencia?lookup('urbanizaciones',entry.referencia):null
+  const point=action.endsWith('_puntos')&&entry.referencia?lookup('puntos',entry.referencia):null
+  const codigo=String(lot?.properties?.codigo||urban?.properties?.nombre||point?.properties?.nombre||(action.startsWith('eliminacion_')?entry.detalle:'')).slice(0,120)
+  const urbanizacion=String(lot?.properties?.urbanizacion||'').slice(0,120)
+  let mensaje=description||sharedChangeLabels[action]||'actualizó la gestión de usuarios'
+  if(action==='cambio_estado_lote')mensaje=`Estado: ${entry.detalle.split(': ').slice(1).join(': ')||entry.detalle}`
+  db.notifications.push({id:id(),fecha:entry.fecha,tipo:'cambio_compartido',actorId:user.id,
+    actor:String(user.nombre||user.usuario).slice(0,120),accion:action,soloAdmin:personnel,
+    codigo,urbanizacion,mensaje,leidoPor:[],
+    destino:personnel?'usuarios':action==='creacion_cotizacion'?'cotizaciones':action.endsWith('_puntos')?'puntos':isUrban?'urbanizaciones':'lotes'})
+  if(db.notifications.length>3000)db.notifications=db.notifications.slice(-3000)
+}
+async function audit(user, action, detail = '', reference = '', {notify=true,description}={}) {
+  const entry={
     id:id(), fecha:now(), usuarioId:user.id, usuario:user.usuario,
     nombre:user.nombre, accion:action,
     detalle:String(detail || '').slice(0,400), referencia:String(reference || '').slice(0,100)
-  })
+  }
+  db.audit.push(entry)
+  if(notify)addSharedChange(entry,user,description)
   if (db.audit.length > 15000) db.audit = db.audit.slice(-15000)
   await save()
 }
@@ -780,10 +823,15 @@ async function route(req,res) {
     return send(res,200,{results:results.slice(0,30)})
   }
   if(method==='GET'&&p==='/api/notifications') {
-    const u=requireUser(req,res,['admin','editor']);if(!u)return
-    await remindExpiringQuotes()
-    const items=db.notifications.slice().reverse().map(note=>{
+    const u=requireUser(req,res);if(!u)return
+    const canManage=['admin','editor'].includes(u.rol)
+    if(canManage)await remindExpiringQuotes()
+    const latest=db.audit.findLast(a=>syncActions.has(a.accion))
+    const visible=db.notifications.filter(note=>sharedChangeVisible(note,u))
+    const items=visible.slice().reverse().map(note=>{
       const leida=(note.leidoPor||[]).includes(u.id)
+      if(note.tipo==='cambio_compartido')return {id:note.id,fecha:note.fecha,tipo:note.tipo,actor:note.actor,codigo:note.codigo,urbanizacion:note.urbanizacion,mensaje:note.mensaje,destino:note.destino,leida}
+      if(!canManage)return {id:note.id,fecha:note.fecha,tipo:note.tipo,codigo:note.codigo,urbanizacion:note.urbanizacion,mensaje:note.mensaje,leida}
       if(note.tipo===QUOTE_REMINDER_TYPE){
         const quote=db.quotes.find(q=>q.id===note.quoteId)
         return {...quoteReminderDetails(note,quote,lookup('lotes',note.lotId)),leida}
@@ -791,13 +839,13 @@ async function route(req,res) {
       const op=db.operations.find(item=>item.id===note.operationId)
       return {...note,leida,
         contacto:op?{nombre:op.persona.nombre,apellido:op.persona.apellido,numero:op.persona.numero}:null}
-    }).sort((a,b)=>Number(b.tipo===QUOTE_REMINDER_TYPE&&b.vigente&&!b.leida)-Number(a.tipo===QUOTE_REMINDER_TYPE&&a.vigente&&!a.leida)).slice(0,100)
-    return send(res,200,{notifications:items,unread:items.filter(n=>!n.leida).length})
+    }).sort((a,b)=>Number(a.leida)-Number(b.leida)||Number(b.tipo===QUOTE_REMINDER_TYPE&&b.vigente&&!b.leida)-Number(a.tipo===QUOTE_REMINDER_TYPE&&a.vigente&&!a.leida)).slice(0,100)
+    return send(res,200,{notifications:items,unread:visible.filter(n=>!(n.leidoPor||[]).includes(u.id)).length,revision:latest?.id||'',latestChange:visible.slice().reverse().find(n=>n.tipo==='cambio_compartido'||n.tipo==='reserva_vencida')?.id||''})
   }
   const readNotification=p.match(/^\/api\/notifications\/([0-9a-f-]+)\/read$/i)
   if(method==='POST'&&readNotification){
-    const u=requireUser(req,res,['admin','editor']);if(!u)return
-    const note=db.notifications.find(n=>n.id===readNotification[1]);if(!note)throw error(404,'Notificación no encontrada.')
+    const u=requireUser(req,res);if(!u)return
+    const note=db.notifications.find(n=>n.id===readNotification[1]&&sharedChangeVisible(n,u));if(!note)throw error(404,'Notificación no encontrada.')
     note.leidoPor ||= []
     if(!note.leidoPor.includes(u.id)){note.leidoPor.push(u.id);await save()}
     return send(res,200,{ok:true})
@@ -983,9 +1031,10 @@ async function route(req,res) {
         for(const lot of collection('lotes'))if(lot.properties.urbanizacion===old.properties.nombre) lot.properties.urbanizacion=fresh.properties.nombre
         for(const area of collection('areas'))if(area.properties.urbanizacion===old.properties.nombre) area.properties.urbanizacion=fresh.properties.nombre
       }
+      const priceChanged=key==='lotes'&&['precio','precio_usd','modo_precio','cuota_inicial_usd','plazo_meses','tipo_cambio','promocion','cuota_mensual_bs_exacta'].some(k=>JSON.stringify(old.properties[k])!==JSON.stringify(fresh.properties[k]))
       if(transaction)
-        await audit(u,'cambio_estado_lote',`${old.properties.codigo}: ${transaction.previous} → ${transaction.target}`,fid)
-      await audit(u,'modificacion_'+key,oldName,fid)
+        await audit(u,'cambio_estado_lote',`${old.properties.codigo}: ${transaction.previous} → ${transaction.target}`,fid,{notify:false})
+      await audit(u,'modificacion_'+key,oldName,fid,{description:transaction?`Estado: ${transaction.previous} → ${transaction.target}${priceChanged?' · precios o condiciones actualizados':''}`:priceChanged?'actualizó el precio o las condiciones comerciales del lote':undefined})
       return send(res,200,{feature:fresh})
     }
     if(method==='DELETE' && fid && !history) {

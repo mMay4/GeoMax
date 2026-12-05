@@ -12,7 +12,7 @@ const dollars=value=>hasValue(value)?`US$ ${formatExactoBoliviano(value)}`:'Sin 
 const fullName=person=>person?[person.nombre,person.apellido].filter(Boolean).join(' ').trim():''
 const statusLabels={pendiente:'POR CONFIRMAR',disponible:'DISPONIBLE',reservado:'RESERVADO',vendido:'VENDIDO'}
 
-export default function PopupInfo({properties,onChangeStatus,onOpenManager,onEditHolder,onQuote,canEdit=false,canRevertSale=false}){
+export default function PopupInfo({properties,onChangeStatus,onOpenManager,onEditHolder,onQuote,canEdit=false,canRevertSale=false,revision=0}){
   const [status,setStatus]=useState(properties?.estado)
   const [nextStatus,setNextStatus]=useState(properties?.estado)
   const [expiresAt,setExpiresAt]=useState(properties?.reservaVenceEn)
@@ -24,6 +24,17 @@ export default function PopupInfo({properties,onChangeStatus,onOpenManager,onEdi
   const [error,setError]=useState('')
   const [success,setSuccess]=useState('')
   const lot=Boolean(properties?.estado)
+  // Actualiza la ficha abierta sin borrar el borrador por cambios ajenos al lote.
+  useEffect(()=>{
+    if(busy)return
+    if(properties?.estado!==status){
+      setStatus(properties?.estado);setNextStatus(properties?.estado)
+      setOperation(emptyOperation());setSuccess('');setError('El estado del lote cambió. Revisa los datos antes de continuar.')
+    }
+    setExpiresAt(properties?.reservaVenceEn)
+    setActiveOperationId(properties?.ultimaOperacionId||null)
+  },[properties?.estado,properties?.reservaVenceEn,properties?.ultimaOperacionId,status,busy])
+
 
   // La identidad de compradores y reservantes se consulta con autorización.
   // No se incluye CI, teléfono ni información personal en el GeoJSON del mapa.
@@ -46,7 +57,7 @@ export default function PopupInfo({properties,onChangeStatus,onOpenManager,onEdi
       .catch(()=>{if(!cancelled)setHolder(null)})
       .finally(()=>{if(!cancelled)setHolderLoading(false)})
     return()=>{cancelled=true}
-  },[lot,canEdit,status,activeOperationId,properties?.id])
+  },[lot,canEdit,status,activeOperationId,properties?.id,revision])
 
   if(!properties)return null
   const changed=nextStatus!==status

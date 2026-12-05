@@ -3,9 +3,11 @@ import {api} from '../../services/api'
 import Icon from '../Common/Icon'
 import PhoneField from '../Common/PhoneField'
 import {useAuth} from '../../context/AuthContext'
+import {useMapContext} from '../../context/MapContext'
 const emptyForm=()=>({nombre:'',usuario:'',email:'',telefono:'',contrasena:'',rol:'lector'})
 export default function UsersPanel(){
   const {user,refreshUser,presence}=useAuth()
+  const {lotesRevision}=useMapContext()
   const onlineIds=presence&&Array.isArray(presence.userIds)?new Set(presence.userIds):null
   const [users,setUsers]=useState([])
   const [form,setForm]=useState(emptyForm)
@@ -14,7 +16,7 @@ export default function UsersPanel(){
   const [edits,setEdits]=useState({nombre:'',email:'',telefono:'',rol:'lector',activo:true,contrasena:''})
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('')
   const load=()=>api('/users').then(d=>setUsers(d.users)).catch(e=>setError(e.message))
-  useEffect(()=>{load()},[])
+  useEffect(()=>{load()},[lotesRevision])
   const openCreate=()=>{if(busy)return;setForm(emptyForm());setEditId(null);setError('');setNotice('');setCreating(true)}
   const cancelCreate=()=>{if(busy)return;setCreating(false);setForm(emptyForm());setError('');setNotice('')}
   const submit=async e=>{

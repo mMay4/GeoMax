@@ -24,9 +24,23 @@ export default function MapContainer() {
   useMapbox(containerRef)
   useLayers()
 
-  const { map, setSelectedFeature, measureMode, actualizarLotes } = useMapContext()
+  const { map, setSelectedFeature, measureMode, actualizarLotes, lotesRevision } = useMapContext()
   const {user}=useAuth()
   const {drawing,open,openLotEditor,openLotQuote}=useWorkspace()
+  const activeLotId=activeLot?.properties?.id
+  useEffect(()=>{
+    if(!activeLotId)return
+    let active=true
+    api('/lots').then(data=>{
+      if(!active)return
+      const fresh=data.features.find(f=>String(f.properties.id)===String(activeLotId))
+      if(!fresh){setActiveLot(null);setSelectedFeature(null);return}
+      setActiveLot(previous=>String(previous?.properties?.id)===String(activeLotId)?{...previous,properties:fresh.properties}:previous)
+      setSelectedFeature(fresh)
+    }).catch(()=>{})
+    return()=>{active=false}
+  },[activeLotId,lotesRevision,setSelectedFeature])
+
 
   useEffect(() => {
     if (!map) return
@@ -203,6 +217,7 @@ export default function MapContainer() {
           <PopupInfo
             key={`${activeLot.properties.id}-${activeLot.version}`}
             properties={activeLot.properties}
+            revision={lotesRevision}
             canEdit={user.rol === 'admin' || user.rol === 'editor'}
             canRevertSale={user.rol === 'admin'}
             onQuote={id => {setActiveLot(null);setSelectedFeature(null);openLotQuote(id)}}
