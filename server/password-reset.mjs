@@ -44,13 +44,26 @@ export function consumeReset(challenge,code,users) {
   challenges.delete(challenge)
   return users.find(u=>u.id===r.userId&&u.activo!==false&&u.email===r.email)||null
 }
+// Gmail SMTP (local o servidor compatible) y Brevo HTTPS (Render).
 let transportPromise
 function config() {
-  return {user:normalizeEmail(process.env.GEOMAX_SMTP_USER),pass:String(process.env.GEOMAX_SMTP_APP_PASSWORD||'').replace(/\s/g,'')}
+  const provider=String(process.env.GEOMAX_MAIL_PROVIDER||'smtp').trim().toLowerCase()
+  if(provider==='brevo') {
+    const key=String(process.env.GEOMAX_BREVO_API_KEY||'').trim()
+    const sender=normalizeEmail(process.env.GEOMAX_MAIL_FROM)
+    if(!key||!sender)throw new Error('Brevo no configurado')
+    return {provider,key,sender}
+  }
+  if(provider!=='smtp')throw new Error('Proveedor de correo no reconocido')
+  const user=normalizeEmail(process.env.GEOMAX_SMTP_USER)
+  const pass=String(process.env.GEOMAX_SMTP_APP_PASSWORD||'').replace(/\s/g,'')
+  if(!user||!pass)throw new Error('SMTP no configurado')
+  return {provider,user,pass}
 }
 export async function prepareMailer() {
-  const {user,pass}=config()
-  if(!user||!pass)throw new Error('SMTP no configurado')
+  const settings=config()
+  if(settings.provider==='brevo')return {provider:'brevo'}
+  const {user,pass}=settings
   if(!transportPromise) transportPromise=import('nodemailer').then(m=>m.default.createTransport({
     host:'smtp.gmail.com',port:465,secure:true,auth:{user,pass},
     connectionTimeout:10000,greetingTimeout:10000,socketTimeout:15000,
@@ -59,9 +72,38 @@ export async function prepareMailer() {
   return transportPromise
 }
 export async function sendResetCode(email,code) {
+  const settings=config()
+  const recipient=normalizeEmail(email)
+  if(!recipient||!/^\d{6}$/.test(String(code)))throw new Error('Datos de recuperación inválidos')
+  const subject='GeoMax — Código de recuperación de contraseña'
+  const text=`Tu código de recuperación de GeoMax es: ${code}\n\nEs válido durante 10 minutos y solo se puede utilizar una vez. No lo compartas. Si no solicitaste el cambio, ignora este mensaje.`
+  const name='GeoMax · MAX Inversiones'
+  if(settings.provider==='brevo') {
+    let response
+    try {
+      response=await fetch('https://api.brevo.com/v3/smtp/email',{
+        method:'POST',
+        headers:{'api-key':settings.key,'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({sender:{name,email:settings.sender},to:[{email:recipient}],subject,textContent:text}),
+        signal:AbortSignal.timeout(12000),redirect:'error'
+      })
+    } catch {
+      console.error('[GeoMax correo] Brevo: conexión HTTPS fallida o tiempo de espera agotado.')
+      throw new Error('No se pudo conectar con el servicio de correo')
+    }
+    // No registrar códigos, destinatarios, credenciales ni cuerpos de respuesta.
+    if(!response.ok) {
+      console.error(`[GeoMax correo] Brevo: HTTP ${response.status}. Revisar configuración y cuenta del proveedor.`)
+      throw new Error('Servicio de correo rechazó la solicitud')
+    }
+    const result=await response.json().catch(()=>null)
+    if(!result||typeof result.messageId!=='string'||!result.messageId) {
+      console.error('[GeoMax correo] Brevo: respuesta sin identificador de mensaje.')
+      throw new Error('Respuesta de correo inesperada')
+    }
+    console.info('[GeoMax correo] Brevo: solicitud aceptada por el proveedor.')
+    return
+  }
   const transport=await prepareMailer()
-  const {user}=config()
-  await transport.sendMail({from:{name:'GeoMax · MAX Inversiones',address:user},to:email,
-    subject:'GeoMax — Código de recuperación de contraseña',
-    text:`Tu código de recuperación de GeoMax es: ${code}\n\nEs válido durante 10 minutos y solo se puede utilizar una vez. No lo compartas. Si no solicitaste el cambio, ignora este mensaje.`})
+  await transport.sendMail({from:{name,address:settings.user},to:recipient,subject,text})
 }
