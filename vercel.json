@@ -1,6 +1,9 @@
+
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://REEMPLAZAR-DOMINIO-RENDER.onrender.com/api/:path*" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://geomax-backend-yqjm.onrender.com/api/:path*"
+    }
   ]
 }
