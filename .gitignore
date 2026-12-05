@@ -1,11 +1,19 @@
 node_modules/
 dist/
 .vite/
+.vercel/
 .env
 .env.*
 !.env.example
+!.env.email.example
+!.env.migracion.example
 .DS_Store
 
-server/data/*.json
-server/data/*.tmp
+/server/data/
+/server/importaciones/
+/server/backups/
+/backups/
+*.bak
+*.dump
+*.sql.gz
 /GeoMax/

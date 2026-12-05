@@ -1,10 +1,11 @@
 /**
  * GeoMax – API local (desarrollo y demostración).
  * Guarda usuarios con hashes scrypt, geometrías, cotizaciones y bitácora en JSON
- * mediante escrituras atómicas. Solo escucha en 127.0.0.1; NO es un backend
- * multiusuario de producción. Para uso institucional, migrar a PostgreSQL/PostGIS.
+ * mediante escrituras atómicas. En modo remoto requiere PostgreSQL/PostGIS
+ * con una sola instancia activa; en modo local escucha en 127.0.0.1.
  */
 import './config.mjs'
+import {columns as bulkColumns,inventory as bulkInventory,planBulk} from './bulk-lots.mjs'
 import {formatQuoteContact} from '../src/utils/quote-contact.js'
 import {createQuoteReminders,quoteReminderDetails,QUOTE_REMINDER_TYPE} from './quote-reminders.mjs'
 import { USE_POSTGRES } from './config.mjs'
@@ -22,7 +23,9 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const STORE = path.join(ROOT, 'server', 'data', 'geomax-local.json')
-const PORT = Number(process.env.GEOMAX_API_PORT || 3001)
+const REMOTE = process.env.RENDER === 'true' || process.env.GEOMAX_REMOTE === '1'
+const PORT = Number(REMOTE ? (process.env.PORT || 10000) : (process.env.GEOMAX_API_PORT || 3001))
+const HOST = REMOTE ? '0.0.0.0' : '127.0.0.1' 
 const now = () => new Date().toISOString()
 const id = () => crypto.randomUUID()
 const sessions = new Map()
@@ -88,7 +91,7 @@ function readData() {
     }
   }
 }
-let db = readData()
+let db = REMOTE ? null : readData()
 let pgStore = null
 // Sustitución solicitada de la urbanización ficticia por Karapanza de Corazón III.
 // Si el usuario tiene una base local de versiones previas, se preservan sus cuentas,
@@ -799,6 +802,44 @@ async function route(req,res) {
     if(!note.leidoPor.includes(u.id)){note.leidoPor.push(u.id);await save()}
     return send(res,200,{ok:true})
   }
+  if(method==='GET'&&p==='/api/bulk-lots/export'){
+    const actor=requireUser(req,res,['admin','editor']);if(!actor)return
+    const urban=limited(url.searchParams.get('urbanizacion'),100)
+    if(urban&&!collection('urbanizaciones').some(f=>f.properties.nombre===urban))throw error(404,'Urbanización no encontrada.')
+    const rows=bulkInventory(db,urban,protectedArea)
+    await audit(actor,'exportacion_masiva_lotes',`${rows.length} lotes · ${urban||'Todas las urbanizaciones'}`)
+    return send(res,200,{columns:bulkColumns,rows})
+  }
+  if(method==='POST'&&['/api/bulk-lots/preview','/api/bulk-lots/apply'].includes(p)){
+    const actor=requireUser(req,res,['admin']);if(!actor)return
+    const b=await body(req),urban=limited(b.urbanizacion,100),allowState=b.allowState===true
+    if(urban&&!collection('urbanizaciones').some(f=>f.properties.nombre===urban))throw error(404,'Urbanización no encontrada.')
+    const plan=planBulk(db,b.rows,urban,allowState,protectedArea,holderInput)
+    const info={preview:plan.preview,errors:plan.errors,updates:plan.changes.length,fingerprint:plan.fingerprint}
+    if(p.endsWith('/preview'))return send(res,200,info)
+    if(plan.errors||!plan.changes.length||b.fingerprint!==plan.fingerprint)throw error(409,'No se aplicaron cambios. Valida nuevamente el archivo y corrige los errores.')
+    // Copia privada completa del estado anterior (incluye hashes y datos personales).
+    if(pgStore) await pgStore.backup(db)
+    else {
+      const dir=path.join(ROOT,'server','backups','bulk-lots')
+      fs.mkdirSync(dir,{recursive:true,mode:0o700})
+      fs.writeFileSync(path.join(dir,`antes-importacion-${Date.now()}-${id()}.json`),JSON.stringify(db,null,2),{flag:'wx',mode:0o600})
+    }
+    for(const c of plan.changes){
+      const lot=lookup('lotes',String(c.id)),lp=lot.properties
+      if(c.previous!==c.target){
+        lp.estado=c.target;lp.reservaVenceEn=null;lp.ultimaOperacionId=null
+        if(c.target==='vendido')lp.modo_precio='individual'
+      }
+      if(c.person){
+        const existing=db.operations.find(o=>o.id===c.operationId)
+        if(existing){existing.persona=c.person;existing.actualizado=now();existing.actualizadoPor=actor.id}
+        else{const op={id:id(),lotId:lp.id,codigo:lp.codigo,urbanizacion:lp.urbanizacion,tipo:'vendido',persona:c.person,creado:now(),usuarioId:actor.id,usuario:actor.usuario,estado:'registrada',reservaVenceEn:null,modalidad:null,detalleModalidad:'',titularRegularizado:true,fuente:'importacion_masiva',condiciones_pactadas:{}};db.operations.push(op);lp.ultimaOperacionId=op.id}
+      }
+    }
+    await audit(actor,'importacion_masiva_lotes',`${plan.changes.length} lotes · ${urban||'Todas las urbanizaciones'}; cambio de estado ${allowState?'habilitado':'deshabilitado'}`)
+    return send(res,200,{ok:true,updates:plan.changes.length})
+  }
   // Alta o edición de titular de un lote ya vendido o reservado.
   // No repite la transición de estado, ni altera precios, fechas de venta,
   // geometrías, reservas anteriores o cotizaciones emitidas.
@@ -1028,24 +1069,34 @@ function enqueue(task) {
   return next
 }
 async function boot() {
+  if(!Number.isInteger(PORT)||PORT<1||PORT>65535) throw new Error('Puerto API inválido.')
+  if(REMOTE && (!USE_POSTGRES || !(process.env.GEOMAX_DATABASE_URL || process.env.DATABASE_URL)?.trim()))
+    throw new Error('Producción requiere PostgreSQL y GEOMAX_DATABASE_URL (o DATABASE_URL).')
   if (USE_POSTGRES) {
     pgStore=await connectPostgres()
     const stored=await pgStore.load()
     if (stored) {
       db={ ...stored, users:stored.users||[], audit:stored.audit||[],
         quotes:stored.quotes||[], operations:stored.operations||[],
-        notifications:stored.notifications||[], collections:stored.collections||readData().collections }
+        notifications:stored.notifications||[], collections:stored.collections||(REMOTE ? null : readData().collections) }
       console.log('GeoMax: registros cargados desde PostgreSQL/PostGIS.')
     } else {
+      if(REMOTE) throw new Error('Base remota vacía. Migra primero la base local con scripts/migrar-postgres.mjs.')
       // Primera activación: importa el JSON local sin borrarlo.
       // Es responsabilidad del administrador revisar primero su contenido.
       await pgStore.save(db)
       console.log('GeoMax: datos iniciales importados a PostgreSQL; JSON local conservado.')
     }
   }
-  await migrateDemoToKarapanza()
-  await migrateMiFuturo()
-  await migrateKarapanzaProtectedAreas()
+  if(REMOTE) {
+    if(!db.users.some(u=>u.rol==='admin'&&u.activo!==false&&u.hash) ||
+       !['urbanizaciones','lotes','puntos','areas'].every(k=>Array.isArray(db.collections?.[k]?.features)))
+      throw new Error('Base remota incompleta: se requiere la copia actual con administrador y colecciones.')
+  } else {
+    await migrateDemoToKarapanza()
+    await migrateMiFuturo()
+    await migrateKarapanzaProtectedAreas()
+  }
   await expireReservations()
   await remindExpiringQuotes()
   const server=http.createServer((req,res)=>{
@@ -1054,7 +1105,7 @@ async function boot() {
       if(!res.headersSent)send(res,e.status||503,{error:e.status?e.message:'Error interno o base de datos no disponible.'})
     })
   })
-  server.listen(PORT,'127.0.0.1',()=>console.log(`GeoMax API (${pgStore?'PostgreSQL/PostGIS':'JSON local'}): http://127.0.0.1:${PORT}`))
+  server.listen(PORT,HOST,()=>console.log(`GeoMax API (${pgStore?'PostgreSQL/PostGIS':'JSON local'}): http://${HOST}:${PORT}`))
   const worker=setInterval(()=>{
     enqueue(expireReservations).catch(e=>console.error('GeoMax vencimientos:',e.message))
   },5000)
@@ -1064,4 +1115,4 @@ async function boot() {
   },30000)
   quoteWorker.unref()
 }
-boot().catch(error=>{console.error('GeoMax no puede iniciar:',error.message);process.exitCode=1})
+boot().catch(async error=>{console.error('GeoMax no puede iniciar:',error.message);try{await pgStore?.close()}catch{};process.exitCode=1})
