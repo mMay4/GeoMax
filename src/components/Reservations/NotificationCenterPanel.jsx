@@ -29,7 +29,7 @@ export default function NotificationCenterPanel({
     if(rect.top<viewport.top)list.scrollTop+=rect.top-viewport.top-8
     else if(rect.bottom>viewport.bottom)list.scrollTop+=rect.bottom-viewport.bottom+8
   },[expandedId])
-  return <section className="gmn4-panel" data-geomax-notifications="accordion-v4" aria-label="Notificaciones">
+  return <section className="gmn4-panel" data-geomax-notifications="compact-v5" aria-label="Notificaciones">
     <div className="gmn4-header">
       <div className="gmn4-heading">
         <div><h2>Notificaciones</h2><p>{unread?unread+' sin leer':'Estás al día'}</p></div>
@@ -62,16 +62,16 @@ export default function NotificationCenterPanel({
         return <article key={n.id} data-notification-id={String(n.id)}
           className={'gmn4-card'+(!n.leida?' gmn4-unread':'')+(isExpanded?' gmn4-open':'')}
           style={{display:'block',height:'auto',maxHeight:'none',flexShrink:0,overflow:'visible'}}>
-          <button type="button" className="gmn4-summary" aria-expanded={isExpanded} aria-controls={'gmn4-detail-'+n.id} onClick={()=>toggle(n.id)}>
+          <button type="button" className="gmn4-summary" aria-expanded={isExpanded} aria-controls={'gmn4-detail-'+n.id} aria-label={(isExpanded?'Contraer ':'Desplegar ')+titleOf(n)+' — '+summaryOf(n)} onClick={()=>toggle(n.id)}>
             <span className="gmn4-summary-main">
               <span className="gmn4-summary-top"><span className={'gmn4-chip gmn4-chip-'+group}>{titleOf(n)}</span>{!n.leida&&<span className="gmn4-new">Nueva</span>}</span>
-              <strong className="gmn4-subject">{summaryOf(n)}</strong>
-              {transition&&<span className="gmn4-transition"><span className={'gmn4-state gmn4-state-'+transition.previous}>{stateLabel(transition.previous)}</span><span aria-hidden="true">→</span><span className={'gmn4-state gmn4-state-'+transition.target}>{stateLabel(transition.target)}</span></span>}
-              <small>{formatDate(n.fecha)} · {n.leida?'Leída':'Sin leer'}</small>
+              {isExpanded&&<strong className="gmn4-subject">{summaryOf(n)}</strong>}
+              {isExpanded&&transition&&<span className="gmn4-transition"><span className={'gmn4-state gmn4-state-'+transition.previous}>{stateLabel(transition.previous)}</span><span aria-hidden="true">→</span><span className={'gmn4-state gmn4-state-'+transition.target}>{stateLabel(transition.target)}</span></span>}
+              {isExpanded&&<small>{formatDate(n.fecha)} · {n.leida?'Leída':'Sin leer'}</small>}
             </span>
-            <span className="gmn4-expand"><Icon name="right" size={17}/><small>{isExpanded?'Menos':'Leer más'}</small></span>
+            <span className="gmn4-expand" aria-hidden="true"><Icon name="right" size={17}/></span>
           </button>
-          {direct&&<div className="gmn4-actions gmn4-quick-actions">
+          {isExpanded&&direct&&<div className="gmn4-actions gmn4-quick-actions">
             <button type="button" disabled={Boolean(opening)} onClick={()=>onOpen(n)}><Icon name="eye" size={15}/>{opening===n.id?'Abriendo…':viewLabel}</button>
             {url&&<a className="gmn4-whatsapp" href={url} onClick={e=>confirmSellerWhatsApp(e,user)} target="_blank" rel="noopener noreferrer" aria-label={n.contactoActual?'WhatsApp del titular actual':'Contactar por WhatsApp'}><Icon name="message" size={16}/>{n.contactoActual?'WhatsApp titular actual':'WhatsApp'}</a>}
           </div>}

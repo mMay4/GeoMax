@@ -1,0 +1,59 @@
+GEOMAX — AJUSTE DE NOTIFICACIONES COMPACTAS V5
+
+- Cerradas: etiqueta del tipo de acción y flecha alineadas verticalmente;
+  el indicador Nueva se conserva cuando el aviso está sin leer. El título
+  puede ocupar varias líneas en una pantalla pequeña, sin ser recortado.
+- Abiertas: nombre del lote o cotización, estado, fecha, detalles y acciones
+  Ver lote, Ver cotización y WhatsApp, según corresponda y según permisos.
+- Si abres otra notificación, la anterior se contrae automáticamente.
+  Si pulsas de nuevo la abierta, esta se cierra. Solo una puede quedar abierta.
+- Conserva los colores, iconos, filtros, marcar como leídas, sincronización
+  y permisos de todos los roles. La lista se desplaza sin comprimir tarjetas.
+- No se modifica el backend, la base de datos ni el modo sin conexión.
+
+INSTALACIÓN
+1. Haz una copia de seguridad de tu proyecto actual.
+2. Extrae este ZIP en la raíz de GeoMax, donde está package.json. Acepta
+   reemplazar los archivos. Debes tener aplicada la corrección de los
+   accesos directos a notificaciones (GEOMAX_NOTIFICATION_LINKS_V1).
+3. En la terminal de VS Code, ejecuta:
+
+   node scripts/activar-notificaciones-compactas.mjs
+   node --test tests/notification-accordion.test.mjs
+   npm run build
+
+   Si la versión V4 ya estaba conectada, el instalador la conserva.
+   Si no, el instalador la conecta usando el script V4 incluido.
+   Si algo falla, no publiques; envía el mensaje exacto del error.
+
+4. Publica los archivos actualizados:
+
+   git add src/components/Reservations/ReservationNotifications.jsx src/components/Reservations/NotificationCenterPanel.jsx src/styles/notification-center-v4.css src/utils/notification-accordion.js scripts/activar-notificaciones-acordeon.mjs scripts/activar-notificaciones-compactas.mjs tests/notification-accordion.test.mjs LEEME_NOTIFICACIONES_COMPACTAS.txt
+   git commit -m "Compactar notificaciones y mantener una sola abierta"
+   git push origin main
+
+5. Espera que Vercel termine el nuevo despliegue. No necesitas cambiar Render,
+   sus variables ni PostgreSQL. Prueba en una ventana de incógnito con las
+   cuentas de administrador y consulta.
+
+SI VERCEL SIGUE MOSTRANDO EL DISEÑO ANTIGUO
+Luego de npm run build, comprueba que el componente se compila:
+   Get-ChildItem .\dist\assets\*.js | Select-String -SimpleMatch "compact-v5" -List | Select-Object Path
+
+En el sitio de producción, abre las notificaciones y en la consola de
+desarrollador (F12) consulta:
+   document.querySelector('[data-geomax-notifications="compact-v5"]')
+
+Si devuelve null con el panel abierto, revisa el último commit de
+producción en Vercel y que la ruta raíz del proyecto sea la correcta.
+Si devuelve un elemento section, se está usando la versión V5.
+
+VALIDACIÓN
+- Cuatro pruebas unitarias pasaron.
+- Instalador probado en copias de la versión V4 y la anterior con accesos
+  directos; una segunda ejecución no duplica la instalación.
+- Render estático de React con 13 avisos ficticios: cerrados sin contenido
+  de detalle; simulación de apertura, alternancia y cierre con un solo
+  aviso abierto; accesos correctos por categoría y WhatsApp según el rol.
+- No se ejecutó una compilación Vite de producción ni una prueba visual en
+  un navegador real. Confirma el diseño en el despliegue.

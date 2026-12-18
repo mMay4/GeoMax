@@ -1,4 +1,4 @@
-/* Panel aislado de los estilos V1/V2/V3. No reutiliza las clases antiguas. */
+/* V5: tarjetas cerradas compactas, sin contenido recortado. Panel aislado de V1/V2/V3. */
 .app-shell .gmn4-panel{
   box-sizing:border-box;position:fixed;z-index:145;
   top:calc(var(--gm-header-h,56px) + 8px);right:10px;
@@ -46,7 +46,7 @@
 }
 .app-shell .gmn4-card{
   display:block;position:relative;width:100%;min-width:0;height:auto;max-height:none;min-height:0;
-  padding:0;margin:0 0 9px;border:1px solid #dfe3d8;border-radius:10px;
+  padding:0;margin:0 0 8px;border:1px solid #dfe3d8;border-radius:10px;
   background:#fff;overflow:visible;flex:none;box-shadow:none;
 }
 .app-shell .gmn4-card:last-child{margin-bottom:0}
@@ -59,12 +59,19 @@
   text-align:left;white-space:normal;cursor:pointer;border-radius:9px;overflow:visible;
   font:inherit;
 }
+/* La fila cerrada solo contiene la etiqueta de acción y la flecha.
+   Altura mínima, nunca máxima: una etiqueta larga puede ocupar más líneas. */
+.app-shell .gmn4-card:not(.gmn4-open) .gmn4-summary{
+  min-height:46px;height:auto;max-height:none;padding:8px 11px;align-items:center;
+}
+.app-shell .gmn4-card:not(.gmn4-open) .gmn4-summary-main{display:block}
+.app-shell .gmn4-card:not(.gmn4-open) .gmn4-summary-top{align-items:center}
 .app-shell .gmn4-summary:hover{background:#eff6ee88}
 .app-shell .gmn4-summary-main{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;overflow:visible;white-space:normal}
 .app-shell .gmn4-summary-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
 .app-shell .gmn4-chip{
   display:inline-block;max-width:100%;padding:3px 6px;border-radius:4px;
-  background:#e8f1e9;color:#356b45;font-size:10px;font-weight:700;line-height:1.4;
+  background:#e8f1e9;color:#356b45;font-size:11.5px;font-weight:700;line-height:1.4;
   white-space:normal;overflow-wrap:anywhere;
 }
 .app-shell .gmn4-chip-cotizaciones,.app-shell .gmn4-chip-reservas{background:#fff0d5;color:#805315}
@@ -73,8 +80,7 @@
 .app-shell .gmn4-new{color:#b35b16;font-size:9.5px;font-weight:650}
 .app-shell .gmn4-subject{font-size:12px;line-height:1.4;color:#286643;font-weight:700;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .app-shell .gmn4-summary-main>small{font-size:10px;color:#6a7169;line-height:1.35}
-.app-shell .gmn4-expand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:44px;color:#308056;flex:none}
-.app-shell .gmn4-expand small{font-size:9px;color:#687a6b;white-space:nowrap}
+.app-shell .gmn4-expand{display:grid;place-items:center;min-width:34px;min-height:24px;color:#308056;flex:none}
 .app-shell .gmn4-expand svg{transition:transform .16s ease}
 .app-shell .gmn4-summary[aria-expanded="true"] .gmn4-expand svg{transform:rotate(90deg)}
 .app-shell .gmn4-transition{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#607268;font-size:11px;line-height:1.4}
@@ -108,6 +114,7 @@
   .app-shell .gmn4-header{padding:11px}
   .app-shell .gmn4-list{padding:8px}
   .app-shell .gmn4-summary{padding:9px}
+  .app-shell .gmn4-card:not(.gmn4-open) .gmn4-summary{padding:8px 9px}
   .app-shell .gmn4-quick-actions{padding:0 9px 9px}
 }
 @media(max-height:440px){.app-shell .gmn4-header{max-height:48vh;max-height:48dvh;overflow-y:auto}}
