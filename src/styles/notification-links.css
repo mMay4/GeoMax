@@ -1,0 +1,51 @@
+/* Cada tarjeta conserva su altura natural. Solo se desplaza la lista. */
+.app-shell .gm-notification-panel.gm-notification-panel-v2{
+  position:fixed;top:calc(var(--gm-header-h,56px) + 9px);right:10px;
+  width:min(450px,calc(100vw - 20px));max-height:calc(100vh - var(--gm-header-h,56px) - 20px);
+  max-height:calc(100dvh - var(--gm-header-h,56px) - 20px);
+  display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;
+}
+.app-shell .gm-notification-panel-v2 .gm-notification-head-v2{flex:0 0 auto;min-height:0}
+.app-shell .gm-notification-panel-v2 .gm-notification-items.gm-notification-list-v2{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;
+  overscroll-behavior:contain;padding:10px 12px 13px;box-sizing:border-box;
+}
+.app-shell .gm-notification-panel-v2 .gm-notification-list-v2>article.gm-notification-card-v2{
+  flex:0 0 auto;min-height:max-content;height:auto;max-height:none;overflow:visible;
+  box-sizing:border-box;border-radius:14px;
+}
+.app-shell .gm-notification-panel-v2 .gm-notification-list-v2>article.gm-notification-card-v2>*{flex-shrink:0}
+.app-shell .gm-notification-panel-v2 .gm-notification-summary{
+  height:auto;min-height:0;max-height:none;align-items:flex-start;
+  overflow:visible;white-space:normal;text-align:left;box-sizing:border-box;
+}
+.app-shell .gm-notification-panel-v2 .gm-notification-summary-main{min-width:0;overflow:visible}
+.app-shell .gm-notification-panel-v2 .gm-notification-summary-main strong,
+.app-shell .gm-notification-panel-v2 .gm-notification-summary-main span,
+.app-shell .gm-notification-panel-v2 .gm-notification-summary-main small{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.app-shell .gm-notification-panel-v2 .gm-notification-detail{min-height:0;height:auto;max-height:none;overflow:visible;border-radius:0 0 13px 13px}
+.app-shell .gm-notification-panel-v2 .gm-notification-expand{align-self:center}
+.app-shell .gm-notification-panel-v2 .gm-notification-load-more{flex:0 0 auto}
+.app-shell .gm-notification-quick-actions{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 10px 9px;
+}
+.app-shell .gm-notification-quick-actions button,.app-shell .gm-notification-quick-actions a{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:31px;
+  border:1px solid var(--gm-note-line,#d4dfd3);border-radius:8px;
+  background:#ffffffb8;color:var(--gm-note-ink,#286643);font:600 11px 'Poppins',sans-serif;
+  padding:6px 9px;text-decoration:none;cursor:pointer;white-space:normal;
+}
+.app-shell .gm-notification-quick-actions .gm-notification-whatsapp{
+  background:#e4f6e9;color:#17643b;border-color:#abd6b8;
+}
+.app-shell .gm-notification-quick-actions .gm-notification-whatsapp svg{flex-shrink:0}
+.app-shell .gm-notification-quick-actions button:hover,.app-shell .gm-notification-quick-actions a:hover{background:#fff}
+.app-shell .gm-notification-quick-actions button:disabled{opacity:.55;cursor:wait}
+.app-shell .gm-notification-quick-actions button:focus-visible,.app-shell .gm-notification-quick-actions a:focus-visible{outline:2px solid #308056;outline-offset:2px}
+.app-shell .gm-notification-toast-v3 .gm-notification-toast-ver{flex:0 0 auto;min-height:32px;border:1px solid var(--gm-note-line);padding:5px 8px;border-radius:8px;background:#fff9;color:var(--gm-note-ink);font:650 11px 'Poppins',sans-serif;cursor:pointer}
+@media(max-width:420px){
+  .app-shell .gm-notification-panel-v2 .gm-notification-toolbar{flex-wrap:wrap}
+  .app-shell .gm-notification-panel-v2 .gm-notification-select{min-width:100%}
+  .app-shell .gm-notification-panel-v2 .gm-notification-mark-all{flex:1 1 auto}
+}

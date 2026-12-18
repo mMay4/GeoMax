@@ -117,7 +117,8 @@ const isQuotable=f=>f?.properties?.estado==='disponible'&&!f.properties.solo_lec
 const emptyQuote=()=>({lotId:'',cliente:'',contacto:'',observaciones:'',vigencia_dias:'',descuento_general_pct:'',...quoteDefaults()})
 const withSelectedLot=(previous,f)=>({...previous,...quoteDefaults(f?.properties),lotId:f?.properties?.id||'',descuento_general_pct:''})
 
-export default function QuotesPanel({requestedLotId=null,clearRequestedLotId}={}){
+// GEOMAX_NOTIFICATION_LINKS_V1
+export default function QuotesPanel({requestedLotId=null,clearRequestedLotId,requestedQuoteId=null,clearRequestedQuoteId}={}){
   const {user}=useAuth()
   const {lotesRevision}=useMapContext()
   const [lots,setLots]=useState([]),[quotes,setQuotes]=useState([])
@@ -130,6 +131,7 @@ export default function QuotesPanel({requestedLotId=null,clearRequestedLotId}={}
   const [historySearch,setHistorySearch]=useState(''),[historyFrom,setHistoryFrom]=useState(''),[historyTo,setHistoryTo]=useState(''),[historyOrder,setHistoryOrder]=useState('recent')
   const [printing,setPrinting]=useState(false),[printSnapshot,setPrintSnapshot]=useState(null)
   const printLock=useRef(false),saveLock=useRef(false),panelRef=useRef(null)
+  const notificationScroll=useRef(null)
   const invalidRange=Boolean(historyFrom&&historyTo&&historyFrom>historyTo)
   const visibleQuotes=useMemo(()=>filterQuoteHistory(quotes,{search:historySearch,from:historyFrom,to:historyTo,order:historyOrder}),[quotes,historySearch,historyFrom,historyTo,historyOrder])
   const resetHistory=()=>{setHistorySearch('');setHistoryFrom('');setHistoryTo('');setHistoryOrder('recent')}
@@ -148,6 +150,29 @@ export default function QuotesPanel({requestedLotId=null,clearRequestedLotId}={}
     window.addEventListener('focus',load)
     return()=>{clearInterval(timer);window.removeEventListener('focus',load);loadSequence.current++}
   },[load,lotesRevision])
+  // Una notificación abre exactamente una cotización guardada; no crea otra.
+  useEffect(()=>{
+    if(!requestedQuoteId)return
+    let active=true
+    api('/quotes').then(data=>{
+      if(!active)return
+      const records=data.quotes||[]
+      const quote=records.find(q=>String(q.id)===String(requestedQuoteId))
+      if(!quote){setError('No se encontró la cotización de esta notificación.');clearRequestedQuoteId?.();return}
+      setQuotes(records)
+      resetHistory()
+      notificationScroll.current=String(quote.id)
+      setSelected(quote);setError('');setNotice('')
+      clearRequestedQuoteId?.()
+    }).catch(e=>{if(active){setError(e.message);clearRequestedQuoteId?.()}})
+    return()=>{active=false}
+  },[requestedQuoteId,clearRequestedQuoteId])
+  useEffect(()=>{
+    if(!notificationScroll.current||String(selected?.id)!==notificationScroll.current)return
+    const id=notificationScroll.current
+    const article=Array.from(panelRef.current?.querySelectorAll('[data-gm-quote-id]')||[]).find(el=>el.dataset.gmQuoteId===id)
+    if(article){notificationScroll.current=null;article.scrollIntoView({block:'start',behavior:'auto'})}
+  },[selected,visibleQuotes])
   const availableLots=useMemo(()=>lots.filter(isQuotable),[lots])
   const urbanNames=useMemo(()=>[...new Set([...urbanizations.map(f=>f.properties.nombre),...lots.map(f=>f.properties.urbanizacion)].filter(Boolean))].sort(naturalSorter.compare),[urbanizations,lots])
   const filteredLots=useMemo(()=>availableLots.filter(f=>!urbanFilter||f.properties.urbanizacion===urbanFilter).sort((a,b)=>naturalSorter.compare(a.properties.urbanizacion||'',b.properties.urbanizacion||'')||naturalSorter.compare(a.properties.manzano||'',b.properties.manzano||'')||naturalSorter.compare(a.properties.codigo||'',b.properties.codigo||'')),[availableLots,urbanFilter])
@@ -312,7 +337,7 @@ export default function QuotesPanel({requestedLotId=null,clearRequestedLotId}={}
     </div>
     <div className="gm-list gm-quote-history-list">{visibleQuotes.map(q=>{
       const expanded=selected?.id===q.id
-      return <article key={q.id} className={'gm-quote-history-card'+(expanded?' active':'')}>
+      return <article key={q.id} data-gm-quote-id={q.id} className={'gm-quote-history-card'+(expanded?' active':'')}>
         <button type="button" className="gm-quote-item gm-quote-history-summary" aria-expanded={expanded} disabled={printing} onClick={()=>setSelected(expanded?null:q)}>
           <span><strong>{q.id}</strong><small>{q.codigo} · {q.cliente||'Sin destinatario'} · {dateBO(q.fecha)}</small>{q.promocion&&<small className="gm-quote-promotion">Promoción: {q.promocion}</small>}</span>
           <b>{q.precio_usd!==undefined?usd(q.precio_usd):money(q.amount)}</b>

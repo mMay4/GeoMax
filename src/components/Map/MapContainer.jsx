@@ -26,7 +26,25 @@ export default function MapContainer() {
 
   const { map, setSelectedFeature, measureMode, actualizarLotes, lotesRevision } = useMapContext()
   const {user}=useAuth()
-  const {drawing,open,openLotEditor,openLotQuote}=useWorkspace()
+  // GEOMAX_NOTIFICATION_LINKS_V1
+  const {drawing,open,openLotEditor,openLotQuote,requestedMapLot,clearRequestedMapLot}=useWorkspace()
+  useEffect(()=>{
+    if(!requestedMapLot)return
+    const feature=requestedMapLot
+    setPriceEditor(null);setHolderEditor(null)
+    setSelectedFeature(feature)
+    setActiveLot({properties:feature.properties,version:Date.now()})
+    if(map){
+      try{
+        const [west,south,east,north]=bbox(feature)
+        if([west,south,east,north].every(Number.isFinite)){
+          const width=map.getCanvas().clientWidth
+          map.fitBounds([[west,south],[east,north]],{padding:width>900?{top:65,bottom:65,left:Math.min(620,width*.52),right:65}:55,maxZoom:20,duration:650,pitch:map.getPitch(),bearing:map.getBearing(),essential:true})
+        }
+      }catch(error){if(import.meta.env.DEV)console.warn('GeoMax: no se pudo acercar al lote',error)}
+    }
+    clearRequestedMapLot()
+  },[requestedMapLot,map,setSelectedFeature,clearRequestedMapLot])
   const activeLotId=activeLot?.properties?.id
   useEffect(()=>{
     if(!activeLotId)return

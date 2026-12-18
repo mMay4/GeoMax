@@ -1,0 +1,74 @@
+GEOMAX — CORRECCIÓN DE NOTIFICACIONES Y ACCESOS DIRECTOS
+
+MEJORAS
+- Corrige las tarjetas cortadas y los choques: preserva la altura natural
+  de cada tarjeta, evita que Flexbox las comprima y permite desplazar la
+  lista verticalmente. Encabezado fijo dentro del panel, con altura ajustada
+  al espacio disponible y controles adaptables a pantallas pequeñas.
+- Mantiene los colores de avisos, flecha para desplegar, filtros, lectura
+  individual y marcar todas como leídas. Conserva el manual y el modo offline.
+- Ver cotización abre el detalle guardado exacto, limpia filtros de historial
+  que lo ocultaban y desplaza la vista hasta esa cotización. No crea otra.
+- Ver lote abre el lote exacto en el mapa, selecciona y muestra su ficha
+  y acerca el mapa, sin abrir directamente un formulario de edición.
+- Los accesos "Ver" y WhatsApp se muestran en la tarjeta sin abrir Leer más.
+  El aviso emergente también tiene "Ver" para lotes y cotizaciones.
+- WhatsApp se muestra cuando hay un número de cliente válido y el asesor
+  registró su número. Para cotizaciones vencidas prepara un seguimiento de
+  condiciones vigentes, no promete una oferta caducada. En cambio de estado,
+  cuando corresponde, se identifica expresamente al titular ACTUAL del lote.
+  Una reserva vencida conserva el contacto de la reserva histórica.
+- GeoMax abre WhatsApp; no envía mensajes automáticamente ni puede seleccionar
+  la cuenta emisora. Se mantiene la confirmación del número del asesor.
+- El backend guarda la referencia exacta en nuevos avisos. En avisos históricos
+  intenta recuperarla por su registro exacto de bitácora o, para lotes, por
+  coincidencia única de código Y urbanización. Si no existe una coincidencia
+  segura de cotización, se ofrece Ver cotizaciones (historial). Si no hay
+  coincidencia segura de lote, informa del problema. No abre otro lote al azar.
+- Solo administradores y editores reciben el contacto a través del aviso.
+  No cambia los permisos previos de los módulos.
+- Se conserva la sincronización rápida si está instalada. Esta actualización
+  no instala por separado la optimización de 2,5 segundos.
+- Sin cambios al esquema de PostgreSQL ni nuevas dependencias.
+
+INSTALACIÓN
+1. Guarda una copia del proyecto.
+2. Extrae el ZIP en la raíz de GeoMax (donde está package.json). Acepta
+   reemplazar NotificationAppearance.jsx, notification-appearance.js y
+   notification-appearance.css si ya existen. Se mantienen las demás funciones.
+3. Ejecuta en la terminal:
+
+   node scripts/activar-enlaces-notificaciones.mjs
+   node --check server/index.mjs
+   node --test tests/notification-links.test.mjs
+   npm run build
+
+   Requiere Notificaciones V2 (o la actualización de avisos V3) instalada,
+   además de las cotizaciones con historial. El instalador valida todos
+   los puntos de integración antes de escribir. Si no reconoce tu versión,
+   envía el mensaje exacto. No sustituye completamente los archivos originales.
+4. Publica solo estos archivos:
+   git add server/index.mjs server/notification-targets.mjs src/context/WorkspaceContext.jsx src/components/Modules/ModulePanel.jsx src/components/Modules/QuotesPanel.jsx src/components/Map/MapContainer.jsx src/components/Reservations/ReservationNotifications.jsx src/components/Reservations/NotificationAppearance.jsx src/utils/notification-links.js src/utils/notification-appearance.js src/styles/notification-links.css src/styles/notification-appearance.css scripts/activar-enlaces-notificaciones.mjs tests/notification-links.test.mjs LEEME_ENLACES_NOTIFICACIONES.txt
+   git commit -m "Corregir notificaciones y abrir registros exactos"
+   git push origin main
+
+5. IMPORTANTE: esta vez se requiere desplegar Render y Vercel. Al recibir
+   el nuevo commit, espera que el backend esté Live y frontend Ready.
+   Recarga con Ctrl + F5. No es necesario modificar la conexión a PostgreSQL.
+
+PRUEBAS
+- Abre el panel con varias notificaciones; las tarjetas deben tener su altura
+  natural y desplazarse sin cortarse. Comprueba PC/celular.
+- En una notificación de estado, pulsa Ver lote y comprueba el código y
+  urbanización de la ficha seleccionada.
+- En una nueva cotización y una por vencer, pulsa Ver cotización. Debe
+  desplazar la vista a la cotización guardada y mostrar su detalle.
+- Con un contacto válido y una cuenta de gestión, comprueba WhatsApp sin
+  enviar mensajes ficticios a clientes reales.
+- Se aprobaron seis pruebas unitarias, sintaxis JS/JSX, instalación V2 y V3,
+  incluida versión con sincronización rápida, y repetición del instalador.
+- API local probada con datos ficticios y tres cuentas: referencia de
+  cotización histórica, nuevo cambio de estado, referencia de lote antigua,
+  restricción de teléfonos y endpoint de sincronización.
+- No se realizó prueba visual en navegador ni build/despliegue de producción.
+  Comprueba el diseño y navegación completa después de npm run build.

@@ -9,6 +9,9 @@ import Icon from '../Common/Icon'
 import {expiredMessage,formatDate,whatsappUrl,quoteReminderMessage,sellerMessage,confirmSellerWhatsApp} from '../../utils/reservas'
 import {NOTIFICATION_CATEGORIES,categoryOf,titleOf,summaryOf,stateTransition,stateLabel,categoryLabel,matchesCategory} from '../../utils/notification-view'
 import '../../styles/notifications-v2.css'
+// GEOMAX_NOTIFICATION_LINKS_V1
+import {requestedDestination,findNotificationLot,notificationWhatsApp} from '../../utils/notification-links.js'
+import '../../styles/notification-links.css'
 // GEOMAX_AVISOS_MANUAL_V1
 import {NotificationToast,NotificationToneIcon} from './NotificationAppearance.jsx'
 import {notificationAppearance} from '../../utils/notification-appearance.js'
@@ -18,7 +21,7 @@ const moduleNames={cotizaciones:'Ver cotizaciones',lotes:'Ver lotes',urbanizacio
 const PAGE_SIZE=30
 
 export default function ReservationNotifications(){
-  const {user}=useAuth(),{actualizarLotes}=useMapContext(),{open}=useWorkspace()
+  const {user}=useAuth(),{actualizarLotes}=useMapContext(),{open,openQuoteDetail,openLotDetail}=useWorkspace()
   const canManage=user?.rol==='admin'||user?.rol==='editor'
   const [show,setShow]=useState(false),[items,setItems]=useState([])
   const [loading,setLoading]=useState(false),[fetching,setFetching]=useState(true),[error,setError]=useState('')
@@ -26,6 +29,7 @@ export default function ReservationNotifications(){
   const [category,setCategory]=useState('todas'),[unreadOnly,setUnreadOnly]=useState(false)
   const [limit,setLimit]=useState(PAGE_SIZE),[total,setTotal]=useState(0),[counts,setCounts]=useState(null)
   const [expanded,setExpanded]=useState(()=>new Set())
+  const [opening,setOpening]=useState(''),[navigationError,setNavigationError]=useState('')
   const last=useRef(null),pollRef=useRef(null),marking=useRef(false),version=useRef(0),mutation=useRef(0)
   const {available:fastAvailable,ready:fastReady}=useFastSync(user?.id,user?.rol,actualizarLotes,pollRef)
 
@@ -113,16 +117,28 @@ export default function ReservationNotifications(){
   }
   const toggle=id=>setExpanded(prev=>{const next=new Set(prev);if(next.has(id))next.delete(id);else next.add(id);return next})
   const visibleItems=items.filter(n=>matchesCategory(n,category)&&(!unreadOnly||!n.leida))
-  const openModule=n=>{
-    const destination=n.destino||(n.tipo==='cotizacion_por_vencer'?'cotizaciones':'lotes')
-    open(destination);setShow(false)
+  const openModule=async n=>{
+    if(opening)return
+    setOpening(n.id);setNavigationError('')
+    try{
+      const target=requestedDestination(n)
+      if(target.kind==='quote'&&target.id)openQuoteDetail(target.id)
+      else if(target.kind==='lot'){
+        const data=await api('/lots')
+        const lot=findNotificationLot(data.features||[],n)
+        if(!lot)throw Error('No se encontró un lote único para esta notificación. Revisa el historial de lotes.')
+        openLotDetail(lot)
+      }else open(target.module)
+      setShow(false);setToast(null)
+    }catch(e){setNavigationError(e.message);setShow(true);setToast(null)}
+    finally{setOpening('')}
   }
 
   return <div className="gm-notifications">
     <button className="gm-notification-button" type="button" aria-label={'Notificaciones, '+unread+' sin leer'} aria-expanded={show} onClick={()=>{setShow(s=>!s);setToast(null);pollRef.current?.()}} title="Notificaciones y cambios del sistema">
       <Icon name="bell" size={19}/>{unread>0&&<span className="gm-notification-counter">{unread>99?'99+':unread}</span>}
     </button>
-    {toast&&!show&&<NotificationToast note={toast} onOpen={()=>{resetFilter('todas',false);setShow(true);setToast(null);pollRef.current?.()}} onClose={()=>setToast(null)}/>}
+    {toast&&!show&&<NotificationToast note={toast} onOpen={()=>{resetFilter('todas',false);setShow(true);setToast(null);pollRef.current?.()}} onClose={()=>setToast(null)} onView={requestedDestination(toast).kind!=='module'?()=>openModule(toast):undefined} viewDisabled={Boolean(opening)}/>}
 
     {show&&<section className="gm-notification-panel gm-notification-panel-v2" aria-label="Notificaciones">
       <div className="gm-notification-head-v2">
@@ -141,17 +157,19 @@ export default function ReservationNotifications(){
           <small className={error?'gm-notification-sync-error':'gm-notification-sync'}>{error?'Sincronizando…':(fastReady?'Sincronización rápida · 2,5 s':'Actualización cada 10 s')}</small>
         </div>
         {error&&<div className="gm-notification-inline-alert gm-tone-danger" role="alert"><NotificationToneIcon tone="danger" size={18}/><span>{error}</span></div>}
+        {navigationError&&<p className="gm-error" role="alert">{navigationError}</p>}
       </div>
       <div className="gm-notification-items gm-notification-list-v2" aria-busy={fetching}>
         {!visibleItems.length&&<p className="gm-notification-empty">{fetching?'Cargando notificaciones…':unreadOnly?'No hay notificaciones sin leer en esta categoría.':category==='todas'?'No hay notificaciones registradas.':'No hay notificaciones de '+categoryLabel(category).toLowerCase()+'.'}</p>}
         {visibleItems.map(n=>{
-          const isQuote=n.tipo==='cotizacion_por_vencer',isReservation=n.tipo==='reserva_vencida'
-          const active=isQuote&&n.vigente&&Date.parse(n.venceEn)>Date.now()
-          const url=!canManage||!user.telefono?null:isQuote
-            ? (active&&n.loteDisponible?whatsappUrl(n.contacto?.numero,sellerMessage(quoteReminderMessage(n),user)):null)
-            : isReservation?whatsappUrl(n.contacto?.numero,sellerMessage(expiredMessage(n),user)):null
+          const target=requestedDestination(n)
+          const isQuote=target.kind==='quote',isReminder=n.tipo==='cotizacion_por_vencer',isReservation=n.tipo==='reserva_vencida'
+          const active=isReminder&&n.vigente&&Date.parse(n.venceEn)>Date.now()
+          const url=notificationWhatsApp(n,user)
           const appearance=notificationAppearance(n),transition=stateTransition(n),isExpanded=expanded.has(n.id)
-          const destination=n.destino||(isQuote?'cotizaciones':'lotes')
+          const direct=target.kind!=='module'
+          const destination=target.module
+          const viewLabel=target.kind==='lot'?'Ver lote':target.kind==='quote'?(target.id?'Ver cotización':'Ver cotizaciones'):(moduleNames[destination]||'Ver módulo')
           return <article key={n.id} className={'gm-notification-card-v2 gm-notification-card-v3 gm-tone-'+appearance.tone+' '+(n.leida?'gm-notification-read':'gm-notification-unread')}>
             <button type="button" className="gm-notification-summary" aria-expanded={isExpanded} aria-controls={'gm-notification-detail-'+n.id} onClick={()=>toggle(n.id)}>
               <NotificationToneIcon tone={appearance.tone}/>
@@ -163,19 +181,23 @@ export default function ReservationNotifications(){
               </span>
               <span className="gm-notification-expand"><Icon name="right" size={16} className={isExpanded?'gm-notification-chevron-open':''}/><small>{isExpanded?'Menos':'Leer más'}</small></span>
             </button>
+            {direct&&<div className="gm-notification-quick-actions">
+              <button type="button" disabled={Boolean(opening)} onClick={()=>openModule(n)}><Icon name="eye" size={15}/>{opening===n.id?'Abriendo…':viewLabel}</button>
+              {url&&<a className="gm-notification-whatsapp" href={url} onClick={e=>confirmSellerWhatsApp(e,user)} target="_blank" rel="noopener noreferrer" title={n.contactoActual?'Contactar titular actual':'Contactar al cliente'} aria-label={n.contactoActual?'WhatsApp del titular actual':'Contactar por WhatsApp'}><Icon name="message" size={16}/> {n.contactoActual?'WhatsApp titular actual':'WhatsApp'}</a>}
+            </div>}
             {isExpanded&&<div className="gm-notification-detail" id={'gm-notification-detail-'+n.id}>
               {n.actor&&<small>Por: {n.actor}</small>}
               {isQuote&&canManage&&<small>{[n.quoteId,n.promocion].filter(Boolean).join(' · ')}</small>}
-              {isQuote&&canManage&&<small>Vigente hasta: {formatDate(n.venceEn)}</small>}
+              {isReminder&&canManage&&<small>Vigente hasta: {formatDate(n.venceEn)}</small>}
               <p>{n.mensaje}</p>
-              {canManage&&n.contacto&&<small>Contacto: {n.contacto.nombre} {n.contacto.apellido||''}</small>}
-              {canManage&&isQuote&&active&&!n.loteDisponible&&<small>El lote ya no está disponible. Revisa su estado antes de contactar.</small>}
-              {canManage&&isQuote&&active&&n.loteDisponible&&user.telefono&&!url&&<small>No hay un número de WhatsApp válido en la cotización.</small>}
-              {canManage&&(isQuote||isReservation)&&!user.telefono&&<small>Registra tu número en Mi cuenta para enviar mensajes.</small>}
+              {canManage&&n.contacto&&<small>{n.contactoActual?'Titular actual':'Contacto'}: {n.contacto.nombre} {n.contacto.apellido||''}</small>}
+              {canManage&&isReminder&&active&&!n.loteDisponible&&<small>El lote ya no está disponible. Revisa su estado antes de ofrecerlo.</small>}
+              {canManage&&direct&&user.telefono&&!url&&<small>No hay un contacto de WhatsApp válido para este aviso.</small>}
+              {canManage&&direct&&!user.telefono&&<small>Registra tu número en Mi cuenta para enviar mensajes.</small>}
+              {isQuote&&!target.id&&<small>Aviso antiguo sin referencia exacta; puedes consultar el historial.</small>}
               {url&&<small>Asesor: {user.nombre} · {user.telefono}</small>}
               <div className="gm-notification-actions">
-                {url&&<a href={url} onClick={e=>confirmSellerWhatsApp(e,user)} target="_blank" rel="noopener noreferrer"><Icon name="message" size={15}/> {isQuote?'Avisar por WhatsApp':'Preparar WhatsApp'}</a>}
-                <button type="button" onClick={()=>openModule(n)}>{moduleNames[destination]||'Ver módulo'}</button>
+                {!direct&&<button type="button" disabled={Boolean(opening)} onClick={()=>openModule(n)}>{viewLabel}</button>}
                 {!n.leida&&<button type="button" disabled={loading} onClick={()=>mark(n)}><Icon name="check" size={13}/> Marcar leída</button>}
               </div>
             </div>}

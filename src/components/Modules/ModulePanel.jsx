@@ -22,7 +22,8 @@ const modules={
   manual:['report','Manual de usuario']
 }
 export default function ModulePanel(){
-  const {module,close,requestedLotId,clearRequestedLotId}=useWorkspace()
+  // GEOMAX_NOTIFICATION_LINKS_V1
+  const {module,close,requestedLotId,clearRequestedLotId,requestedQuoteId,clearRequestedQuoteId}=useWorkspace()
   const {user}=useAuth()
   if(!module)return null
   if(!modules[module])return null
@@ -38,7 +39,7 @@ export default function ModulePanel(){
       {module==='resumen' && <DashboardPanel/>}
       {(module==='urbanizaciones'||module==='lotes') && <UrbanizationManager requestedLotId={requestedLotId} clearRequestedLotId={clearRequestedLotId} initialLots={module==='lotes'}/>}
       {module==='puntos' && <CatalogManager type="puntos"/>}
-      {module==='cotizaciones' && <QuotesPanel requestedLotId={requestedLotId} clearRequestedLotId={clearRequestedLotId}/>}
+      {module==='cotizaciones' && <QuotesPanel requestedLotId={requestedLotId} clearRequestedLotId={clearRequestedLotId} requestedQuoteId={requestedQuoteId} clearRequestedQuoteId={clearRequestedQuoteId}/>}
       {module==='reportes' && <ReportsPanel/>}
       {module==='bitacora' && <AuditPanel/>}
       {module==='usuarios' && <UsersPanel/>}

@@ -18,6 +18,8 @@ import {quoteTerms,generalReference,QUOTE_TERMS_VERSION,matchesQuoteTerms} from 
 import {offlineSnapshot,offlineLotVersion,validOfflineDraftId} from './offline.mjs'
 // GEOMAX_NOTIFICATIONS_V2
 import {notificationMeta,publicSharedNote,notificationSelection,markAllVisible} from './notifications.mjs'
+// GEOMAX_NOTIFICATION_LINKS_V1
+import {createNotificationTargets} from './notification-targets.mjs'
 // GEOMAX_FAST_SYNC_V1
 import {SYNC_VERSION,revisionToken,mapSnapshot} from './fast-sync.mjs'
 import http from 'node:http'
@@ -265,6 +267,7 @@ function addSharedChange(entry,user,description){
   const note={id:id(),fecha:entry.fecha,tipo:'cambio_compartido',actorId:user.id,
     actor:String(user.nombre||user.usuario).slice(0,120),accion:action,soloAdmin:personnel,
     codigo,urbanizacion,mensaje,leidoPor:[],
+    ...(lot?{lotId:lot.properties.id}:{}),...(quote?{quoteId:quote.id,lotId:quote.lotId}:{}),
     destino:personnel?'usuarios':action==='creacion_cotizacion'?'cotizaciones':action.endsWith('_puntos')?'puntos':isUrban?'urbanizaciones':'lotes'}
   db.notifications.push({...note,...notificationMeta(note)})
   if(db.notifications.length>3000)db.notifications=db.notifications.slice(-3000)
@@ -838,11 +841,13 @@ async function route(req,res) {
     const visible=db.notifications.filter(note=>sharedChangeVisible(note,u))
     const category=url.searchParams.get('category')||'todas'
     const selection=notificationSelection(visible,u.id,category,url.searchParams.get('limit'),url.searchParams.get('unread')==='1')
+    const notificationTargets=createNotificationTargets(db)
+    const sharedView=note=>({...publicSharedNote(note,u.id),...notificationTargets(note,canManage)})
     const items=selection.notes.map(note=>{
       const leida=(note.leidoPor||[]).includes(u.id)
-      if(note.tipo==='cambio_compartido')return publicSharedNote(note,u.id)
+      if(note.tipo==='cambio_compartido')return sharedView(note)
       const meta=notificationMeta(note)
-      const base={id:note.id,fecha:note.fecha,tipo:note.tipo,codigo:note.codigo,urbanizacion:note.urbanizacion,mensaje:note.mensaje,leida,...meta}
+      const base={id:note.id,fecha:note.fecha,tipo:note.tipo,codigo:note.codigo,urbanizacion:note.urbanizacion,mensaje:note.mensaje,leida,...meta,...notificationTargets(note,canManage)}
       if(!canManage)return base
       if(note.tipo===QUOTE_REMINDER_TYPE){
         const quote=db.quotes.find(q=>q.id===note.quoteId)
@@ -856,8 +861,8 @@ async function route(req,res) {
       return base
     })
     const newest=selection.latestChange
-    const latestChangeNote=newest?publicSharedNote(newest,u.id):null
-    return send(res,200,{notifications:items,unread:selection.unread,total:selection.total,categoryCounts:selection.categoryCounts,notificationsVersion:2,revision:latest?.id||'',latestChange:newest?.id||'',latestChangeNote,latestStateChange:selection.latestStateChange?.id||'',latestStateChangeNote:selection.latestStateChange?publicSharedNote(selection.latestStateChange,u.id):null})
+    const latestChangeNote=newest?sharedView(newest):null
+    return send(res,200,{notifications:items,unread:selection.unread,total:selection.total,categoryCounts:selection.categoryCounts,notificationsVersion:2,revision:latest?.id||'',latestChange:newest?.id||'',latestChangeNote,latestStateChange:selection.latestStateChange?.id||'',latestStateChangeNote:selection.latestStateChange?sharedView(selection.latestStateChange):null})
   }
   if(method==='POST'&&p==='/api/notifications/read-all'){
     const u=requireUser(req,res);if(!u)return
