@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useMapContext } from '../context/MapContext'
-import { api } from '../services/api'
+// GEOMAX_FAST_SYNC_V1
+import {loadMapSnapshot} from '../services/sync-client.js'
 
 const LOT_STATUS_COLOR = [
   'match', ['get', 'estado'],
@@ -36,13 +37,13 @@ function setSelected(map, selectedFeature) {
 }
 
 // Las fuentes y capas se recrean tras cada style.load; setStyle las elimina.
-function installGeoLayers(map, data, visibility, selectedFeature) {
+function installGeoLayers(map, data, visibility, selectedFeature, changed = null) {
   if (!data || !map.getStyle()) return
 
   for (const name of DATASETS) {
     const existing = map.getSource(name)
     if (existing) {
-      existing.setData(data[name] || EMPTY_COLLECTION)
+      if (!changed || changed.includes(name)) existing.setData(data[name] || EMPTY_COLLECTION)
     } else {
       map.addSource(name, {
         type: 'geojson',
@@ -141,6 +142,8 @@ function installGeoLayers(map, data, visibility, selectedFeature) {
 export default function useLayers() {
   const { map, layerVisibility, selectedFeature, lotesRevision } = useMapContext()
   const dataRef = useRef(null)
+  const mapTokenRef = useRef('')
+  const pendingRenderRef = useRef(false)
   const visibilityRef = useRef(layerVisibility)
   const selectedRef = useRef(selectedFeature)
   visibilityRef.current = layerVisibility
@@ -149,10 +152,13 @@ export default function useLayers() {
   useEffect(() => {
     if (!map) return undefined
     dataRef.current = null
+    mapTokenRef.current = ''
+    pendingRenderRef.current = false
     const restore = () => {
       if (!dataRef.current) return
       try {
         installGeoLayers(map, dataRef.current, visibilityRef.current, selectedRef.current)
+        pendingRenderRef.current = false
       } catch (error) {
         // El estilo puede estar reemplazándose en este instante: reintentar al estar listo.
         if (import.meta.env.DEV) console.warn('GeoMax: restaurando capas cartográficas', error)
@@ -162,38 +168,45 @@ export default function useLayers() {
     // En algunos equipos style.load ocurre antes de terminar de cargar los datos.
     // Al quedar inactivo el mapa, se asegura la restauración que esté pendiente.
     const restoreIfMissing = () => {
-      if (dataRef.current && !map.getSource('lotes')) restore()
+      if (dataRef.current && (pendingRenderRef.current || !map.getSource('lotes'))) restore()
     }
     map.on('idle', restoreIfMissing)
     return () => {
       map.off('style.load', restore)
       map.off('idle', restoreIfMissing)
       dataRef.current = null
+      mapTokenRef.current = ''
+      pendingRenderRef.current = false
     }
   }, [map])
 
   useEffect(() => {
     if (!map) return undefined
-    let active = true
+    let active = true, timer, failures = 0
     const refresh = async () => {
       try {
-        const [urbanizaciones, lotes, puntos, areas] = await Promise.all([
-          api('/urbanizaciones'), api('/lots'), api('/puntos'), api('/areas')
-        ])
+        const result = await loadMapSnapshot(mapTokenRef.current, dataRef.current)
         if (!active) return
-        dataRef.current = { urbanizaciones, lotes, puntos, areas }
+        mapTokenRef.current = result.token
+        dataRef.current = result.data
+        failures = 0
         try {
-          installGeoLayers(map, dataRef.current, visibilityRef.current, selectedRef.current)
+          installGeoLayers(map, dataRef.current, visibilityRef.current, selectedRef.current, pendingRenderRef.current ? null : result.changed)
+          pendingRenderRef.current = false
         } catch (error) {
+          pendingRenderRef.current = true
           // Si setStyle está en curso, el listener style.load lo restaurará.
           if (import.meta.env.DEV) console.warn('GeoMax: esperando estilo del mapa', error)
         }
       } catch (error) {
-        if (active) console.error('GeoMax: no se pudieron cargar las capas', error)
+        if (active) {
+          if (import.meta.env.DEV) console.warn('GeoMax: reintentando actualización del mapa', error)
+          timer=setTimeout(refresh,Math.min(30000,3000*2**Math.min(4,failures++)))
+        }
       }
     }
     refresh()
-    return () => { active = false }
+    return () => { active = false; clearTimeout(timer) }
   }, [map, lotesRevision])
 
   useEffect(() => {

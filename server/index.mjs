@@ -18,6 +18,8 @@ import {quoteTerms,generalReference,QUOTE_TERMS_VERSION,matchesQuoteTerms} from 
 import {offlineSnapshot,offlineLotVersion,validOfflineDraftId} from './offline.mjs'
 // GEOMAX_NOTIFICATIONS_V2
 import {notificationMeta,publicSharedNote,notificationSelection,markAllVisible} from './notifications.mjs'
+// GEOMAX_FAST_SYNC_V1
+import {SYNC_VERSION,revisionToken,mapSnapshot} from './fast-sync.mjs'
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -1161,6 +1163,20 @@ function enqueue(task) {
   pending=next.catch(()=>{})
   return next
 }
+// Lee solo el estado confirmado; espera las escrituras, sin duplicar la BD.
+function enqueueRead(task) {
+  const next=pending.then(task)
+  pending=next.catch(()=>{})
+  return next
+}
+function routeFastSync(req,res) {
+  const url=new URL(req.url,'http://localhost')
+  const user=requireUser(req,res)
+  if(!user)return
+  if(url.pathname==='/api/sync/revision')
+    return send(res,200,{syncVersion:SYNC_VERSION,token:revisionToken(db.audit,syncActions)})
+  return send(res,200,mapSnapshot(db,syncActions,url.searchParams.get('since')||''))
+}
 async function boot() {
   if(!Number.isInteger(PORT)||PORT<1||PORT>65535) throw new Error('Puerto API inválido.')
   if(REMOTE && (!USE_POSTGRES || !(process.env.GEOMAX_DATABASE_URL || process.env.DATABASE_URL)?.trim()))
@@ -1193,7 +1209,9 @@ async function boot() {
   await expireReservations()
   await remindExpiringQuotes()
   const server=http.createServer((req,res)=>{
-    enqueue(()=>route(req,res)).catch(e=>{
+    const fast=req.method==='GET'&&['/api/sync/revision','/api/sync/map'].includes(String(req.url).split('?')[0])
+    const execution=fast?enqueueRead(()=>routeFastSync(req,res)):enqueue(()=>route(req,res))
+    execution.catch(e=>{
       console.error('[GeoMax API]',e.message)
       if(!res.headersSent)send(res,e.status||503,{error:e.status?e.message:'Error interno o base de datos no disponible.'})
     })

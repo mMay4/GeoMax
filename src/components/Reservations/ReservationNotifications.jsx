@@ -3,6 +3,8 @@ import {useAuth} from '../../context/AuthContext'
 import {useMapContext} from '../../context/MapContext'
 import {useWorkspace} from '../../context/WorkspaceContext'
 import {api} from '../../services/api'
+// GEOMAX_FAST_SYNC_V1
+import useFastSync from '../../hooks/useFastSync.js'
 import Icon from '../Common/Icon'
 import {expiredMessage,formatDate,whatsappUrl,quoteReminderMessage,sellerMessage,confirmSellerWhatsApp} from '../../utils/reservas'
 import {NOTIFICATION_CATEGORIES,categoryOf,titleOf,summaryOf,stateTransition,stateLabel,categoryLabel,matchesCategory} from '../../utils/notification-view'
@@ -21,6 +23,7 @@ export default function ReservationNotifications(){
   const [limit,setLimit]=useState(PAGE_SIZE),[total,setTotal]=useState(0),[counts,setCounts]=useState(null)
   const [expanded,setExpanded]=useState(()=>new Set())
   const last=useRef(null),pollRef=useRef(null),marking=useRef(false),version=useRef(0),mutation=useRef(0)
+  const {available:fastAvailable,ready:fastReady}=useFastSync(user?.id,user?.rol,actualizarLotes,pollRef)
 
   useEffect(()=>{
     last.current=null;setItems([]);setUnread(0);setToast(null);setExpanded(new Set());setCategory('todas');setUnreadOnly(false);setLimit(PAGE_SIZE)
@@ -51,7 +54,7 @@ export default function ReservationNotifications(){
         setUnread(Number.isFinite(data.unread)?data.unread:notes.filter(n=>!n.leida).length)
         setTotal(Number.isFinite(data.total)?data.total:visible.length)
         setCounts(data.categoryCounts||null)
-        if(!previous||retryRefresh||revision!==previous.revision)actualizarLotes()
+        if(!fastAvailable.current&&(!previous||retryRefresh||revision!==previous.revision))actualizarLotes()
         retryRefresh=false
         if(previous&&latestState&&latestState!==previous.latestState){
           const note=data.latestStateChangeNote||notes.find(n=>n.id===latestState)
@@ -138,7 +141,7 @@ export default function ReservationNotifications(){
         </div>
         <div className="gm-notification-secondary">
           <label><input type="checkbox" checked={unreadOnly} onChange={e=>resetFilter(category,e.target.checked)}/> Solo sin leer</label>
-          <small className={error?'gm-notification-sync-error':'gm-notification-sync'}>{error?'Sincronizando…':'Actualización cada 10 s'}</small>
+          <small className={error?'gm-notification-sync-error':'gm-notification-sync'}>{error?'Sincronizando…':(fastReady?'Sincronización rápida · 2,5 s':'Actualización cada 10 s')}</small>
         </div>
         {error&&<p className="gm-error" role="alert">{error}</p>}
       </div>
