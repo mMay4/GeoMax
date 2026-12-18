@@ -2,6 +2,8 @@ import {useEffect,useState} from 'react'
 import {useAuth} from '../../context/AuthContext'
 import AuditPanel from '../Modules/AuditPanel'
 import UsersPanel from '../Modules/UsersPanel'
+// GEOMAX_AVISOS_MANUAL_V1
+import UserManualPanel from '../Modules/UserManualPanel'
 import Icon from '../Common/Icon'
 import PhoneField from '../Common/PhoneField'
 import {useWorkspace} from '../../context/WorkspaceContext'
@@ -81,9 +83,10 @@ export default function AccountPanel({onClose}){
         <strong>{presence?`${presence.count} ${presence.count===1?'usuario conectado':'usuarios conectados'}`:'Conexiones no disponibles'}</strong>
         <small style={{display:'block',marginTop:3,color:'#68756d'}}>Actividad reciente · actualización cada 15 segundos</small>
       </div>
-      <nav className="account-tabs" aria-label="Apartados de mi cuenta">
+      <nav className="account-tabs gm-manual-tabs" aria-label="Apartados de mi cuenta">
         <button type="button" className={!editingContact&&tab==='bitacora'?'active':''} onClick={()=>selectTab('bitacora')} disabled={phoneBusy}>Mi bitácora</button>
         {user.rol==='admin'&&<button type="button" className={!editingContact&&tab==='usuarios'?'active':''} onClick={()=>selectTab('usuarios')} disabled={phoneBusy}>Usuarios</button>}
+        {user.rol==='admin'&&<button type="button" className={!editingContact&&tab==='manual'?'active':''} onClick={()=>selectTab('manual')} disabled={phoneBusy}>Manual de usuario</button>}
       </nav>
       <div className="account-scroll gm-account-content">
         {editingContact?<form id="account-contact-editor" className="gm-form gm-form-card" onSubmit={savePhone}>
@@ -95,7 +98,7 @@ export default function AccountPanel({onClose}){
             <button type="submit" className="gm-primary" disabled={phoneBusy}><Icon name="save" size={16}/>{phoneBusy?'Guardando…':'Guardar número'}</button>
             <button type="button" className="gm-secondary" onClick={cancelEdit} disabled={phoneBusy}>Cancelar</button>
           </div>
-        </form>:tab==='usuarios'&&user.rol==='admin'?<UsersPanel/>:<AuditPanel compact/>}
+        </form>:tab==='manual'&&user.rol==='admin'?<UserManualPanel/>:tab==='usuarios'&&user.rol==='admin'?<UsersPanel/>:<AuditPanel compact/>}
       </div>
       <div className="account-foot">
         <button type="button" className="account-logout" onClick={exit} disabled={phoneBusy}><Icon name="logout" size={16}/> Cerrar sesión</button>

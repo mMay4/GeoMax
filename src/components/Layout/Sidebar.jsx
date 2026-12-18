@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {bbox} from '@turf/turf'
 import Icon from '../Common/Icon'
+// GEOMAX_AVISOS_MANUAL_V1
 import LayerController from '../Map/LayerController'
 import ResponsiveDrawer from './ResponsiveDrawer'
 import {useMapContext} from '../../context/MapContext'
@@ -38,7 +39,7 @@ export default function Sidebar(){
         <section className="gm-sidebar-section"><h2><Icon name="map" size={17}/> Vistas</h2><div className="gm-views" role="group" aria-label="Tipo de mapa">{Object.entries(MAP_VIEWS).map(([k,{label}])=><button type="button" key={k} className={baseMap===k?'active':''} aria-pressed={baseMap===k} disabled={!map} title={k==='threeD'?'Vista satelital con terreno tridimensional':label} onClick={()=>changeBaseMap(k)}>{label}</button>)}</div></section>
         <section className="gm-sidebar-section gm-sidebar-legend"><h2>Estado de lotes</h2><div><span className="gm-dot sold"/> Vendidos</div><div><span className="gm-dot reserved"/> Reservados</div><div><span className="gm-dot available"/> Disponibles</div><div><span className="gm-dot pending"/> Por confirmar</div></section>
         <section className="gm-sidebar-section gm-sidebar-legend"><h2>Áreas de uso público</h2><div><span className="gm-dot green-area"/> Área verde</div><div><span className="gm-dot equipment-area"/> Área de equipamiento</div><div><span className="gm-dot road-area"/> Vías</div></section>
-        <section className="gm-sidebar-section gm-sidebar-functions"><h2><Icon name="settings" size={17}/> Módulos de GeoMax</h2><div className="gm-menu-links">{MENU.map(([k,ic,label])=><button key={k} className={(module===k||(k==='urbanizaciones'&&module==='lotes'))?'active':''} type="button" onClick={()=>goModule(k)}><Icon name={ic} size={16}/>{label}</button>)}{user.rol==='admin'&&<button type="button" className={module==='usuarios'?'active':''} onClick={()=>goModule('usuarios')}><Icon name="users" size={16}/> Usuarios y permisos</button>}</div></section>
+        <section className="gm-sidebar-section gm-sidebar-functions"><h2><Icon name="settings" size={17}/> Módulos de GeoMax</h2><div className="gm-menu-links">{MENU.map(([k,ic,label])=><button key={k} className={(module===k||(k==='urbanizaciones'&&module==='lotes'))?'active':''} type="button" onClick={()=>goModule(k)}><Icon name={ic} size={16}/>{label}</button>)}{user.rol==='admin'&&<><button type="button" className={module==='usuarios'?'active':''} onClick={()=>goModule('usuarios')}><Icon name="users" size={16}/> Usuarios y permisos</button><button type="button" className={module==='manual'?'active':''} onClick={()=>goModule('manual')}><Icon name="report" size={16}/> Manual de usuario</button></>}</div></section>
       </div>
     </aside>
     <ResponsiveDrawer open={sidebarOpen}/>

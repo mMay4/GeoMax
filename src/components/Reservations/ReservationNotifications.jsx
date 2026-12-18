@@ -9,6 +9,10 @@ import Icon from '../Common/Icon'
 import {expiredMessage,formatDate,whatsappUrl,quoteReminderMessage,sellerMessage,confirmSellerWhatsApp} from '../../utils/reservas'
 import {NOTIFICATION_CATEGORIES,categoryOf,titleOf,summaryOf,stateTransition,stateLabel,categoryLabel,matchesCategory} from '../../utils/notification-view'
 import '../../styles/notifications-v2.css'
+// GEOMAX_AVISOS_MANUAL_V1
+import {NotificationToast,NotificationToneIcon} from './NotificationAppearance.jsx'
+import {notificationAppearance} from '../../utils/notification-appearance.js'
+import '../../styles/notification-appearance.css'
 
 const moduleNames={cotizaciones:'Ver cotizaciones',lotes:'Ver lotes',urbanizaciones:'Ver urbanizaciones',puntos:'Ver puntos de interés',usuarios:'Ver usuarios'}
 const PAGE_SIZE=30
@@ -118,14 +122,7 @@ export default function ReservationNotifications(){
     <button className="gm-notification-button" type="button" aria-label={'Notificaciones, '+unread+' sin leer'} aria-expanded={show} onClick={()=>{setShow(s=>!s);setToast(null);pollRef.current?.()}} title="Notificaciones y cambios del sistema">
       <Icon name="bell" size={19}/>{unread>0&&<span className="gm-notification-counter">{unread>99?'99+':unread}</span>}
     </button>
-    {toast&&!show&&<div role="status" className="gm-shared-change-toast gm-notification-toast-v2">
-      <div className="gm-notification-toast-text">
-        <strong>{titleOf(toast)}</strong>
-        <p>{summaryOf(toast)}{stateTransition(toast)?' · '+stateLabel(stateTransition(toast).previous)+' → '+stateLabel(stateTransition(toast).target):''}</p>
-        <button type="button" className="gm-notification-toast-open" onClick={()=>{resetFilter('todas',false);setShow(true);setToast(null);pollRef.current?.()}}>Ver notificaciones</button>
-      </div>
-      <button type="button" aria-label="Cerrar aviso" onClick={()=>setToast(null)}><Icon name="close" size={16}/></button>
-    </div>}
+    {toast&&!show&&<NotificationToast note={toast} onOpen={()=>{resetFilter('todas',false);setShow(true);setToast(null);pollRef.current?.()}} onClose={()=>setToast(null)}/>}
 
     {show&&<section className="gm-notification-panel gm-notification-panel-v2" aria-label="Notificaciones">
       <div className="gm-notification-head-v2">
@@ -143,7 +140,7 @@ export default function ReservationNotifications(){
           <label><input type="checkbox" checked={unreadOnly} onChange={e=>resetFilter(category,e.target.checked)}/> Solo sin leer</label>
           <small className={error?'gm-notification-sync-error':'gm-notification-sync'}>{error?'Sincronizando…':(fastReady?'Sincronización rápida · 2,5 s':'Actualización cada 10 s')}</small>
         </div>
-        {error&&<p className="gm-error" role="alert">{error}</p>}
+        {error&&<div className="gm-notification-inline-alert gm-tone-danger" role="alert"><NotificationToneIcon tone="danger" size={18}/><span>{error}</span></div>}
       </div>
       <div className="gm-notification-items gm-notification-list-v2" aria-busy={fetching}>
         {!visibleItems.length&&<p className="gm-notification-empty">{fetching?'Cargando notificaciones…':unreadOnly?'No hay notificaciones sin leer en esta categoría.':category==='todas'?'No hay notificaciones registradas.':'No hay notificaciones de '+categoryLabel(category).toLowerCase()+'.'}</p>}
@@ -153,13 +150,14 @@ export default function ReservationNotifications(){
           const url=!canManage||!user.telefono?null:isQuote
             ? (active&&n.loteDisponible?whatsappUrl(n.contacto?.numero,sellerMessage(quoteReminderMessage(n),user)):null)
             : isReservation?whatsappUrl(n.contacto?.numero,sellerMessage(expiredMessage(n),user)):null
-          const categoryKey=categoryOf(n),transition=stateTransition(n),isExpanded=expanded.has(n.id)
+          const appearance=notificationAppearance(n),transition=stateTransition(n),isExpanded=expanded.has(n.id)
           const destination=n.destino||(isQuote?'cotizaciones':'lotes')
-          return <article key={n.id} className={'gm-notification-card-v2 '+(n.leida?'gm-notification-read':'gm-notification-unread')}>
+          return <article key={n.id} className={'gm-notification-card-v2 gm-notification-card-v3 gm-tone-'+appearance.tone+' '+(n.leida?'gm-notification-read':'gm-notification-unread')}>
             <button type="button" className="gm-notification-summary" aria-expanded={isExpanded} aria-controls={'gm-notification-detail-'+n.id} onClick={()=>toggle(n.id)}>
+              <NotificationToneIcon tone={appearance.tone}/>
               <span className="gm-notification-summary-main">
-                <span className="gm-notification-summary-top"><span className={'gm-notification-chip gm-notification-chip-'+categoryKey}>{titleOf(n)}</span>{!n.leida&&<span className="gm-notification-new">Nueva</span>}</span>
-                <strong className="gm-notification-subject">{summaryOf(n)}</strong>
+                <span className="gm-notification-summary-top"><span className="gm-notification-title-text">{appearance.title}</span>{!n.leida&&<span className="gm-notification-new">Nueva</span>}</span>
+                <span className="gm-notification-subject">{appearance.subject}</span>
                 {transition&&<span className="gm-notification-transition"><span className={'gm-notification-state state-'+transition.previous}>{stateLabel(transition.previous)}</span><span aria-hidden="true">→</span><span className={'gm-notification-state state-'+transition.target}>{stateLabel(transition.target)}</span></span>}
                 <small>{formatDate(n.fecha)} · {n.leida?'Leída':'Sin leer'}</small>
               </span>

@@ -1,0 +1,71 @@
+GEOMAX — DISEÑO DE NOTIFICACIONES Y MANUAL DE USUARIO
+
+NOVEDADES
+- Avisos emergentes compactos, inspirados en la referencia: fondo pastel,
+  icono circular/triangular, título destacado, descripción corta, bordes
+  redondeados, sombra suave y botón X.
+- Verde: cambios de lote a vendido/disponible y nuevas cotizaciones.
+- Amarillo: reservas, lotes por confirmar y cotizaciones por vencer.
+- Azul suave: actualizaciones informativas de precios, lotes y otros datos.
+- Rojo: cotizaciones vencidas, eliminaciones y errores del panel.
+- Al pulsar el contenido de un aviso se abre el centro de notificaciones.
+  La X lo cierra sin marcarlo automáticamente como leído.
+- El historial usa los mismos colores, con flecha "Leer más", indicadores de
+  lectura, fechas, transición de estado y todas las acciones anteriores.
+- Conserva categorías, filtros, marcar todas como leídas, WhatsApp y el
+  sondeo rápido de 2,5 segundos si ya estaba instalado.
+- Diseño adaptable sin modificar mapa, inicio de sesión o identidad corporativa.
+- Acceso "Manual de usuario" junto a Usuarios y permisos en el menú lateral
+  y dentro de Mi cuenta, únicamente para administradores.
+- El PDF se abre en GitHub en una pestaña nueva. Si no se configuró el
+  enlace, se informa de ello en lugar de mostrar un enlace roto.
+
+INSTALACIÓN
+1. Guarda una copia de tu proyecto.
+2. Extrae el ZIP en la raíz de GeoMax (donde está package.json).
+   Si ya configuraste src/config/manual.js, conserva tu archivo o su enlace.
+3. Ejecuta:
+   node scripts/activar-avisos-manual.mjs
+   node --test tests/avisos-manual.test.mjs
+   npm run build
+
+   El instalador aplica cambios puntuales, sin reemplazar toda la interfaz.
+   Si no reconoce alguno de los puntos de instalación, no escribe cambios
+   parciales. Envía el texto exacto del error para adaptar el instalador.
+
+CONFIGURAR EL MANUAL
+1. Coloca tu PDF del manual en el repositorio de GitHub que corresponda.
+   Es recomendable una carpeta docs/ y que el archivo tenga extensión .pdf.
+2. Abre el archivo en GitHub y copia su URL HTTPS normal (la vista del PDF).
+3. En GeoMax, abre src/config/manual.js. Edita la línea:
+   export const MANUAL_PDF_URL=''
+   pega el enlace real dentro de las comillas.
+4. Guarda el archivo. Si prefieres administrarlo desde Vercel, define
+   VITE_GEOMAX_MANUAL_URL con el enlace HTTPS al PDF. Esa variable tiene
+   prioridad; un valor inválido deja el panel sin un enlace activo.
+5. GitHub gestiona el acceso al documento. Aunque GeoMax solo muestra esta
+   opción a administradores, un PDF de un repositorio público puede ser
+   consultado por cualquiera que tenga el enlace. Si el manual es privado,
+   controla los permisos del repositorio. No pongas tokens ni credenciales
+   en la URL o en las variables VITE_.
+
+PUBLICACIÓN
+   git add src/components/Reservations/ReservationNotifications.jsx src/components/Reservations/NotificationAppearance.jsx src/components/Modules/UserManualPanel.jsx src/components/Layout/Sidebar.jsx src/components/Account/AccountPanel.jsx src/components/Modules/ModulePanel.jsx src/config/manual.js src/utils/notification-appearance.js src/styles/notification-appearance.css src/styles/user-manual.css scripts/activar-avisos-manual.mjs tests/avisos-manual.test.mjs LEEME_AVISOS_MANUAL.txt
+   git commit -m "Mejorar diseno de avisos y agregar manual de usuario"
+   git push origin main
+
+No se cambia el backend ni PostgreSQL. Vercel debe desplegar el nuevo commit.
+Actualiza el navegador con Ctrl + F5 después del despliegue.
+
+VALIDACIÓN
+- Cuatro pruebas de clasificación y enlace al PDF aprobadas.
+- Instalación repetida y compatibilidad con Notificaciones V2, antes y
+  después de aplicar la sincronización rápida.
+- Sintaxis JSX/JS validada. Renderizado de React en entorno de prueba:
+  aviso con icono, título y transición; acceso administrador y ausencia
+  de contenido para editor y consulta; enlace válido y estado no configurado.
+- No se ha desplegado en Vercel ni ejecutado npm run build de producción en
+  este entorno. No se pudo ejecutar una prueba visual en navegador local;
+  el comportamiento responsive se especificó mediante CSS. Verifica la
+  apariencia en PC y celular al publicar.
+- No se incluye el PDF ni una URL real del manual porque aún no se proporcionó.

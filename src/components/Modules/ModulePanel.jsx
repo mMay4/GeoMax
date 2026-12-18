@@ -7,6 +7,8 @@ import ReportsPanel from './ReportsPanel'
 import QuotesPanel from './QuotesPanel'
 import AuditPanel from './AuditPanel'
 import UsersPanel from './UsersPanel'
+// GEOMAX_AVISOS_MANUAL_V1
+import UserManualPanel from './UserManualPanel'
 import {useAuth} from '../../context/AuthContext'
 const modules={
   resumen:['dashboard','Resumen general'],
@@ -16,14 +18,15 @@ const modules={
   cotizaciones:['quotes','Cotizaciones'],
   reportes:['reports','Reportes'],
   bitacora:['audit','Bitácora'],
-  usuarios:['users','Usuarios y permisos']
+  usuarios:['users','Usuarios y permisos'],
+  manual:['report','Manual de usuario']
 }
 export default function ModulePanel(){
   const {module,close,requestedLotId,clearRequestedLotId}=useWorkspace()
   const {user}=useAuth()
   if(!module)return null
   if(!modules[module])return null
-  if(module==='usuarios' && user.rol!=='admin')return null
+  if(['usuarios','manual'].includes(module) && user?.rol!=='admin')return null
   const [icon,title]=modules[module]
   return <aside className="gm-module-panel" role="dialog" aria-modal="false" aria-label={title}>
     <div className="gm-module-head">
@@ -39,6 +42,7 @@ export default function ModulePanel(){
       {module==='reportes' && <ReportsPanel/>}
       {module==='bitacora' && <AuditPanel/>}
       {module==='usuarios' && <UsersPanel/>}
+      {module==='manual' && <UserManualPanel/>}
     </div>
   </aside>
 }

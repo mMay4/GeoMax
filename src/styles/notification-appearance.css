@@ -1,0 +1,57 @@
+/* Avisos estilo pastel: tipografía e identidad de GeoMax, colores semánticos. */
+.app-shell .gm-tone-success{--gm-note-bg:#e2f4e9;--gm-note-line:#bddfc8;--gm-note-ink:#256b43;--gm-note-muted:#3e6d50}
+.app-shell .gm-tone-warning{--gm-note-bg:#fff0ce;--gm-note-line:#e9d5a2;--gm-note-ink:#80580d;--gm-note-muted:#785f2e}
+.app-shell .gm-tone-info{--gm-note-bg:#e5edff;--gm-note-line:#c4d4ef;--gm-note-ink:#305a98;--gm-note-muted:#4e6489}
+.app-shell .gm-tone-danger{--gm-note-bg:#fce6df;--gm-note-line:#ebc2b8;--gm-note-ink:#9d392e;--gm-note-muted:#864e47}
+.app-shell .gm-notification-tone-icon{display:grid;place-items:center;flex:0 0 auto;color:var(--gm-note-ink,#308056);width:26px;height:26px}
+.app-shell .gm-shared-change-toast.gm-notification-toast-v3{
+  top:calc(var(--gm-header-h,56px) + 14px);right:14px;
+  width:min(396px,calc(100vw - 28px));box-sizing:border-box;
+  align-items:center;gap:5px;padding:9px 9px 9px 12px;
+  border:1px solid var(--gm-note-line);border-radius:16px;
+  background:var(--gm-note-bg);color:var(--gm-note-ink);
+  box-shadow:0 7px 20px #26392c24,0 1px 3px #26392c14;
+  animation:gm-note-enter .2s ease-out;
+}
+.app-shell .gm-notification-toast-live{min-width:0;flex:1}
+.app-shell .gm-notification-toast-v3 button.gm-notification-toast-main{
+  display:flex;align-items:center;gap:10px;margin:0;padding:2px 0;text-align:left;
+  width:100%;border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;cursor:pointer;min-width:0;
+}
+.app-shell .gm-notification-toast-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.app-shell .gm-notification-toast-v3 .gm-notification-toast-copy strong{font-size:12px;color:var(--gm-note-ink);line-height:1.35;font-weight:700}
+.app-shell .gm-notification-toast-copy>span{color:var(--gm-note-muted);font-size:11px;line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.app-shell .gm-notification-toast-v3 button.gm-notification-toast-dismiss{display:grid;place-items:center;height:34px;width:34px;margin:0;padding:0;flex-shrink:0;border-radius:9px;color:var(--gm-note-ink)}
+.app-shell .gm-notification-toast-v3 button:hover{background:#ffffff80}
+.app-shell .gm-notification-toast-v3 button:focus-visible{outline:2px solid var(--gm-note-ink);outline-offset:1px}
+/* El mismo aspecto en el historial, conservando el contenido desplegable. */
+.app-shell .gm-notification-list-v2 article.gm-notification-card-v2.gm-notification-card-v3{
+  border:1px solid var(--gm-note-line);border-radius:14px;background:var(--gm-note-bg);
+  box-shadow:0 3px 7px #25352a0c;
+}
+.app-shell .gm-notification-card-v3 .gm-notification-summary{gap:9px;padding:10px;align-items:flex-start;color:var(--gm-note-ink)}
+.app-shell .gm-notification-card-v3 .gm-notification-summary:hover{background:#ffffff55}
+.app-shell .gm-notification-card-v3 .gm-notification-tone-icon{margin-top:2px}
+.app-shell .gm-notification-card-v3 .gm-notification-summary-main{gap:3px}
+.app-shell .gm-notification-card-v3 .gm-notification-title-text{font-size:12px;color:var(--gm-note-ink);font-weight:700;line-height:1.4;overflow-wrap:anywhere;min-width:0;word-break:normal}
+.app-shell .gm-notification-card-v3 .gm-notification-subject{font-size:11px;color:var(--gm-note-muted);font-weight:500;line-height:1.4}
+.app-shell .gm-notification-card-v3 .gm-notification-expand{align-self:center;color:var(--gm-note-ink);min-width:42px}
+.app-shell .gm-notification-card-v3 .gm-notification-expand small,.app-shell .gm-notification-card-v3 .gm-notification-summary-main>small{color:var(--gm-note-muted);font-size:9.5px}
+.app-shell .gm-notification-card-v3 .gm-notification-new{font-size:9px;color:var(--gm-note-ink);display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.app-shell .gm-notification-card-v3 .gm-notification-new::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.app-shell .gm-notification-list-v2 article.gm-notification-card-v3.gm-notification-read{background:color-mix(in srgb,var(--gm-note-bg) 55%,white)}
+.app-shell .gm-notification-card-v3 .gm-notification-detail{border-top-color:var(--gm-note-line);background:#fff}
+.app-shell .gm-notification-card-v3 .gm-notification-summary:focus-visible{outline-color:var(--gm-note-ink)}
+.app-shell .gm-notification-card-v3 .gm-notification-state{border:1px solid #ffffffad}
+@keyframes gm-note-enter{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.app-shell .gm-shared-change-toast.gm-notification-toast-v3{animation:none}}
+@media(max-width:380px){
+  .app-shell .gm-shared-change-toast.gm-notification-toast-v3{right:8px;width:calc(100vw - 16px)}
+  .app-shell .gm-notification-card-v3 .gm-notification-summary{padding:8px;gap:6px}
+  .app-shell .gm-notification-card-v3 .gm-notification-expand{min-width:30px}
+  .app-shell .gm-notification-card-v3 .gm-notification-expand small{font-size:8px}
+}
+
+.app-shell .gm-notification-inline-alert{display:flex;align-items:center;gap:7px;margin-top:8px;padding:8px;border:1px solid var(--gm-note-line);border-radius:11px;background:var(--gm-note-bg);color:var(--gm-note-ink);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.app-shell .gm-notification-inline-alert .gm-notification-tone-icon{width:20px;height:20px}
+.app-shell .gm-notification-inline-alert>span:last-child{min-width:0;flex:1}
