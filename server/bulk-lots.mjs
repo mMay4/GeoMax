@@ -12,16 +12,26 @@ export function inventory(db,urban,protectedArea){
 }
 export function planBulk(db,rows,urban,allowState,protectedArea,holderInput){
  if(!Array.isArray(rows)||!rows.length||rows.length>3000)throw Object.assign(Error('Carga entre 1 y 3000 filas por archivo.'),{status:400})
- const lots=new Map(db.collections.lotes.features.map(f=>[String(f.properties.id),f])),seen=new Set(),changes=[],preview=[]
+ const features=db.collections.lotes.features, lots=new Map(features.map(f=>[String(f.properties.id),f])),seen=new Set(),changes=[],preview=[]
+ const lookupCode=(manzano,value)=>{const m=str(manzano),v=str(value);return /^\d+$/.test(v)?`${m}-${v}`:v}
  for(const [i,r] of rows.entries()){
  const result={fila:i+2,codigo:str(r?.codigo),estado:'',resultado:'sin cambios',detalle:''};preview.push(result)
  try{
  if(!r||typeof r!=='object'||Array.isArray(r))throw Error('Fila no válida.')
- const f=lots.get(str(r.id));if(!f)throw Error('ID de lote inexistente.')
+ const rowUrban=str(r.urbanizacion)||urban, manzano=str(r.manzano), code=lookupCode(manzano,str(r.codigo)||r.lote)
+ if(!rowUrban||!manzano||!code)throw Error('Indica urbanización, manzano y código o número de lote.')
+ if(str(r.codigo)&&str(r.lote)&&norm(lookupCode(manzano,r.codigo))!==norm(lookupCode(manzano,r.lote)))throw Error('El código y el número de lote no coinciden.')
+ let f
+ if(str(r.id)){f=lots.get(str(r.id));if(!f)throw Error('ID de lote inexistente.')}
+ else {
+ const matches=features.filter(f=>norm(f.properties.urbanizacion)===norm(rowUrban)&&norm(f.properties.manzano)===norm(manzano)&&norm(f.properties.codigo)===norm(code))
+ if(matches.length!==1)throw Error(matches.length?'Coincidencia ambigua. Usa el ID de la plantilla completa.':'No se encontró el lote. Comprueba su código en GeoMax; usa una fila por lote.')
+ f=matches[0]
+ }
  const p=f.properties;result.codigo=`${p.urbanizacion} · ${p.codigo}`;result.estado=p.estado
- if(seen.has(str(p.id)))throw Error('ID duplicado en el archivo.');seen.add(str(p.id))
+ if((urban&&p.urbanizacion!==urban)||norm(rowUrban)!==norm(p.urbanizacion)||norm(code)!==norm(p.codigo)||norm(manzano)!==norm(p.manzano))throw Error('La urbanización, manzano o código no coincide con el lote.')
+ if(seen.has(str(p.id)))throw Error('Lote duplicado en el archivo.');seen.add(str(p.id))
  if(protectedArea(f)||p.comercializable===false)throw Error('Área no comercializable.')
- if((urban&&p.urbanizacion!==urban)||norm(r.urbanizacion)!==norm(p.urbanizacion)||norm(r.codigo)!==norm(p.codigo)||norm(r.manzano)!==norm(p.manzano))throw Error('La urbanización, manzano o código no coincide con el ID.')
  const requested=norm(r.nuevo_estado),target=requested||p.estado
  if(requested&&!['pendiente','disponible','reservado','vendido'].includes(requested))throw Error('Estado no válido.')
  if(target!==p.estado&&!allowState)throw Error('Cambio de estado deshabilitado. Deja nuevo_estado vacío.')
