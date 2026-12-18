@@ -1,0 +1,59 @@
+/* Notificaciones compactas, sin modificar los estilos de reservas ni de otros módulos. */
+.app-shell .gm-notification-panel.gm-notification-panel-v2{
+  width:min(450px,calc(100vw - 20px));max-height:min(76vh,620px);display:flex;flex-direction:column;
+  overflow:hidden;padding:0;background:#fffdf9;border-color:#dddfd2;box-sizing:border-box;font-size:12px;
+}
+.app-shell .gm-notification-head-v2{flex-shrink:0;padding:13px 13px 9px;border-bottom:1px solid #e7e9e0}
+.app-shell .gm-notification-head-v2 .gm-notification-title{padding:0 0 11px;align-items:flex-start}
+.app-shell .gm-notification-head-v2 .gm-notification-title strong{display:block;font-size:16px;line-height:1.35}
+.app-shell .gm-notification-head-v2 .gm-notification-title button{height:28px;width:28px;display:grid;place-items:center;padding:0;border-radius:7px}
+.app-shell .gm-notification-head-v2 .gm-notification-title button:hover{background:#edf3eb}
+.app-shell .gm-notification-unread-count{display:block;color:#6a776d;font-size:11px;margin-top:3px}
+.app-shell .gm-notification-toolbar{display:flex;gap:7px;align-items:stretch}
+.app-shell .gm-notification-select{display:flex;align-items:center;gap:5px;min-width:0;flex:1;padding:0 7px;border:1px solid #d5dacd;border-radius:8px;background:#fff;color:#308056}
+.app-shell .gm-notification-select svg{flex-shrink:0}
+.app-shell .gm-notification-select select{width:100%;min-width:0;min-height:35px;color:#2e6243;border:0;background:transparent;font:600 10.5px 'Poppins',sans-serif;cursor:pointer}
+.app-shell .gm-notification-mark-all,.app-shell .gm-notification-load-more{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;border:1px solid #c1d9c7;border-radius:8px;background:#eaf5ec;color:#286643;font:600 10px 'Poppins',sans-serif;cursor:pointer;white-space:nowrap}
+.app-shell .gm-notification-mark-all:disabled,.app-shell .gm-notification-load-more:disabled{opacity:.55;cursor:default}
+.app-shell .gm-notification-mark-all:not(:disabled):hover,.app-shell .gm-notification-load-more:not(:disabled):hover{background:#dbeee0}
+.app-shell .gm-notification-secondary{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:10px}
+.app-shell .gm-notification-secondary label{display:flex;align-items:center;gap:5px;color:#48634f;font-size:10px;cursor:pointer}
+.app-shell .gm-notification-secondary input{accent-color:#308056;margin:0}
+.app-shell .gm-notification-sync{font-size:10px;color:#6a776d}
+.app-shell .gm-notification-sync-error{font-size:10px;color:#aa592c}
+.app-shell .gm-notification-items.gm-notification-list-v2{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:10px 12px 13px;margin:0;gap:7px;flex:1}
+.app-shell .gm-notification-list-v2 article.gm-notification-card-v2{padding:0;overflow:hidden;border-radius:9px;gap:0;background:#fff;border:1px solid #dfe3d8}
+.app-shell .gm-notification-list-v2 article.gm-notification-card-v2.gm-notification-unread{background:#fff9f0;border-left:3px solid #fc8801}
+.app-shell .gm-notification-summary{display:flex;width:100%;gap:6px;align-items:center;justify-content:space-between;text-align:left;padding:10px 11px;border:0;background:transparent;cursor:pointer;color:#294c37;font-family:inherit;min-width:0}
+.app-shell .gm-notification-summary:hover{background:#edf5ee77}
+.app-shell .gm-notification-summary-main{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.app-shell .gm-notification-summary-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.app-shell .gm-notification-chip{display:inline-block;width:max-content;max-width:100%;padding:2px 6px;border-radius:5px;background:#e8f1e9;color:#356b45;font-size:10px;font-weight:700;overflow-wrap:anywhere}
+.app-shell .gm-notification-chip-cotizaciones{background:#fff0d5;color:#805315}
+.app-shell .gm-notification-chip-estados{background:#e7f1e9;color:#286340}
+.app-shell .gm-notification-chip-reservas{background:#fff0dc;color:#8d5319}
+.app-shell .gm-notification-chip-precios{background:#f8efd8;color:#795d1e}
+.app-shell .gm-notification-new{font-size:9px;font-weight:650;color:#b35b16}
+.app-shell .gm-notification-list-v2 .gm-notification-subject{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.app-shell .gm-notification-expand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#308056;flex-shrink:0;min-width:46px}
+.app-shell .gm-notification-expand svg{transition:transform .15s ease}
+.app-shell .gm-notification-expand .gm-notification-chevron-open{transform:rotate(90deg)}
+.app-shell .gm-notification-expand small{font-size:9px;color:#508367}
+.app-shell .gm-notification-transition{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px}
+.app-shell .gm-notification-state{padding:2px 5px;border-radius:4px;font-size:9px;line-height:1.4;font-weight:650;background:#efefed;color:#656a62}
+.app-shell .gm-notification-state.state-disponible{background:#e4f3e4;color:#226b3c}
+.app-shell .gm-notification-state.state-reservado{background:#fff0c8;color:#805708}
+.app-shell .gm-notification-state.state-vendido{background:#fbe5e0;color:#a33e2d}
+.app-shell .gm-notification-detail{display:flex;flex-direction:column;gap:5px;padding:9px 11px 11px;border-top:1px solid #e1e6da;background:#fff}
+.app-shell .gm-notification-detail p{overflow-wrap:anywhere}
+.app-shell .gm-notification-empty{padding:24px 10px;text-align:center;color:#6b796d}
+.app-shell .gm-notification-load-more{width:100%;padding:9px}
+.app-shell .gm-notification-summary:focus-visible,.app-shell .gm-notification-mark-all:focus-visible,.app-shell .gm-notification-select select:focus-visible{outline:2px solid #308056;outline-offset:-2px}
+.app-shell .gm-notification-toast-v2 .gm-notification-toast-text{min-width:0;flex:1}
+.app-shell .gm-notification-toast-v2 .gm-notification-toast-open{font-weight:650;font-size:10px;text-decoration:underline;margin:0}
+@media(max-width:700px){
+  .app-shell .gm-notification-panel.gm-notification-panel-v2{position:fixed;top:64px;right:10px;width:min(450px,calc(100vw - 20px));max-height:calc(100dvh - 84px)}
+}
+@media(max-width:350px){
+  .app-shell .gm-notification-toolbar{flex-wrap:wrap}.app-shell .gm-notification-select{flex-basis:100%}.app-shell .gm-notification-mark-all{width:100%}
+}

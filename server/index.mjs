@@ -16,6 +16,8 @@ import { calcularFinanciamiento, calcularPrecioContado } from '../src/utils/fina
 import {quoteTerms,generalReference,QUOTE_TERMS_VERSION,matchesQuoteTerms} from '../src/utils/quoteTerms.js'
 // GEOMAX_OFFLINE_V1
 import {offlineSnapshot,offlineLotVersion,validOfflineDraftId} from './offline.mjs'
+// GEOMAX_NOTIFICATIONS_V2
+import {notificationMeta,publicSharedNote,notificationSelection,markAllVisible} from './notifications.mjs'
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -253,14 +255,16 @@ function addSharedChange(entry,user,description){
   const isUrban=action.endsWith('_urbanizaciones')||['precios_generales','importacion_plano_geojson'].includes(action)
   const urban=isUrban&&entry.referencia?lookup('urbanizaciones',entry.referencia):null
   const point=action.endsWith('_puntos')&&entry.referencia?lookup('puntos',entry.referencia):null
-  const codigo=String(lot?.properties?.codigo||urban?.properties?.nombre||point?.properties?.nombre||(action.startsWith('eliminacion_')?entry.detalle:'')).slice(0,120)
-  const urbanizacion=String(lot?.properties?.urbanizacion||'').slice(0,120)
+  const quote=action==='creacion_cotizacion'?db.quotes.find(q=>q.id===entry.referencia):null
+  const codigo=String(lot?.properties?.codigo||quote?.codigo||urban?.properties?.nombre||point?.properties?.nombre||(action.startsWith('eliminacion_')?entry.detalle:'')).slice(0,120)
+  const urbanizacion=String(lot?.properties?.urbanizacion||quote?.urbanizacion||'').slice(0,120)
   let mensaje=description||sharedChangeLabels[action]||'actualizó la gestión de usuarios'
   if(action==='cambio_estado_lote')mensaje=`Estado: ${entry.detalle.split(': ').slice(1).join(': ')||entry.detalle}`
-  db.notifications.push({id:id(),fecha:entry.fecha,tipo:'cambio_compartido',actorId:user.id,
+  const note={id:id(),fecha:entry.fecha,tipo:'cambio_compartido',actorId:user.id,
     actor:String(user.nombre||user.usuario).slice(0,120),accion:action,soloAdmin:personnel,
     codigo,urbanizacion,mensaje,leidoPor:[],
-    destino:personnel?'usuarios':action==='creacion_cotizacion'?'cotizaciones':action.endsWith('_puntos')?'puntos':isUrban?'urbanizaciones':'lotes'})
+    destino:personnel?'usuarios':action==='creacion_cotizacion'?'cotizaciones':action.endsWith('_puntos')?'puntos':isUrban?'urbanizaciones':'lotes'}
+  db.notifications.push({...note,...notificationMeta(note)})
   if(db.notifications.length>3000)db.notifications=db.notifications.slice(-3000)
 }
 async function audit(user, action, detail = '', reference = '', {notify=true,description}={}) {
@@ -830,19 +834,35 @@ async function route(req,res) {
     if(canManage)await remindExpiringQuotes()
     const latest=db.audit.findLast(a=>syncActions.has(a.accion))
     const visible=db.notifications.filter(note=>sharedChangeVisible(note,u))
-    const items=visible.slice().reverse().map(note=>{
+    const category=url.searchParams.get('category')||'todas'
+    const selection=notificationSelection(visible,u.id,category,url.searchParams.get('limit'),url.searchParams.get('unread')==='1')
+    const items=selection.notes.map(note=>{
       const leida=(note.leidoPor||[]).includes(u.id)
-      if(note.tipo==='cambio_compartido')return {id:note.id,fecha:note.fecha,tipo:note.tipo,actor:note.actor,codigo:note.codigo,urbanizacion:note.urbanizacion,mensaje:note.mensaje,destino:note.destino,leida}
-      if(!canManage)return {id:note.id,fecha:note.fecha,tipo:note.tipo,codigo:note.codigo,urbanizacion:note.urbanizacion,mensaje:note.mensaje,leida}
+      if(note.tipo==='cambio_compartido')return publicSharedNote(note,u.id)
+      const meta=notificationMeta(note)
+      const base={id:note.id,fecha:note.fecha,tipo:note.tipo,codigo:note.codigo,urbanizacion:note.urbanizacion,mensaje:note.mensaje,leida,...meta}
+      if(!canManage)return base
       if(note.tipo===QUOTE_REMINDER_TYPE){
         const quote=db.quotes.find(q=>q.id===note.quoteId)
-        return {...quoteReminderDetails(note,quote,lookup('lotes',note.lotId)),leida}
+        const details=quoteReminderDetails(note,quote,lookup('lotes',note.lotId))
+        return {...base,quoteId:note.quoteId,venceEn:details.venceEn,vigente:details.vigente,loteDisponible:details.loteDisponible,mensaje:details.mensaje,promocion:details.promocion,contacto:details.contacto}
       }
-      const op=db.operations.find(item=>item.id===note.operationId)
-      return {...note,leida,
-        contacto:op?{nombre:op.persona.nombre,apellido:op.persona.apellido,numero:op.persona.numero}:null}
-    }).sort((a,b)=>Number(a.leida)-Number(b.leida)||Number(b.tipo===QUOTE_REMINDER_TYPE&&b.vigente&&!b.leida)-Number(a.tipo===QUOTE_REMINDER_TYPE&&a.vigente&&!a.leida)).slice(0,100)
-    return send(res,200,{notifications:items,unread:visible.filter(n=>!(n.leidoPor||[]).includes(u.id)).length,revision:latest?.id||'',latestChange:visible.slice().reverse().find(n=>n.tipo==='cambio_compartido'||n.tipo==='reserva_vencida')?.id||''})
+      if(note.tipo==='reserva_vencida'){
+        const op=db.operations.find(item=>item.id===note.operationId)
+        return {...base,contacto:op?{nombre:op.persona?.nombre,apellido:op.persona?.apellido,numero:op.persona?.numero}:null}
+      }
+      return base
+    })
+    const newest=selection.latestChange
+    const latestChangeNote=newest?publicSharedNote(newest,u.id):null
+    return send(res,200,{notifications:items,unread:selection.unread,total:selection.total,categoryCounts:selection.categoryCounts,notificationsVersion:2,revision:latest?.id||'',latestChange:newest?.id||'',latestChangeNote,latestStateChange:selection.latestStateChange?.id||'',latestStateChangeNote:selection.latestStateChange?publicSharedNote(selection.latestStateChange,u.id):null})
+  }
+  if(method==='POST'&&p==='/api/notifications/read-all'){
+    const u=requireUser(req,res);if(!u)return
+    const visible=db.notifications.filter(note=>sharedChangeVisible(note,u))
+    const marked=markAllVisible(visible,u.id)
+    if(marked)await save()
+    return send(res,200,{ok:true,marked,unread:0})
   }
   const readNotification=p.match(/^\/api\/notifications\/([0-9a-f-]+)\/read$/i)
   if(method==='POST'&&readNotification){
@@ -880,6 +900,7 @@ async function route(req,res) {
       if(c.previous!==c.target){
         lp.estado=c.target;lp.reservaVenceEn=null;lp.ultimaOperacionId=null
         if(c.target==='vendido')lp.modo_precio='individual'
+        addSharedChange({fecha:now(),accion:'cambio_estado_lote',detalle:lp.codigo+': '+c.previous+' → '+c.target,referencia:String(c.id)},actor)
       }
       if(c.person){
         const existing=db.operations.find(o=>o.id===c.operationId)
@@ -1035,8 +1056,8 @@ async function route(req,res) {
       }
       const priceChanged=key==='lotes'&&['precio','precio_usd','modo_precio','cuota_inicial_usd','plazo_meses','tipo_cambio','promocion','cuota_mensual_bs_exacta'].some(k=>JSON.stringify(old.properties[k])!==JSON.stringify(fresh.properties[k]))
       if(transaction)
-        await audit(u,'cambio_estado_lote',`${old.properties.codigo}: ${transaction.previous} → ${transaction.target}`,fid,{notify:false})
-      await audit(u,'modificacion_'+key,oldName,fid,{description:transaction?`Estado: ${transaction.previous} → ${transaction.target}${priceChanged?' · precios o condiciones actualizados':''}`:priceChanged?'actualizó el precio o las condiciones comerciales del lote':undefined})
+        await audit(u,'cambio_estado_lote',`${fresh.properties.codigo}: ${transaction.previous} → ${transaction.target}`,fid)
+      await audit(u,'modificacion_'+key,oldName,fid,{notify:!transaction||priceChanged,description:priceChanged?'actualizó el precio o las condiciones comerciales del lote':undefined})
       return send(res,200,{feature:fresh})
     }
     if(method==='DELETE' && fid && !history) {
