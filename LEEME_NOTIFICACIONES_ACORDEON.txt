@@ -1,0 +1,70 @@
+GEOMAX — NOTIFICACIONES V4 (ACORDEÓN)
+
+Esta actualización sustituye únicamente el panel de listado de notificaciones.
+La referencia visual es la primera captura: panel claro, tarjetas blancas,
+etiquetas de categorías, datos en verde, estados y botón Leer más/Menos.
+
+- Las tarjetas se apilan en un flujo de bloques, nunca Flexbox comprimido.
+  La lista tiene su propio desplazamiento vertical y el encabezado permanece.
+- Al abrir una notificación, se cierra automáticamente la anterior.
+  Al pulsar nuevamente la misma, se cierra. Los filtros reinician el acordeón.
+- Mismo diseño para todos los roles; se conservan sus permisos y cantidad de avisos.
+- Ver lote, Ver cotización y WhatsApp siguen disponibles cuando corresponden.
+  Las acciones no son ficticias: reutilizan las funciones de la actualización anterior.
+- Mantiene la campana, avisos emergentes, filtros, lectura individual, marcar
+  todas como leídas y la sincronización rápida si ya estaba instalada.
+- No cambia el manual, el backend, la base de datos ni las credenciales.
+
+INSTALACIÓN
+1. Haz una copia de tu proyecto actual.
+2. Extrae este ZIP directamente en la raíz de GeoMax (donde está package.json).
+   Debe estar instalada la corrección anterior de accesos directos
+   GEOMAX_NOTIFICATION_LINKS_V1. Si no, aplica primero esa actualización.
+3. Ejecuta:
+
+   node scripts/activar-notificaciones-acordeon.mjs
+   node --test tests/notification-accordion.test.mjs
+   npm run build
+
+   Confirma que todos terminan sin errores. El instalador modifica solamente
+   ReservationNotifications.jsx y valida los puntos de instalación antes de
+   escribir. Si tu versión no coincide, envía el mensaje de error.
+
+4. Publica SOLO los archivos de esta actualización:
+
+   git add src/components/Reservations/ReservationNotifications.jsx src/components/Reservations/NotificationCenterPanel.jsx src/styles/notification-center-v4.css src/utils/notification-accordion.js scripts/activar-notificaciones-acordeon.mjs tests/notification-accordion.test.mjs LEEME_NOTIFICACIONES_ACORDEON.txt
+   git commit -m "Rehacer panel de notificaciones con acordeon"
+   git push origin main
+
+5. Espera a que el último commit esté publicado en Vercel. Esta actualización
+   es de frontend: no necesita modificar Render o PostgreSQL.
+6. Abre GeoMax en incógnito. En el panel, prueba una cuenta con muchas
+   notificaciones. Abre una y luego otra: la primera debe cerrarse. Prueba los
+   botones existentes sin alterar lotes reales para hacer pruebas.
+
+COMPROBAR QUE VERCEL ESTÁ SIRVIENDO LA NUEVA VERSIÓN
+Como en la captura anterior seguía apareciendo el panel antiguo incluso después
+de haber subido los cambios, esta versión tiene una marca exclusiva.
+Tras npm run build, en PowerShell ejecuta:
+   Get-ChildItem .\dist\assets\*.js | Select-String -SimpleMatch "accordion-v4" -List | Select-Object Path
+Debe aparecer al menos un archivo JavaScript compilado. Si no aparece, la
+compilación no está incluyendo el nuevo panel; revisa la raíz del proyecto.
+Abre las notificaciones en la web desplegada. Si aún aparece el diseño antiguo,
+abre las herramientas de desarrollador (F12), pestaña Consola, y ejecuta:
+   document.querySelector('[data-geomax-notifications="accordion-v4"]')
+Si devuelve null con el panel abierto, no se está ejecutando el nuevo componente.
+En ese caso revisa el commit de producción, la URL y la carpeta raíz de Vercel;
+envía la captura de la consola y del despliegue. No vuelvas a cambiar el CSS a ciegas.
+Si devuelve un elemento section, el nuevo componente está activo.
+
+VALIDACIÓN
+- Tres pruebas unitarias aprobadas (acordeón y estructura).
+- Instalador comprobado con la versión anterior con sincronización rápida
+  y sin ella; segunda ejecución no duplica cambios.
+- Sintaxis JSX validada. Renderizado estático de React con 13 avisos ficticios
+  en ambos roles: mantiene tarjetas, botones y restricciones de WhatsApp.
+  Simulación de los eventos del componente: abrir A, abrir B y cerrar B;
+  se comprobó que como máximo una tarjeta queda desplegada.
+- No se ejecutó una compilación Vite de producción ni una prueba visual
+  en navegador real en este entorno. Verifica el diseño y la navegación
+  después de publicar.

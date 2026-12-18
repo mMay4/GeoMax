@@ -1,0 +1,115 @@
+/* Panel aislado de los estilos V1/V2/V3. No reutiliza las clases antiguas. */
+.app-shell .gmn4-panel{
+  box-sizing:border-box;position:fixed;z-index:145;
+  top:calc(var(--gm-header-h,56px) + 8px);right:10px;
+  width:min(450px,calc(100vw - 20px));height:min(720px,calc(100vh - var(--gm-header-h,56px) - 18px));
+  height:min(720px,calc(100dvh - var(--gm-header-h,56px) - 18px));
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:0;
+  border:1px solid #dedfd6;border-radius:13px;overflow:hidden;padding:0;
+  color:#294c37;background:#fffdf9;box-shadow:0 12px 34px #22181030;
+  font:12px 'Poppins',sans-serif;text-align:left;
+}
+.app-shell .gmn4-panel,.app-shell .gmn4-panel *{box-sizing:border-box}
+.app-shell .gmn4-panel button,.app-shell .gmn4-panel select,.app-shell .gmn4-panel input{font-family:inherit}
+.app-shell .gmn4-header{
+  display:block;position:static;width:auto;height:auto;min-height:0;max-height:none;
+  padding:14px 13px 10px;border-bottom:1px solid #e6e8df;background:#fffdf9;
+  box-shadow:none;
+}
+.app-shell .gmn4-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.app-shell .gmn4-heading h2{margin:0;color:#308056;font-size:16px;font-weight:750;line-height:1.4}
+.app-shell .gmn4-heading p{margin:3px 0 0;color:#6a776d;font-size:11px;line-height:1.4}
+.app-shell .gmn4-close{border:0;background:transparent;color:#426b50;display:grid;place-items:center;width:30px;height:30px;flex:none;padding:0;cursor:pointer;border-radius:7px}
+.app-shell .gmn4-close:hover{background:#edf3eb}
+.app-shell .gmn4-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:7px}
+.app-shell .gmn4-filter{display:flex;align-items:center;min-width:0;gap:6px;padding:0 7px;border:1px solid #d4d9d0;border-radius:8px;background:white;color:#308056}
+.app-shell .gmn4-filter svg{flex:0 0 auto}
+.app-shell .gmn4-filter select{appearance:auto;min-width:0;min-height:36px;width:100%;padding:4px 0;border:0;outline:none;background:transparent;color:#2e6243;font-size:11px;font-weight:650;cursor:pointer}
+.app-shell .gmn4-mark-all,.app-shell .gmn4-more{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;
+  padding:7px 9px;border:1px solid #c1d9c7;border-radius:8px;background:#eaf5ec;color:#286643;
+  font-size:10.5px;font-weight:650;cursor:pointer;line-height:1.4;text-align:center;
+}
+.app-shell .gmn4-mark-all:disabled,.app-shell .gmn4-more:disabled{opacity:.55;cursor:default}
+.app-shell .gmn4-mark-all svg{flex:0 0 auto}
+.app-shell .gmn4-secondary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px}
+.app-shell .gmn4-secondary label{display:flex;align-items:center;gap:6px;font-size:11px;color:#536257;cursor:pointer}
+.app-shell .gmn4-secondary input{margin:0;accent-color:#308056}
+.app-shell .gmn4-sync{color:#6a776d;font-size:10px}
+.app-shell .gmn4-sync-error{color:#a4642c}
+.app-shell .gmn4-error{padding:8px;margin:8px 0 0;border-radius:8px;background:#fce6df;color:#923d31;font-size:11px;overflow-wrap:anywhere}
+/* Flujo de bloques ordinario: cada article ocupa toda su altura real.
+   El scroll pertenece a esta lista, no a las tarjetas ni al encabezado. */
+.app-shell .gmn4-list{
+  display:block;min-height:0;height:auto;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scrollbar-width:thin;padding:10px 12px 13px;margin:0;
+}
+.app-shell .gmn4-card{
+  display:block;position:relative;width:100%;min-width:0;height:auto;max-height:none;min-height:0;
+  padding:0;margin:0 0 9px;border:1px solid #dfe3d8;border-radius:10px;
+  background:#fff;overflow:visible;flex:none;box-shadow:none;
+}
+.app-shell .gmn4-card:last-child{margin-bottom:0}
+.app-shell .gmn4-card.gmn4-unread{background:#fff9ef;border-left:3px solid #fc8801}
+.app-shell .gmn4-card.gmn4-open{border-color:#bbd4c2;background:#fff;box-shadow:0 1px 4px #2d593014}
+.app-shell .gmn4-summary{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+  width:100%;min-width:0;min-height:0;height:auto;max-height:none;
+  padding:10px 11px;margin:0;border:0;background:transparent;color:#294c37;
+  text-align:left;white-space:normal;cursor:pointer;border-radius:9px;overflow:visible;
+  font:inherit;
+}
+.app-shell .gmn4-summary:hover{background:#eff6ee88}
+.app-shell .gmn4-summary-main{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;overflow:visible;white-space:normal}
+.app-shell .gmn4-summary-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.app-shell .gmn4-chip{
+  display:inline-block;max-width:100%;padding:3px 6px;border-radius:4px;
+  background:#e8f1e9;color:#356b45;font-size:10px;font-weight:700;line-height:1.4;
+  white-space:normal;overflow-wrap:anywhere;
+}
+.app-shell .gmn4-chip-cotizaciones,.app-shell .gmn4-chip-reservas{background:#fff0d5;color:#805315}
+.app-shell .gmn4-chip-estados{background:#e7f1e9;color:#286340}
+.app-shell .gmn4-chip-precios{background:#f8efd8;color:#795d1e}
+.app-shell .gmn4-new{color:#b35b16;font-size:9.5px;font-weight:650}
+.app-shell .gmn4-subject{font-size:12px;line-height:1.4;color:#286643;font-weight:700;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.app-shell .gmn4-summary-main>small{font-size:10px;color:#6a7169;line-height:1.35}
+.app-shell .gmn4-expand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:44px;color:#308056;flex:none}
+.app-shell .gmn4-expand small{font-size:9px;color:#687a6b;white-space:nowrap}
+.app-shell .gmn4-expand svg{transition:transform .16s ease}
+.app-shell .gmn4-summary[aria-expanded="true"] .gmn4-expand svg{transform:rotate(90deg)}
+.app-shell .gmn4-transition{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#607268;font-size:11px;line-height:1.4}
+.app-shell .gmn4-state{padding:2px 6px;border-radius:4px;border:0;background:#efefed;color:#656a62;font-weight:650;font-size:9.5px;line-height:1.4}
+.app-shell .gmn4-state-disponible{background:#e4f3e4;color:#226b3c}
+.app-shell .gmn4-state-reservado{background:#fff0c8;color:#805708}
+.app-shell .gmn4-state-vendido{background:#fbe5e0;color:#a33e2d}
+.app-shell .gmn4-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.app-shell .gmn4-quick-actions{padding:0 11px 10px}
+.app-shell .gmn4-actions button,.app-shell .gmn4-actions a{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;height:auto;
+  padding:6px 9px;border:1px solid #d7ded0;border-radius:7px;background:#fff;
+  color:#2f6440;text-decoration:none;font-size:10.5px;font-weight:650;line-height:1.4;
+  white-space:normal;text-align:center;cursor:pointer;
+}
+.app-shell .gmn4-actions svg{flex:0 0 auto}
+.app-shell .gmn4-actions .gmn4-whatsapp{background:#e5f5e8;color:#226b3c;border-color:#b5d7bf}
+.app-shell .gmn4-actions button:disabled{opacity:.55;cursor:wait}
+.app-shell .gmn4-detail[hidden]{display:none!important}
+.app-shell .gmn4-detail{display:block;height:auto;max-height:none;overflow:visible;border-top:1px solid #e4e8de;padding:10px 11px 12px}
+.app-shell .gmn4-detail-content{display:flex;flex-direction:column;gap:6px;min-width:0}
+.app-shell .gmn4-detail-content p{font-size:11.5px;line-height:1.6;color:#3a5141;margin:0;overflow-wrap:anywhere}
+.app-shell .gmn4-detail-content small{font-size:10.5px;color:#667369;line-height:1.45;overflow-wrap:anywhere}
+.app-shell .gmn4-detail-content .gmn4-actions:empty{display:none}
+.app-shell .gmn4-empty{margin:0;padding:24px 10px;text-align:center;color:#6b796d;line-height:1.5}
+.app-shell .gmn4-more{width:100%;margin-top:3px}
+.app-shell .gmn4-panel button:focus-visible,.app-shell .gmn4-panel a:focus-visible,.app-shell .gmn4-panel select:focus-visible{outline:2px solid #308056;outline-offset:1px}
+@media(max-width:420px){
+  .app-shell .gmn4-panel{right:6px;width:calc(100vw - 12px)}
+  .app-shell .gmn4-toolbar{grid-template-columns:minmax(0,1fr)}
+  .app-shell .gmn4-header{padding:11px}
+  .app-shell .gmn4-list{padding:8px}
+  .app-shell .gmn4-summary{padding:9px}
+  .app-shell .gmn4-quick-actions{padding:0 9px 9px}
+}
+@media(max-height:440px){.app-shell .gmn4-header{max-height:48vh;max-height:48dvh;overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){.app-shell .gmn4-expand svg{transition:none}}
+@media print{.app-shell .gmn4-panel{display:none!important}}
