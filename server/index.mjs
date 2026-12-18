@@ -5,6 +5,8 @@
  * con una sola instancia activa; en modo local escucha en 127.0.0.1.
  */
 import './config.mjs'
+// GEOMAX_URBAN_DELETE_V1
+import {planUrbanDeletion,publicUrbanDeletion,confirmUrbanDeletion,applyUrbanDeletion} from './urban-delete.mjs'
 import {columns as bulkColumns,inventory as bulkInventory,planBulk} from './bulk-lots.mjs'
 import {formatQuoteContact} from '../src/utils/quote-contact.js'
 import {createQuoteReminders,quoteReminderDetails,QUOTE_REMINDER_TYPE} from './quote-reminders.mjs'
@@ -997,6 +999,28 @@ async function route(req,res) {
     collection('urbanizaciones').push(urban);collection('lotes').push(...lots);collection('areas').push(...areas)
     await audit(u,'importacion_plano_geojson',`${urban.properties.nombre}: ${lots.length} lotes, ${areas.length} áreas`,urban.properties.id)
     return send(res,201,{feature:urban,lotes:lots.length,areas:areas.length})
+  }
+  // Eliminación completa, únicamente para nuevas urbanizaciones sin historial comercial.
+  const urbanDeleteMatch=p.match(/^\/api\/urbanizaciones\/([\w-]+)\/eliminacion-definitiva$/)
+  if(urbanDeleteMatch && ['GET','POST'].includes(method)){
+    const actor=requireUser(req,res,['admin']);if(!actor)return
+    const urbanId=urbanDeleteMatch[1]
+    const confirmation=method==='POST'?await body(req):null
+    // Se calcula nuevamente en la cola de escritura antes de respaldar/eliminar.
+    const seedIds=seedCollection('urbanizaciones').features.map(f=>String(f.properties.id))
+    const deletion=planUrbanDeletion(db,urbanId,seedIds)
+    if(method==='GET')return send(res,200,publicUrbanDeletion(deletion))
+    confirmUrbanDeletion(deletion,confirmation)
+    // Respaldo privado usando la misma infraestructura de importación masiva.
+    if(pgStore)await pgStore.backup(db)
+    else{
+      const dir=path.join(ROOT,'server','backups','urbanizaciones')
+      fs.mkdirSync(dir,{recursive:true,mode:0o700})
+      fs.writeFileSync(path.join(dir,`antes-eliminacion-${Date.now()}-${id()}.json`),JSON.stringify(db,null,2),{flag:'wx',mode:0o600})
+    }
+    const result=applyUrbanDeletion(db,deletion,confirmation)
+    await audit(actor,'eliminacion_urbanizaciones',deletion.name,urbanId,{description:'eliminó una urbanización sin historial comercial ('+result.lotes+' lotes y '+result.areas+' áreas)'})
+    return send(res,200,result)
   }
   const generalMatch=p.match(/^\/api\/urbanizaciones\/([\w-]+)\/precios-generales$/)
   if(method==='PATCH'&&generalMatch){

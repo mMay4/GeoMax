@@ -121,7 +121,26 @@ export default function CatalogManager({type,requestedLotId=null,clearRequestedL
       setForm(null);setEditingId(null)
     }catch(err){setError(err.message)}finally{setBusy(false)}
   }
+  // GEOMAX_URBAN_DELETE_V1
   const remove=async f=>{
+    if(busy)return
+    setError('');setNotice('')
+    if(type==='urbanizaciones'){
+      if(!admin){setError('Solo el administrador puede eliminar una urbanización.');return}
+      setBusy(true)
+      try{
+        const route='/urbanizaciones/'+encodeURIComponent(f.properties.id)+'/eliminacion-definitiva'
+        const preview=await api(route)
+        if(!preview.allowed){setError(preview.reasons.join(' '));return}
+        const typed=window.prompt('Se eliminará definitivamente «'+preview.name+'» junto con '+preview.lotCount+' lotes y '+preview.areaCount+' áreas. No se eliminarán otras urbanizaciones. Se guardará un respaldo.\n\nPara confirmar, escribe el nombre exacto de la urbanización:')
+        if(typed===null)return
+        if(typed!==preview.name){setError('El nombre no coincide. No se eliminó nada.');return}
+        const result=await api(route,{method:'POST',body:{confirmName:typed,fingerprint:preview.fingerprint}})
+        await load();actualizarDatos()
+        setNotice('Urbanización eliminada: '+result.lotes+' lotes y '+result.areas+' áreas. Respaldo guardado.')
+      }catch(e){setError(e.message)}finally{setBusy(false)}
+      return
+    }
     if(!window.confirm(`¿Eliminar ${config.label} «${f.properties.nombre||f.properties.codigo}»? Esta operación quedará en bitácora.`))return
     try{await api(`/${type}/${f.properties.id}`,{method:'DELETE'});await load();actualizarDatos();setNotice('Registro eliminado.');setError('')}
     catch(e){setError(e.message)}

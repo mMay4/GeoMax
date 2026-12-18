@@ -1,0 +1,50 @@
+GEOMAX — ELIMINACIÓN COMPLETA DE URBANIZACIONES NUEVAS / DE DEMOSTRACIÓN
+
+Para urbanizaciones nuevas registradas desde GeoMax, el botón de papelera
+permitirá eliminar en una única operación la urbanización, todos sus lotes
+sin historial comercial y sus áreas vinculadas, incluidos los espacios
+protegidos y las vías. No modifica otras urbanizaciones.
+
+SEGURIDAD
+- Exclusivo del rol admin.
+- Se rechaza cualquier lote vendido/reservado, con datos comerciales
+  asociados, cualquier cotización (también vencida) u operación histórica.
+- Protegidas las urbanizaciones iniciales cargadas con el sistema.
+- Confirmación mediante nombre exacto; la vista previa y los datos se
+  vuelven a validar en el servidor antes de eliminar.
+- Respaldo privado previo a modificar datos: tabla de respaldos masivos
+  existente de PostgreSQL o carpeta server/backups/urbanizaciones en modo local.
+  El respaldo contiene información privada; no subirlo a GitHub.
+- La eliminación conserva la bitácora y genera el aviso de sincronización
+  existente. No se habilita el borrado individual de áreas protegidas.
+- No elimina nada al instalar; la decisión de borrar permanece en manos del
+  administrador. Los respaldos no se restauran automáticamente.
+
+INSTALACIÓN
+1. Haz una copia de seguridad de tu proyecto.
+2. Extrae el ZIP en la raíz de GeoMax (junto a package.json).
+3. Ejecuta en la terminal:
+   node scripts/activar-eliminacion-urbanizacion.mjs
+   node --test tests/urban-delete.test.mjs
+   npm run build
+   Si hay algún error, no publiques; comparte el mensaje.
+4. Publica solo los archivos:
+   git add server/index.mjs server/urban-delete.mjs src/components/Modules/CatalogManager.jsx scripts/activar-eliminacion-urbanizacion.mjs tests/urban-delete.test.mjs LEEME_ELIMINACION_URBANIZACIONES.txt
+   git commit -m "Permitir eliminacion segura de urbanizaciones nuevas"
+   git push origin main
+5. Espera los despliegues de Render (API) y Vercel (frontend). Si Render
+   no despliega automáticamente, selecciona Manual Deploy > Deploy latest
+   commit en tu servicio backend. No se cambian variables ni PostgreSQL.
+6. Inicia sesión como admin y elige la papelera de Karapanza de Corazón II.
+   Revisa las cantidades (46 lotes y 3 áreas si no hubo modificaciones).
+   Escribe exactamente el nombre mostrado para confirmar. Si se detecta
+   una cotización, venta o reserva, se bloquea el borrado y se informa el
+   motivo. No elimines registros comerciales solo para una demostración.
+
+VALIDACIÓN
+- Cinco pruebas unitarias de reglas de eliminación aprobadas.
+- Instalador ejecutado dos veces sin duplicación. Sintaxis JS y JSX válida.
+- API real Node en una copia de prueba con datos ficticios: eliminación de
+  46 lotes y 3 áreas, respaldo, bitácora, notificación, permisos y bloqueos.
+  No se conectó al PostgreSQL remoto ni se modificó la base real.
+- Pendiente compilación Vite y comprobación en producción.
