@@ -14,6 +14,8 @@ import {commercialTerms,normalizeGeneral,termsForLot,priceMode,editableState,sna
 import {parseUrbanPlan,polygon,validLocation,validatePlanBounds} from '../src/utils/urbanPlan.js'
 import { calcularFinanciamiento, calcularPrecioContado } from '../src/utils/financing.js'
 import {quoteTerms,generalReference,QUOTE_TERMS_VERSION,matchesQuoteTerms} from '../src/utils/quoteTerms.js'
+// GEOMAX_OFFLINE_V1
+import {offlineSnapshot,offlineLotVersion,validOfflineDraftId} from './offline.mjs'
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -1052,17 +1054,37 @@ async function route(req,res) {
       return send(res,200,{ok:true})
     }
   }
+  if(method==='GET'&&p==='/api/offline/snapshot') {
+    const user=requireUser(req,res);if(!user)return
+    return send(res,200,offlineSnapshot({user,urbanizaciones:collection('urbanizaciones'),lotes:collection('lotes'),areas:collection('areas')}))
+  }
+  const offlineReceipt=p.startsWith('/api/offline/receipt/')?p.split('/').pop():''
+  if(method==='GET'&&validOfflineDraftId(offlineReceipt)) {
+    const user=requireUser(req,res);if(!user)return
+    const quote=db.quotes.find(q=>q.offlineDraftId===offlineReceipt&&q.usuarioId===user.id)
+    return send(res,200,{saved:!!quote,quoteId:quote?.id||null})
+  }
   if(method==='GET'&&p==='/api/quotes') {
     const u=requireUser(req,res);if(!u)return
     return send(res,200,{quotes:db.quotes.slice().reverse()})
   }
-  if(method==='POST'&&(p==='/api/quotes'||p==='/api/quotes/negotiated')) {
-    const strictQuote=url.pathname==='/api/quotes/negotiated'
+  if(method==='POST'&&(p==='/api/quotes'||p==='/api/quotes/negotiated'||p==='/api/quotes/offline')) {
+    const offlineQuote=url.pathname==='/api/quotes/offline'
+    const strictQuote=url.pathname==='/api/quotes/negotiated'||offlineQuote
     const u=requireUser(req,res,['admin','editor']);if(!u)return
     const b=await body(req)
     if(strictQuote && (b.quoteTermsVersion!==QUOTE_TERMS_VERSION||!b.expectedTerms))throw error(409,'Actualiza y recarga GeoMax antes de guardar las condiciones negociadas.')
+    if(offlineQuote){
+      if(!validOfflineDraftId(b.offlineDraftId))throw error(400,'Identificador de borrador inválido.')
+      const existing=db.quotes.find(q=>q.offlineDraftId===b.offlineDraftId&&q.usuarioId===u.id)
+      if(existing)return send(res,200,{quote:existing,alreadySaved:true})
+    }
     const lot=lookup('lotes',limited(b.lotId,70))
     if(!lot)throw error(400,'Selecciona un lote registrado.')
+    if(offlineQuote){
+      const urban=collection('urbanizaciones').find(f=>f.properties.nombre===lot.properties.urbanizacion)
+      if(b.lotVersion!==offlineLotVersion(lot,urban))throw error(409,'El lote cambió desde la última descarga. Actualiza los datos y revisa el borrador antes de emitirlo.')
+    }
     if(protectedArea(lot)||lot.properties.comercializable===false||lot.properties.estado!=='disponible')throw error(409,'Solo se pueden emitir cotizaciones para lotes disponibles.')
     const client=limited(b.cliente,110)
     if(client.length<3)throw error(400,'Introduce el nombre del destinatario de la cotización.')
@@ -1091,7 +1113,8 @@ async function route(req,res) {
       servicios:services,vigencia_cotizacion_dias:days,validaHasta:expires,
       cliente:client,contacto,observaciones:limited(b.observaciones,500),
       geometry:structuredClone(lot.geometry),
-      fecha:issued,usuario:u.usuario,usuarioId:u.id
+      fecha:issued,usuario:u.usuario,usuarioId:u.id,
+      ...(offlineQuote?{offlineDraftId:b.offlineDraftId}:{})
     }
     db.quotes.push(quote)
     await audit(u,'creacion_cotizacion',`${quote.id} · ${quote.codigo} · US$ ${financing.precio_usd}`,quote.id)

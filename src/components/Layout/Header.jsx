@@ -105,6 +105,10 @@ export default function Header({onAccountClick}){
       {open&&<div className="gm-search-results"><div id="gm-place-suggestions" role="listbox" aria-label="Sugerencias geográficas">{results.map((item,index)=><button key={item.id+'-'+index} id={`gm-place-${index}`} type="button" role="option" aria-selected={active===index} tabIndex={-1} onMouseDown={e=>e.preventDefault()} onClick={()=>selectResult(item)} style={active===index?{background:'#edf7f0'}:undefined}>{item.place_name}<small style={{display:'block',opacity:0.7}}>{item.source}</small></button>)}</div>{loading&&<p role="status" style={{color:'#30795A'}}>Buscando lugares…</p>}{error&&<p role="status">{error}</p>}{results.some(item=>item.source.startsWith('Geoapify'))&&<p style={{fontSize:11}}>Datos: <a href="https://www.geoapify.com/" target="_blank" rel="noreferrer">Geoapify</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></p>}</div>}
     </form>
     <button type="button" className="gm-header-account" onClick={onAccountClick} title={`Mi cuenta: ${user.nombre}`}><Icon name="user" size={18}/><span>Mi cuenta</span></button>
+    <a data-geomax-offline="true" className="gm-header-account" href="/offline/index.html"
+      title="Modo sin conexión" aria-label="Modo sin conexión" style={{textDecoration:'none',flexShrink:0}}>
+      <span aria-hidden="true" style={{display:'inline'}}>↓</span><span>Sin conexión</span>
+    </a>
     <ReservationNotifications/>
   </header>
 }

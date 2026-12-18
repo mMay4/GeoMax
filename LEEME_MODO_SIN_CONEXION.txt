@@ -1,0 +1,97 @@
+GEOMAX — ACTUALIZACIÓN MODO SIN CONEXIÓN (PV1)
+MAX INVERSIONES
+
+1. APLICAR LA ACTUALIZACIÓN
+   - Haz una copia de seguridad de tu carpeta del proyecto (sin exponer datos o claves).
+   - Extrae este ZIP dentro de la raíz de GeoMax (la misma carpeta donde ejecutas git).
+     No copies una carpeta "update" adicional.
+   - En la terminal de VS Code, desde la raíz, ejecuta:
+       node scripts/activar-modo-offline.mjs
+       node --check server/index.mjs
+       node --test tests/offline.test.mjs
+       npm run build
+   - El instalador añade únicamente un enlace a Header.jsx y las rutas offline a
+     server/index.mjs. No sustituye el resto de esos dos archivos. Si la estructura
+     de tu versión difiere, el instalador se detiene antes de escribir los cambios;
+     no fuerces el reemplazo. En ese caso comparte el mensaje de error.
+   - No hay nuevas dependencias ni migraciones de PostgreSQL. No modifiques .env.
+     No subas datos privados, archivos .env, respaldos o credenciales a Git.
+
+2. PUBLICAR
+   git add public/offline server/offline.mjs server/index.mjs src/components/Layout/Header.jsx scripts/activar-modo-offline.mjs tests/offline.test.mjs LEEME_MODO_SIN_CONEXION.txt
+   git commit -m "Agregar modo sin conexion para visitas de campo"
+   git push origin main
+
+   Verifica que Render esté Live y Vercel Ready con el nuevo commit.
+   Si no se despliegan automáticamente, despliega el último commit desde ambos
+   paneles. Es necesario actualizar ambos servicios. No vuelvas a migrar la BD.
+
+3. ANTES DE SALIR DE LA OFICINA (en el teléfono que llevarás al campo)
+   - Abre GeoMax con internet e inicia sesión.
+   - Pulsa Sin conexión (flecha hacia abajo) en el encabezado.
+   - Crea una contraseña LOCAL independiente, de al menos 8 caracteres.
+     Introduce una contraseña robusta que no compartas (no reutilices la del sistema).
+   - Confirma que el dispositivo es de confianza y pulsa Descargar datos.
+   - Verifica la fecha de descarga y que estén las urbanizaciones.
+   - En Chrome/Edge/Android usa Instalar si aparece o el menú del navegador.
+     En iPhone/iPad, usa Safari > Compartir > Añadir a pantalla de inicio.
+     También puedes guardar la dirección /offline/index.html como favorito.
+   - Antes de salir, activa modo avión y abre la aplicación instalada o el
+     acceso directo. Desbloquea la copia. Comprueba plano, lotes y borrador.
+     La dirección habitual de GeoMax en línea no está cacheada; el acceso directo
+     debe apuntar específicamente al Modo de campo.
+
+4. EN CAMPO
+   - Filtra por urbanización, estado, manzano o lote.
+   - En el plano 2D puedes acercar, alejar, deslizar y seleccionar lotes.
+     El plano se dibuja a partir de las geometrías propias de GeoMax, sin
+     mapa base de Mapbox, satélite, 3D, búsqueda de calles ni comercios.
+   - Los colores, áreas protegidas, metraje, precio y cuota son los de la
+     última copia. El GPS depende del hardware y permisos del dispositivo.
+   - Administrador y editor pueden crear borradores de cotización; consulta
+     (lector) solo puede ver. Los borradores no reservan ni venden los lotes.
+   - La copia se bloquea a los 15 minutos de inactividad, se desbloquea con
+     la contraseña local y caduca a las 72 horas desde la última descarga.
+     La caducidad no borra borradores. No se descarga información personal de
+     clientes, titulares, operaciones, usuarios ni contraseñas/tokens.
+     Los borradores contienen condiciones comerciales, no nombres ni contactos.
+     La revocación de usuarios en servidor no puede propagarse sin internet;
+     usa únicamente dispositivos autorizados y de confianza.
+   - El nombre de promoción es un dato comercial; no escribas datos personales
+     en ese campo.
+
+5. AL REGRESAR A INTERNET
+   - En la misma sesión, si aún es válida, la copia se refresca al recuperar
+     conexión. También puedes pulsar Actualizar datos.
+   - Si la sesión venció (o no está disponible en la app instalada), entra a
+     GeoMax en el navegador con la MISMA cuenta, en el mismo dispositivo,
+     perfil de navegador y origen, y abre Sin conexión. Desbloquea la copia.
+   - En Borradores, pulsa Confirmar en línea e introduce nombre y contacto.
+     La API comprueba permiso, disponibilidad y huella del lote; si cambió,
+     pulsa Revisar / editar, utiliza los valores actuales y guarda otra vez.
+     No cambia el estado del lote. Al emitir, la cotización queda en el
+     historial normal de GeoMax para imprimirla y recibir notificaciones.
+   - Un identificador único permite verificar un envío interrumpido y evita
+     emitir duplicados. Después de un error de red, Actualizar datos
+     comprueba el recibido antes de permitir reintentar.
+   - Para eliminar todos los datos de campo del dispositivo, pulsa Eliminar
+     copia; esto elimina también sus borradores locales no enviados, pero no
+     los registros centrales. Cerrar sesión en GeoMax no borra la copia
+     cifrada. Si la contraseña local se pierde, no es posible recuperarla;
+     borra la copia y vuelve a descargar.
+   - El almacenamiento de navegador puede ser desalojado por el dispositivo;
+     no es un respaldo permanente. Emite los borradores al regresar a internet.
+
+6. VALIDACIÓN
+   - Se verificó el script de integración sobre los archivos de las últimas
+     actualizaciones entregadas y se probaron sintaxis, cinco tests unitarios,
+     descarga autenticada, omisión de datos privados, cálculo negociado,
+     emisión en backend JSON con datos ficticios, recibo, repetición sin
+     duplicar y rechazo de lote vendido o huella obsoleta.
+   - No se pudo ejecutar la prueba de navegador real por falta del binario
+     Chromium en el entorno; aún debe verificarse en tu teléfono y Vercel/Render.
+     Tampoco se probó contra tu base PostgreSQL de producción.
+   - Esta actualización se preparó sobre las versiones ZIP entregadas hasta
+     la importación masiva simplificada. No se ha leído el GitHub privado.
+   - La tipografía offline utiliza Poppins si ya está disponible localmente,
+     o una tipografía del dispositivo. No descarga fuentes externas.
